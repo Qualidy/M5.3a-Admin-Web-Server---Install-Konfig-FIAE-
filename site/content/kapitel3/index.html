@@ -1064,10 +1064,6 @@
 <li>Führe <strong>System-Updates</strong> durch und dokumentiere alle Netzwerkparameter – du brauchst sie in jedem folgenden Kapitel.</li>
 <li>Bearbeite die <strong>Kurzübungen</strong> und den <strong>Workshop</strong>.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Planen Sie <strong>3–4 Unterrichtseinheiten</strong> (à 45 Min.): (1) Hyper-V-Switch-Typen + NAT per Demo, (2) VM-Installation (Live oder vorgefertigtes Image), (3) Netplan + SSH-Keys, (4) Troubleshooting-Runde. Viele Teilnehmende kennen Hyper-V erst aus Windows-Server-Kursen – betonen Sie den Unterschied <strong>Internal + NAT</strong> vs. <strong>External Switch</strong>. Empfehlung: Feste IP <strong>10.0.0.10</strong> und Switch-Name <strong>LabNAT</strong> im Kurs vereinheitlichen, damit Peer-Hilfe funktioniert. Für Laptops ohne Hyper-V: VirtualBox-Alternative mit Host-Only-Adapter als Fallback dokumentieren.</p>
-</div>
 <hr />
 <h2 id="31-virtualisierung-und-hyper-v-uberblick">3.1 Virtualisierung und Hyper-V – Überblick<a class="headerlink" href="#31-virtualisierung-und-hyper-v-uberblick" title="Permanent link">&para;</a></h2>
 <p><strong>Virtualisierung</strong> erlaubt es, mehrere Betriebssysteme auf einem physischen Rechner parallel zu betreiben. Jede <strong>VM (Virtual Machine)</strong> hat eigene virtuelle CPU, RAM, Festplatte und Netzwerkadapter – getrennt vom Host.</p>
@@ -1293,10 +1289,6 @@
 </tbody>
 </table>
 <p>Nach der Installation: ISO aus den VM-Einstellungen <strong>entfernen</strong> (Boot-Reihenfolge), damit nicht erneut der Installer startet.</p>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Alternativ: <strong>vorgefertigtes Base-Image</strong> (nur SSH, ohne statische IP) verteilen – spart 30–45 Min. Installationszeit. Teilnehmende konfigurieren dann nur Netplan und SSH-Key. Image regelmäßig mit aktuellem Ubuntu LTS erneuern.</p>
-</div>
 <hr />
 <h2 id="34-statische-ip-mit-netplan">3.4 Statische IP mit Netplan<a class="headerlink" href="#34-statische-ip-mit-netplan" title="Permanent link">&para;</a></h2>
 <p>Ab Ubuntu 18.04 ist <strong>Netplan</strong> der Standard für Netzwerkkonfiguration. Dateien liegen unter <code>/etc/netplan/</code> im <strong>YAML-Format</strong> – falsche Einrückung führt zu Fehlern.</p>

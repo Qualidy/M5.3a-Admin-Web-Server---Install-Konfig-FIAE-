@@ -31,9 +31,6 @@
 3. Dokumentiere offene Ports.
 4. Bearbeite **Kurzübungen** und **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Sicherheit ist **schichtweise** (Defense in Depth). Planen Sie **2–3 UE**: (1) UFW-Grundlagen & Reihenfolge (SSH zuerst!), (2) SSH-Härtung & Fail2ban-Demo, (3) Webserver-Härtung & Checkliste. **Warnung vor Live-Aussperrung:** Bei Remote-VMs immer eine zweite Session offen halten oder Hyper-V-Konsole bereithalten. Im NAT-Labor ist UFW trotzdem sinnvoll – es trainiert Produktionsdenken.
-
 ---
 
 ## 8.1 Sicherheitsmodell im Labor
@@ -269,9 +266,6 @@ Status for the jail: sshd
 ### Fail2ban und UFW
 
 Fail2ban kann UFW-Regeln dynamisch ergänzen (`action = ufw`). Gebannte IPs erscheinen dann in `sudo ufw status`.
-
-!!! info "Hinweis für Dozierende"
-    Fail2ban im NAT-Labor ist **didaktisch** wertvoll, aber Angriffe von außen sind selten. Demo: absichtlich 6× falsches SSH-Passwort → `fail2ban-client status sshd` zeigt Ban. Erklären Sie den Unterschied: UFW = statische Regeln, Fail2ban = **reaktive** Blockade.
 
 ---
 

@@ -1049,10 +1049,6 @@
 <li>Teste beide Hosts im Browser.</li>
 <li>Bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Dieses Kapitel verbindet <strong>Kapitel 2 (XAMPP)</strong> mit <strong>Kapitel 6 (MariaDB auf VM)</strong>. Planen Sie <strong>2–3 UE</strong>: (1) VHost-Konzept &amp; Apache/NGINX-Konfiguration, (2) hosts-Datei &amp; Browser-Test, (3) <code>.env</code>, 12-Factor und Dev/Prod-Matrix. Viele Fehler entstehen durch falsche DocumentRoot-Pfade – lassen Sie <code>apache2ctl -S</code> bzw. <code>nginx -T</code> live zeigen.</p>
-</div>
 <hr />
 <h2 id="71-warum-virtual-hosts">7.1 Warum Virtual Hosts?<a class="headerlink" href="#71-warum-virtual-hosts" title="Permanent link">&para;</a></h2>
 <p>Ein physischer Server (bzw. eine VM) kann <strong>mehrere Websites</strong> parallel bedienen. Der Webserver entscheidet anhand des <strong>Hostnamens</strong> in der HTTP-Anfrage (<code>Host: webapp.lab.local</code>), welche Konfiguration und welches DocumentRoot gilt.</p>
@@ -1097,10 +1093,6 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Betonen Sie: <strong>Ein Server, viele Sites</strong> ist Standard in Shared Hosting und Cloud – nicht nur ein Labor-Trick. Der Host-Header ist der Schlüssel; ohne korrekten Hostnamen landet die Anfrage im <strong>Default-VHost</strong> (oft <code>/var/www/html</code>).</p>
-</div>
 <hr />
 <h2 id="72-apache-virtual-host-im-detail">7.2 Apache Virtual Host – im Detail<a class="headerlink" href="#72-apache-virtual-host-im-detail" title="Permanent link">&para;</a></h2>
 <h3 id="projekt-auf-der-vm-vorbereiten">Projekt auf der VM vorbereiten<a class="headerlink" href="#projekt-auf-der-vm-vorbereiten" title="Permanent link">&para;</a></h3>

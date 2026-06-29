@@ -31,9 +31,6 @@
 3. Teste beide Hosts im Browser.
 4. Bearbeite **Kurzübungen** und **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Dieses Kapitel verbindet **Kapitel 2 (XAMPP)** mit **Kapitel 6 (MariaDB auf VM)**. Planen Sie **2–3 UE**: (1) VHost-Konzept & Apache/NGINX-Konfiguration, (2) hosts-Datei & Browser-Test, (3) `.env`, 12-Factor und Dev/Prod-Matrix. Viele Fehler entstehen durch falsche DocumentRoot-Pfade – lassen Sie `apache2ctl -S` bzw. `nginx -T` live zeigen.
-
 ---
 
 ## 7.1 Warum Virtual Hosts?
@@ -55,9 +52,6 @@ flowchart TB
 | `sites-enabled/` | `sites-enabled/` | Aktive Sites (Symlinks) |
 | `ServerName` | `server_name` | Primärer Hostname |
 | `DocumentRoot` | `root` | Verzeichnis für statische/PHP-Dateien |
-
-!!! info "Hinweis für Dozierende"
-    Betonen Sie: **Ein Server, viele Sites** ist Standard in Shared Hosting und Cloud – nicht nur ein Labor-Trick. Der Host-Header ist der Schlüssel; ohne korrekten Hostnamen landet die Anfrage im **Default-VHost** (oft `/var/www/html`).
 
 ---
 

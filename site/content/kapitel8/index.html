@@ -1157,10 +1157,6 @@
 <li>Dokumentiere offene Ports.</li>
 <li>Bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Sicherheit ist <strong>schichtweise</strong> (Defense in Depth). Planen Sie <strong>2–3 UE</strong>: (1) UFW-Grundlagen &amp; Reihenfolge (SSH zuerst!), (2) SSH-Härtung &amp; Fail2ban-Demo, (3) Webserver-Härtung &amp; Checkliste. <strong>Warnung vor Live-Aussperrung:</strong> Bei Remote-VMs immer eine zweite Session offen halten oder Hyper-V-Konsole bereithalten. Im NAT-Labor ist UFW trotzdem sinnvoll – es trainiert Produktionsdenken.</p>
-</div>
 <hr />
 <h2 id="81-sicherheitsmodell-im-labor">8.1 Sicherheitsmodell im Labor<a class="headerlink" href="#81-sicherheitsmodell-im-labor" title="Permanent link">&para;</a></h2>
 <p>Auch wenn die VM im <strong>NAT</strong> oft nicht direkt aus dem Internet erreichbar ist, gelten dieselben Prinzipien wie in der Produktion: minimale Angriffsfläche, aktuelle Software, getrennte Rechte.</p>
@@ -1527,10 +1523,6 @@ sudo<span class="w"> </span>fail2ban-client<span class="w"> </span>status
 </code></pre></div></td></tr></table></div>
 <h3 id="fail2ban-und-ufw">Fail2ban und UFW<a class="headerlink" href="#fail2ban-und-ufw" title="Permanent link">&para;</a></h3>
 <p>Fail2ban kann UFW-Regeln dynamisch ergänzen (<code>action = ufw</code>). Gebannte IPs erscheinen dann in <code>sudo ufw status</code>.</p>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Fail2ban im NAT-Labor ist <strong>didaktisch</strong> wertvoll, aber Angriffe von außen sind selten. Demo: absichtlich 6× falsches SSH-Passwort → <code>fail2ban-client status sshd</code> zeigt Ban. Erklären Sie den Unterschied: UFW = statische Regeln, Fail2ban = <strong>reaktive</strong> Blockade.</p>
-</div>
 <hr />
 <h2 id="86-system-updates-und-unnotige-dienste">8.6 System-Updates und unnötige Dienste<a class="headerlink" href="#86-system-updates-und-unnotige-dienste" title="Permanent link">&para;</a></h2>
 <h3 id="pakete-aktuell-halten">Pakete aktuell halten<a class="headerlink" href="#pakete-aktuell-halten" title="Permanent link">&para;</a></h3>

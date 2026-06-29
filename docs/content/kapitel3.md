@@ -34,9 +34,6 @@
 5. Führe **System-Updates** durch und dokumentiere alle Netzwerkparameter – du brauchst sie in jedem folgenden Kapitel.
 6. Bearbeite die **Kurzübungen** und den **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Planen Sie **3–4 Unterrichtseinheiten** (à 45 Min.): (1) Hyper-V-Switch-Typen + NAT per Demo, (2) VM-Installation (Live oder vorgefertigtes Image), (3) Netplan + SSH-Keys, (4) Troubleshooting-Runde. Viele Teilnehmende kennen Hyper-V erst aus Windows-Server-Kursen – betonen Sie den Unterschied **Internal + NAT** vs. **External Switch**. Empfehlung: Feste IP **10.0.0.10** und Switch-Name **LabNAT** im Kurs vereinheitlichen, damit Peer-Hilfe funktioniert. Für Laptops ohne Hyper-V: VirtualBox-Alternative mit Host-Only-Adapter als Fallback dokumentieren.
-
 ---
 
 ## 3.1 Virtualisierung und Hyper-V – Überblick
@@ -186,9 +183,6 @@ Get-NetIPAddress -InterfaceAlias "vEthernet (LabNAT)"
 | Zusätzliche Pakete | Keine (minimale Server-Installation) |
 
 Nach der Installation: ISO aus den VM-Einstellungen **entfernen** (Boot-Reihenfolge), damit nicht erneut der Installer startet.
-
-!!! info "Hinweis für Dozierende"
-    Alternativ: **vorgefertigtes Base-Image** (nur SSH, ohne statische IP) verteilen – spart 30–45 Min. Installationszeit. Teilnehmende konfigurieren dann nur Netplan und SSH-Key. Image regelmäßig mit aktuellem Ubuntu LTS erneuern.
 
 ---
 

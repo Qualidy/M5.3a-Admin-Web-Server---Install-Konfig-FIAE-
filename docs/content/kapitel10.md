@@ -34,9 +34,6 @@
 4. Erstelle die **Vergleichsmatrix** Plesk / CloudPanel / Manuell.
 5. Bearbeite **Kurzübungen** und den abschließenden **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Planen Sie **2–3 Unterrichtseinheiten**: (1) Live-Deploy mit rsync + Checkliste, (2) Log-Analyse-Workshop (absichtlich falsche `.env` oder DB-Rechte), (3) Dashboard-Vergleich als Gruppenarbeit. Das Modul endet hier – nutzen Sie den Workshop für eine kurze Reflexion über DevOps-Grundlagen und Berufsfeld Systemintegration.
-
 ---
 
 ## 10.1 Deployment – Strategien und Methoden

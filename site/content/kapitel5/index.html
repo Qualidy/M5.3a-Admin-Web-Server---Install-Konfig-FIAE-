@@ -1076,10 +1076,6 @@
 <li>Setze <strong>php.ini</strong> für Produktion: <code>display_errors Off</code>, <code>log_errors On</code>, <code>date.timezone</code>.</li>
 <li>Beschreibe den <strong>Request-Flow</strong> in deiner Doku und bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Planen Sie <strong>2–3 UE</strong>: (1) Architektur mod_php vs. FPM mit Diagramm, (2) Installation beider Pfade in parallelen Gruppen, (3) php.ini Prod vs. Dev (Vergleich mit Kapitel 2). <strong>phpinfo()</strong> kurz zeigen, dann löschen und Begründung wiederholen. Häufiger Fehler: falsche PHP-Version im FPM-Socket (<code>php8.3-fpm.sock</code> vs. 8.2) – <code>ls /run/php/</code> live demonstrieren. Nach php.ini-Änderung: Apache <strong>restart</strong>, FPM <strong>reload/restart</strong> – nicht nur Browser-Refresh.</p>
-</div>
 <hr />
 <h2 id="51-warum-php-serverseitig">5.1 Warum PHP serverseitig?<a class="headerlink" href="#51-warum-php-serverseitig" title="Permanent link">&para;</a></h2>
 <p><strong>PHP</strong> generiert HTML (und JSON) <strong>auf dem Server</strong>. Der Browser erhält das Ergebnis – Quellcode und DB-Zugangsdaten bleiben auf der VM. In diesem Modul: Login, CRUD für Artikel und Benutzer (Kapitel 9).</p>

@@ -31,9 +31,6 @@
 3. Teste die Verbindung aus PHP.
 4. Bearbeite **Kurzübungen** und **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Planen Sie **3 Unterrichtseinheiten** (à 45 Min.): (1) Installation & Absicherung, (2) Schema, Rechte & Testdaten, (3) PDO, SQL-Injection & Backups. Viele Teilnehmende kennen SQL aus der Anwendungsentwicklung – betonen Sie die **Admin-Perspektive**: Dienstverwaltung, Least Privilege, Backups und Netzwerkbindung. Live-Demo: absichtlich unsichere SQL-Abfrage zeigen, dann Prepared Statement – emotionaler Anker für spätere CRUD-Aufgaben (Kapitel 9).
-
 ---
 
 ## 6.1 MariaDB vs. MySQL – Kontext für Admins
@@ -60,9 +57,6 @@ flowchart LR
     W[Webserver] --> P
     I([Internet]) -.->|kein direkter DB-Zugriff| M
 ```
-
-!!! info "Hinweis für Dozierende"
-    Erklären Sie den Begriff **RDBMS** kurz: MariaDB verwaltet relationale Daten in Tabellen, erzwingt Integrität über Primary Keys und Foreign Keys und läuft als **systemd-Dienst** im Hintergrund. Die Webapp ist Client – sie „spricht" SQL über TCP/3306 oder den Unix-Socket.
 
 ---
 
@@ -223,9 +217,6 @@ erDiagram
 
 **Warum kein `GRANT ALL`?** Wird die PHP-Anwendung kompromittiert, kann ein Angreifer mit `ALL PRIVILEGES` Tabellen löschen, User anlegen oder andere Datenbanken lesen. Mit `SELECT, INSERT, UPDATE, DELETE` ist der Schaden auf die App-Daten begrenzt.
 
-!!! info "Hinweis für Dozierende"
-    Lassen Sie Teilnehmende testen: `mysql -u webapp_user -p` → `DROP TABLE users;` funktioniert **nicht** (fehlendes DROP-Recht). `DELETE FROM users;` schon – deshalb sind Backups und Transaktionen wichtig.
-
 ---
 
 ## 6.5 Testdaten einfügen
@@ -383,9 +374,6 @@ sequenceDiagram
 | Input-Validierung | Anwendung | Typ prüfen (`(int)`, Whitelist) |
 | Keine DB-Fehler im Browser | Prod | `display_errors = Off`, nur Log |
 | WAF (optional) | Infrastruktur | z. B. ModSecurity – Zusatzschicht |
-
-!!! info "Hinweis für Dozierende"
-    Zeigen Sie live in phpMyAdmin oder der Shell, was `1 OR 1=1` bewirkt – dann dieselbe Eingabe mit Prepared Statement. Viele verstehen das Konzept erst, wenn sie den Unterschied in der Ergebnismenge sehen.
 
 ---
 

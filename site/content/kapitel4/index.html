@@ -1100,10 +1100,6 @@
 <li>Dokumentiere alle <strong>Pfade</strong> (Config, DocumentRoot, Logs) für Kapitel 5–10.</li>
 <li>Bearbeite die <strong>Kurzübungen</strong> und den <strong>Workshop</strong>.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Dieses Kapitel deckt <strong>beide</strong> Webserver ab – Teilnehmende installieren aber nur <strong>einen</strong>. Empfehlung: 2 UE Theorie (Apache vs. NGINX, systemd, Logs), 1–2 UE Praxis (Installation + Verifikation). Live-Demo: <code>curl -I</code> vom Host zeigt Header ohne Browser. Zeigen Sie bewusst einen <strong>Configtest-Fehler</strong> (<code>apache2ctl configtest</code> / <code>nginx -t</code>) und die Wirkung von <code>systemctl reload</code> vs. <code>restart</code>. Kapitel 5 schließt direkt an – Webserver-Wahl nicht wechseln ohne Neuinstallation.</p>
-</div>
 <hr />
 <h2 id="41-webserver-rolle-im-stack-kurzrekapitulation">4.1 Webserver-Rolle im Stack – Kurzrekapitulation<a class="headerlink" href="#41-webserver-rolle-im-stack-kurzrekapitulation" title="Permanent link">&para;</a></h2>
 <p>Der <strong>Webserver</strong> ist die Schicht, die HTTP-Anfragen auf <strong>Port 80</strong> (HTTP) oder <strong>443</strong> (HTTPS) annimmt. Er mappt URLs auf Dateien im <strong>DocumentRoot</strong>, leitet dynamische Anfragen an PHP weiter (Kapitel 5) und schreibt <strong>Logs</strong>.</p>
@@ -1476,10 +1472,6 @@ sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w">
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Demonstrieren Sie <code>journalctl -u apache2 -f</code> während ein Teilnehmer <code>curl</code> ausführt – sichtbarer Zusammenhang zwischen Anfrage und systemd-Log. Unterscheiden Sie klar: <strong>journalctl</strong> = Dienst stdout/stderr; <strong>access.log</strong> = jede HTTP-Request-Zeile.</p>
-</div>
 <hr />
 <h2 id="45-konfiguration-testen-vor-dem-reload">4.5 Konfiguration testen vor dem Reload<a class="headerlink" href="#45-konfiguration-testen-vor-dem-reload" title="Permanent link">&para;</a></h2>
 <p>Fehlerhafte Config kann den Dienst beim Reload/Restart <strong>abbrechen</strong> – deshalb immer zuerst testen.</p>

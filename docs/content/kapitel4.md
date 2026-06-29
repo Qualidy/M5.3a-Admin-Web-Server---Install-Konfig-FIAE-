@@ -34,9 +34,6 @@
 5. Dokumentiere alle **Pfade** (Config, DocumentRoot, Logs) für Kapitel 5–10.
 6. Bearbeite die **Kurzübungen** und den **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Dieses Kapitel deckt **beide** Webserver ab – Teilnehmende installieren aber nur **einen**. Empfehlung: 2 UE Theorie (Apache vs. NGINX, systemd, Logs), 1–2 UE Praxis (Installation + Verifikation). Live-Demo: `curl -I` vom Host zeigt Header ohne Browser. Zeigen Sie bewusst einen **Configtest-Fehler** (`apache2ctl configtest` / `nginx -t`) und die Wirkung von `systemctl reload` vs. `restart`. Kapitel 5 schließt direkt an – Webserver-Wahl nicht wechseln ohne Neuinstallation.
-
 ---
 
 ## 4.1 Webserver-Rolle im Stack – Kurzrekapitulation
@@ -271,9 +268,6 @@ sudo nginx -t && sudo systemctl reload nginx
 |---|---|---|---|
 | **reload** | `systemctl reload apache2` | `systemctl reload nginx` | Bestehende Clients oft ungestört |
 | **restart** | `systemctl restart apache2` | `systemctl restart nginx` | Alle Verbindungen werden getrennt |
-
-!!! info "Hinweis für Dozierende"
-    Demonstrieren Sie `journalctl -u apache2 -f` während ein Teilnehmer `curl` ausführt – sichtbarer Zusammenhang zwischen Anfrage und systemd-Log. Unterscheiden Sie klar: **journalctl** = Dienst stdout/stderr; **access.log** = jede HTTP-Request-Zeile.
 
 ---
 

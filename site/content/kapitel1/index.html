@@ -665,9 +665,36 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#17-begriffe-glossar-referenz" class="md-nav__link">
+  <a href="#17-hosting-modelle-einordnung-fur-das-modul" class="md-nav__link">
     <span class="md-ellipsis">
-      1.7 Begriffe glossar (Referenz)
+      1.7 Hosting-Modelle – Einordnung für das Modul
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-sessions-und-cookies-vorschau-kapitel-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.8 Sessions und Cookies – Vorschau (Kapitel 9)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-typische-fehlerbilder-schon-jetzt-kennen" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.9 Typische Fehlerbilder – schon jetzt kennen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-begriffe-glossar-referenz" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.10 Begriffe glossar (Referenz)
     </span>
   </a>
   
@@ -945,10 +972,6 @@
 <li>Bearbeite die <strong>Kurzübungen</strong> von leicht nach schwer.</li>
 <li>Arbeite die <strong>Workshop-Aufgabe</strong> durch: Sie ist dein persönlicher Architekturplan für das gesamte Modul.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Kapitel 1 ist bewusst konzeptionell gehalten – <strong>keine Installation</strong>. Empfehlung: 90–120 Minuten Frontalunterricht mit Whiteboard (Request-Flow), danach Kurzübungen. Die Workshop-Aufgabe kann als Hausaufgabe oder Gruppenarbeit (2–3 Personen) dienen. Verknüpfe früh mit dem Praxisziel: „Am Ende deployen wir eine PHP-Admin-App auf einer Hyper-V-VM."</p>
-</div>
 <hr />
 <h2 id="11-das-web-als-system-uberblick">1.1 Das Web als System – Überblick<a class="headerlink" href="#11-das-web-als-system-uberblick" title="Permanent link">&para;</a></h2>
 <p>Wenn du im Browser eine Adresse wie <code>https://shop.example.de/produkte?id=42</code> aufrufst, passiert weit mehr, als „eine Datei geladen wird". Mehrere Schichten arbeiten zusammen:</p>
@@ -974,7 +997,7 @@
 <li><strong>HTTP-Response:</strong> Der Server antwortet mit Statuscode (z. B. 200), Headern und Body (HTML, JSON, Bild …).</li>
 </ol>
 <div class="admonition tip">
-<p class="admonition-title">Analogie für den Unterricht</p>
+<p class="admonition-title">Analogie</p>
 <p>Stell dir den Webserver als <strong>Empfang eines Hotels</strong> vor: Er nimmt die Anfrage entgegen, prüft den „Namen auf dem Zettel" (Virtual Host / Host-Header) und leitet den Gast entweder direkt ins Zimmer (statische Datei) oder zur richtigen Abteilung (PHP, API, Proxy).</p>
 </div>
 <hr />
@@ -1088,7 +1111,7 @@
 </tbody>
 </table>
 <div class="admonition warning">
-<p class="admonition-title">404 vs. 500 im Unterricht erklären</p>
+<p class="admonition-title">404 vs. 500 unterscheiden</p>
 <p><strong>404</strong> = „Die Adresse existiert nicht" (Routing, Dateiname, VHost). <strong>500</strong> = „Der Server ist da, aber etwas ist intern kaputt" (PHP-Syntax, DB-Verbindung, fehlende Extension). In Kapitel 10 übst du bewusst beides und liest die passenden Logs.</p>
 </div>
 <h3 id="requestresponse-im-dynamischen-stack">Request/Response im dynamischen Stack<a class="headerlink" href="#requestresponse-im-dynamischen-stack" title="Permanent link">&para;</a></h3>
@@ -1461,7 +1484,115 @@
 </tbody>
 </table>
 <hr />
-<h2 id="17-begriffe-glossar-referenz">1.7 Begriffe glossar (Referenz)<a class="headerlink" href="#17-begriffe-glossar-referenz" title="Permanent link">&para;</a></h2>
+<h2 id="17-hosting-modelle-einordnung-fur-das-modul">1.7 Hosting-Modelle – Einordnung für das Modul<a class="headerlink" href="#17-hosting-modelle-einordnung-fur-das-modul" title="Permanent link">&para;</a></h2>
+<p>Damit Teilnehmende verstehen, <strong>wo</strong> ihr späteres Wissen einsetzen, lohnt ein kurzer Überblick über typische Betriebsmodelle:</p>
+<table>
+<thead>
+<tr>
+<th>Modell</th>
+<th>Beschreibung</th>
+<th>Wer administriert?</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shared Hosting</strong></td>
+<td>Viele Kunden auf einem Server, Panel (Plesk/cPanel)</td>
+<td>Provider; Kunde nutzt GUI</td>
+<td>Günstige WordPress-Hostings</td>
+</tr>
+<tr>
+<td><strong>VPS / Cloud-VM</strong></td>
+<td>Eigene virtuelle Maschine, root/sudo</td>
+<td>Kunde oder Agentur</td>
+<td>Hetzner Cloud, AWS EC2</td>
+</tr>
+<tr>
+<td><strong>Dedicated Server</strong></td>
+<td>Physischer Rechner</td>
+<td>Kunde / Rechenzentrum</td>
+<td>Eigener Rack-Server</td>
+</tr>
+<tr>
+<td><strong>Lokal / Lab (Hyper-V)</strong></td>
+<td>VM im Unterricht, NAT</td>
+<td>Du (Lernender)</td>
+<td>Dieses Modul</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>M5.3a</strong> simulierst du ein <strong>VPS-Szenario</strong>: Du hast volle Kontrolle über Linux, installierst Dienste manuell und verstehst jeden Layer. Web-Dashboards (Plesk, CloudPanel – Kapitel 10) sind die <strong>Alternative</strong>, wenn Zeit oder Expertise fehlen – du sollst bewusst wählen können.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph Manuell["Manuell (dieses Modul)"]
+        M1[apt install] --&gt; M2[Config-Dateien]
+        M2 --&gt; M3[systemctl + Logs]
+    end
+    subgraph Panel["Web-Dashboard"]
+        P1[GUI-Klick] --&gt; P2[Panel schreibt Config]
+        P2 --&gt; P3[Weniger sichtbare Details]
+    end</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Manuell vs. Panel</p>
+<p>Wenn du in Plesk auf „SSL aktivieren" klickst, passiert im Grunde dasselbe wie in Kapitel 9 manuell: Certbot (oder ein vergleichbares Tool) erstellt oder bindet ein Zertifikat und passt die Webserver-Konfiguration an.</p>
+</div>
+<hr />
+<h2 id="18-sessions-und-cookies-vorschau-kapitel-9">1.8 Sessions und Cookies – Vorschau (Kapitel 9)<a class="headerlink" href="#18-sessions-und-cookies-vorschau-kapitel-9" title="Permanent link">&para;</a></h2>
+<p>Für die <strong>CRUD-Adminoberfläche</strong> musst du verstehen, wie der Server „merkt", wer eingeloggt ist:</p>
+<ol>
+<li>Nutzer sendet <strong>POST</strong> mit Benutzername + Passwort an <code>login.php</code>.</li>
+<li>PHP prüft Credentials gegen die DB (<code>password_verify</code>).</li>
+<li>Bei Erfolg: PHP startet eine <strong>Session</strong> (<code>session_start()</code>) und speichert z. B. <code>$_SESSION['user_id']</code> und <code>$_SESSION['role']</code>.</li>
+<li>Der Server sendet ein <strong>Session-Cookie</strong> (<code>PHPSESSID</code>) an den Browser.</li>
+<li>Bei jedem weiteren Request sendet der Browser das Cookie mit – PHP lädt die Session und kennt die Rolle (<strong>RBAC</strong>).</li>
+</ol>
+<p>Ohne <strong>HTTPS</strong> (Kapitel 9) kann das Cookie mitgelesen werden (<strong>Session Hijacking</strong>). Deshalb: Admin-UI nur über TLS.</p>
+<hr />
+<h2 id="19-typische-fehlerbilder-schon-jetzt-kennen">1.9 Typische Fehlerbilder – schon jetzt kennen<a class="headerlink" href="#19-typische-fehlerbilder-schon-jetzt-kennen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Wahrscheinliche Schicht</th>
+<th>Erste Prüfung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„Seite nicht erreichbar"</td>
+<td>Netzwerk / VM / Firewall</td>
+<td>ping, SSH, UFW</td>
+</tr>
+<tr>
+<td><strong>404 Not Found</strong></td>
+<td>Webserver-Routing</td>
+<td>URL, DocumentRoot, VHost</td>
+</tr>
+<tr>
+<td><strong>403 Forbidden</strong></td>
+<td>Rechte / Rollen</td>
+<td>Dateirechte, RBAC</td>
+</tr>
+<tr>
+<td><strong>500 Internal Server Error</strong></td>
+<td>PHP / DB</td>
+<td>Error-Log, PHP-Log</td>
+</tr>
+<tr>
+<td>Leere weiße Seite</td>
+<td>PHP (Fatal Error)</td>
+<td><code>display_errors</code> in Dev</td>
+</tr>
+<tr>
+<td>„Zu langsam"</td>
+<td>DB / PHP / Netz</td>
+<td>Queries, Indizes (später)</td>
+</tr>
+</tbody>
+</table>
+<p>Diese Tabelle begleitet dich durch Kapitel 4–10. <strong>Logs lesen</strong> ist die wichtigste Admin-Fähigkeit.</p>
+<hr />
+<h2 id="110-begriffe-glossar-referenz">1.10 Begriffe glossar (Referenz)<a class="headerlink" href="#110-begriffe-glossar-referenz" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>

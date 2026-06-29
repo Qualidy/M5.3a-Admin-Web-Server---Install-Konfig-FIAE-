@@ -32,9 +32,6 @@
 3. Bearbeite die **Kurzübungen** von leicht nach schwer.
 4. Arbeite die **Workshop-Aufgabe** durch: Sie ist dein persönlicher Architekturplan für das gesamte Modul.
 
-!!! info "Hinweis für Dozierende"
-    Kapitel 1 ist bewusst konzeptionell gehalten – **keine Installation**. Empfehlung: 90–120 Minuten Frontalunterricht mit Whiteboard (Request-Flow), danach Kurzübungen. Die Workshop-Aufgabe kann als Hausaufgabe oder Gruppenarbeit (2–3 Personen) dienen. Verknüpfe früh mit dem Praxisziel: „Am Ende deployen wir eine PHP-Admin-App auf einer Hyper-V-VM."
-
 ---
 
 ## 1.1 Das Web als System – Überblick
@@ -65,7 +62,7 @@ flowchart LR
 6. **Dynamische Verarbeitung:** Bei `.php`-Dateien wird PHP ausgeführt; PHP kann SQL-Abfragen an MariaDB senden.
 7. **HTTP-Response:** Der Server antwortet mit Statuscode (z. B. 200), Headern und Body (HTML, JSON, Bild …).
 
-!!! tip "Analogie für den Unterricht"
+!!! tip "Analogie"
     Stell dir den Webserver als **Empfang eines Hotels** vor: Er nimmt die Anfrage entgegen, prüft den „Namen auf dem Zettel" (Virtual Host / Host-Header) und leitet den Gast entweder direkt ins Zimmer (statische Datei) oder zur richtigen Abteilung (PHP, API, Proxy).
 
 ---
@@ -105,7 +102,7 @@ In der **PHP-CRUD-Adminoberfläche** (Kapitel 9) nutzt du vor allem **GET** (Lis
 | **404** | Not Found | Falsche URL, fehlende Datei |
 | **500** | Internal Server Error | PHP-Fehler, DB down, Config kaputt |
 
-!!! warning "404 vs. 500 im Unterricht erklären"
+!!! warning "404 vs. 500 unterscheiden"
     **404** = „Die Adresse existiert nicht" (Routing, Dateiname, VHost). **500** = „Der Server ist da, aber etwas ist intern kaputt" (PHP-Syntax, DB-Verbindung, fehlende Extension). In Kapitel 10 übst du bewusst beides und liest die passenden Logs.
 
 ### Request/Response im dynamischen Stack
@@ -313,8 +310,8 @@ flowchart TB
     end
 ```
 
-!!! tip "Didaktischer Vergleich"
-    Frage im Unterricht: „Was passiert unter der Haube, wenn ich in Plesk auf ‚SSL aktivieren‘ klicke?" – Antwort: im Grunde Certbot + Webserver-Config, genau das, was ihr in Kapitel 9 manuell macht.
+!!! tip "Manuell vs. Panel"
+    Wenn du in Plesk auf „SSL aktivieren" klickst, passiert im Grunde dasselbe wie in Kapitel 9 manuell: Certbot (oder ein vergleichbares Tool) erstellt oder bindet ein Zertifikat und passt die Webserver-Konfiguration an.
 
 ---
 

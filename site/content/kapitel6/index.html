@@ -1073,10 +1073,6 @@
 <li>Teste die Verbindung aus PHP.</li>
 <li>Bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
 </ol>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Planen Sie <strong>3 Unterrichtseinheiten</strong> (à 45 Min.): (1) Installation &amp; Absicherung, (2) Schema, Rechte &amp; Testdaten, (3) PDO, SQL-Injection &amp; Backups. Viele Teilnehmende kennen SQL aus der Anwendungsentwicklung – betonen Sie die <strong>Admin-Perspektive</strong>: Dienstverwaltung, Least Privilege, Backups und Netzwerkbindung. Live-Demo: absichtlich unsichere SQL-Abfrage zeigen, dann Prepared Statement – emotionaler Anker für spätere CRUD-Aufgaben (Kapitel 9).</p>
-</div>
 <hr />
 <h2 id="61-mariadb-vs-mysql-kontext-fur-admins">6.1 MariaDB vs. MySQL – Kontext für Admins<a class="headerlink" href="#61-mariadb-vs-mysql-kontext-fur-admins" title="Permanent link">&para;</a></h2>
 <p>Auf <strong>Ubuntu Server</strong> ist <strong>MariaDB</strong> der Standard-Ersatz für MySQL. Beide nutzen dieselbe Client-Syntax (<code>mysql</code>, SQL-Dialekt) und sind für dieses Modul <strong>austauschbar</strong>.</p>
@@ -1129,10 +1125,6 @@
     end
     W[Webserver] --&gt; P
     I([Internet]) -.-&gt;|kein direkter DB-Zugriff| M</code></pre>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Erklären Sie den Begriff <strong>RDBMS</strong> kurz: MariaDB verwaltet relationale Daten in Tabellen, erzwingt Integrität über Primary Keys und Foreign Keys und läuft als <strong>systemd-Dienst</strong> im Hintergrund. Die Webapp ist Client – sie „spricht" SQL über TCP/3306 oder den Unix-Socket.</p>
-</div>
 <hr />
 <h2 id="62-mariadb-installieren">6.2 MariaDB installieren<a class="headerlink" href="#62-mariadb-installieren" title="Permanent link">&para;</a></h2>
 <h3 id="paketinstallation-und-dienststart">Paketinstallation und Dienststart<a class="headerlink" href="#paketinstallation-und-dienststart" title="Permanent link">&para;</a></h3>
@@ -1391,10 +1383,6 @@ sudo<span class="w"> </span>mysql
 </tbody>
 </table>
 <p><strong>Warum kein <code>GRANT ALL</code>?</strong> Wird die PHP-Anwendung kompromittiert, kann ein Angreifer mit <code>ALL PRIVILEGES</code> Tabellen löschen, User anlegen oder andere Datenbanken lesen. Mit <code>SELECT, INSERT, UPDATE, DELETE</code> ist der Schaden auf die App-Daten begrenzt.</p>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Lassen Sie Teilnehmende testen: <code>mysql -u webapp_user -p</code> → <code>DROP TABLE users;</code> funktioniert <strong>nicht</strong> (fehlendes DROP-Recht). <code>DELETE FROM users;</code> schon – deshalb sind Backups und Transaktionen wichtig.</p>
-</div>
 <hr />
 <h2 id="65-testdaten-einfugen">6.5 Testdaten einfügen<a class="headerlink" href="#65-testdaten-einfugen" title="Permanent link">&para;</a></h2>
 <p>Für den Workshop und Kapitel 9 werden realistische Testdatensätze benötigt. Passwörter <strong>niemals</strong> im Klartext speichern – auch nicht in Testdaten.</p>
@@ -1615,10 +1603,6 @@ sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</sp
 </tr>
 </tbody>
 </table>
-<div class="admonition info">
-<p class="admonition-title">Hinweis für Dozierende</p>
-<p>Zeigen Sie live in phpMyAdmin oder der Shell, was <code>1 OR 1=1</code> bewirkt – dann dieselbe Eingabe mit Prepared Statement. Viele verstehen das Konzept erst, wenn sie den Unterschied in der Ergebnismenge sehen.</p>
-</div>
 <hr />
 <h2 id="68-backups-grundlagen-fur-admins">6.8 Backups – Grundlagen für Admins<a class="headerlink" href="#68-backups-grundlagen-fur-admins" title="Permanent link">&para;</a></h2>
 <p>Datenbanken sind oft der <strong>wertvollste Teil</strong> eines Systems. Code liegt in Git – produktive Daten meist nicht. Backups gehören zur Admin-Verantwortung.</p>

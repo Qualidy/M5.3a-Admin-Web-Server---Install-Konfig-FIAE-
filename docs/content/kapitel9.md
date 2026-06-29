@@ -33,9 +33,6 @@
 4. Dokumentiere **Architektur**, **Berechtigungsmatrix** und deine TLS-Variante.
 5. Bearbeite **Kurzübungen** und **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Planen Sie **3–4 Unterrichtseinheiten**: (1) TLS-Theorie + Browser-Warnungen erklären, (2) Certbot Live-Demo oder selbstsigniertes Lab-Zertifikat, (3) Auth/Session/RBAC in PHP, (4) CRUD-Implementierung mit CSRF. Viele Teilnehmende verwechseln HTTPS-Verschlüsselung mit Authentifizierung – beides explizit trennen.
-
 ---
 
 ## 9.1 TLS und HTTPS – Grundlagen

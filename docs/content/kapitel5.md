@@ -34,9 +34,6 @@
 5. Setze **php.ini** für Produktion: `display_errors Off`, `log_errors On`, `date.timezone`.
 6. Beschreibe den **Request-Flow** in deiner Doku und bearbeite **Kurzübungen** und **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Planen Sie **2–3 UE**: (1) Architektur mod_php vs. FPM mit Diagramm, (2) Installation beider Pfade in parallelen Gruppen, (3) php.ini Prod vs. Dev (Vergleich mit Kapitel 2). **phpinfo()** kurz zeigen, dann löschen und Begründung wiederholen. Häufiger Fehler: falsche PHP-Version im FPM-Socket (`php8.3-fpm.sock` vs. 8.2) – `ls /run/php/` live demonstrieren. Nach php.ini-Änderung: Apache **restart**, FPM **reload/restart** – nicht nur Browser-Refresh.
-
 ---
 
 ## 5.1 Warum PHP serverseitig?

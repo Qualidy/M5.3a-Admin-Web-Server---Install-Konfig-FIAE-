@@ -32,9 +32,6 @@
 3. Dokumentiere deine lokalen Pfade und Einstellungen – du brauchst sie beim Vergleich mit Prod (Kapitel 7).
 4. Bearbeite die **Kurzübungen** und den **Workshop**.
 
-!!! info "Hinweis für Dozierende"
-    Planen Sie **2–3 Unterrichtseinheiten** (à 45 Min.): (1) Installation & Ports, (2) php.ini & Projektstruktur, (3) DB anlegen + PDO-Test. Viele Teilnehmende haben Windows-Laptops **ohne Adminrechte** – behandeln Sie Port 8080 als Standardpfad, nicht als Sonderfall. Live-Demo: `phpinfo()` zeigen, danach **sofort löschen** und erklären warum.
-
 ---
 
 ## 2.1 Warum lokal entwickeln?
