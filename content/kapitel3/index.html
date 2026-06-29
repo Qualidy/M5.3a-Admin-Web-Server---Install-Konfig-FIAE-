@@ -1,0 +1,1918 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel2/">
+      
+      
+        <link rel="next" href="../kapitel4/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 3 – Hyper-V Labor-VM & Netzwerk - M5.3a Admin: Web-Server – Install & Konfig [FIAE]</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-3-hyper-v-labor-vm-netzwerk" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-header__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Webserver installieren (Apache/NGINX)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Virtual Hosts & Umgebungen trennen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Grundsicherheit & Firewall (UFW)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 10 – Deployment, Logs & Web-Dashboards
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-nav__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-virtualisierung-und-hyper-v-uberblick" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Virtualisierung und Hyper-V – Überblick
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 Virtualisierung und Hyper-V – Überblick">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hyper-v-aktivieren-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hyper-V aktivieren (Windows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#die-drei-switch-typen-in-hyper-v" class="md-nav__link">
+    <span class="md-ellipsis">
+      Die drei Switch-Typen in Hyper-V
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-hyper-v-nat-switch-einrichten" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Hyper-V NAT-Switch einrichten
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 Hyper-V NAT-Switch einrichten">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schritt-fur-schritt-powershell-als-administrator" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schritt-für-Schritt (PowerShell als Administrator)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#33-linux-vm-erstellen-und-ubuntu-installieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Linux-VM erstellen und Ubuntu installieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.3 Linux-VM erstellen und Ubuntu installieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vm-anlage-im-hyper-v-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      VM-Anlage im Hyper-V Manager
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ubuntu-server-installation-kerneinstellungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ubuntu Server Installation – Kerneinstellungen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#34-statische-ip-mit-netplan" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Statische IP mit Netplan
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.4 Statische IP mit Netplan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schnittstelle-ermitteln" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schnittstelle ermitteln
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-konfiguration-etcnetplan01-labyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beispiel-Konfiguration /etc/netplan/01-lab.yaml
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#anwenden-und-prufen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Anwenden und prüfen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#netplan-vs-alte-methoden" class="md-nav__link">
+    <span class="md-ellipsis">
+      Netplan vs. alte Methoden
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#35-ssh-zugang-einrichten" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 SSH-Zugang einrichten
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 SSH-Zugang einrichten">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ssh-server-installieren-und-aktivieren-falls-nicht-im-installer" class="md-nav__link">
+    <span class="md-ellipsis">
+      SSH-Server installieren und aktivieren (falls nicht im Installer)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#erster-login-vom-windows-host-passwort" class="md-nav__link">
+    <span class="md-ellipsis">
+      Erster Login vom Windows-Host (Passwort)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-key-login-empfohlen-fur-labor-und-praxis" class="md-nav__link">
+    <span class="md-ellipsis">
+      SSH-Key-Login (empfohlen für Labor und Praxis)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-client-konfiguration-optional-aber-komfortabel" class="md-nav__link">
+    <span class="md-ellipsis">
+      SSH-Client-Konfiguration (optional, aber komfortabel)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#36-konnektivitat-und-internet-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 Konnektivität und Internet testen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.6 Konnektivität und Internet testen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vom-host-zur-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vom Host zur VM
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#in-der-vm-layer-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      In der VM – Layer-Test
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#37-system-vorbereiten-fur-kapitel-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.7 System vorbereiten für Kapitel 4
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.7 System vorbereiten für Kapitel 4">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nutzliche-diagnose-befehle-referenz" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nützliche Diagnose-Befehle (Referenz)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#38-haufige-probleme-und-losungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.8 Häufige Probleme und Lösungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#39-begriffe-glossar-referenz" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.9 Begriffe-Glossar (Referenz)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshop
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Webserver installieren (Apache/NGINX)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Virtual Hosts & Umgebungen trennen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Grundsicherheit & Firewall (UFW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 10 – Deployment, Logs & Web-Dashboards
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-3-hyper-v-labor-vm-netzwerk">Kapitel 3 – Hyper-V Labor-VM &amp; Netzwerk<a class="headerlink" href="#kapitel-3-hyper-v-labor-vm-netzwerk" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress">
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step active"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+</div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Wie du mit <strong>Hyper-V</strong> eine Linux-Labor-VM bereitstellst und an einen virtuellen Switch bindest</li>
+<li>Wie ein <strong>NAT-Switch</strong> mit <strong>internem Subnetz</strong> funktioniert und warum er für Schulungslabore ideal ist</li>
+<li>Wie du mit <strong>Netplan</strong> eine statische IP auf Ubuntu Server konfigurierst</li>
+<li>Wie du <strong>SSH-Zugang</strong> einrichtest (Passwort und Key), Konnektivität prüfst und typische Netzwerkprobleme löst</li>
+<li>Welche <strong>Netzwerk-Grundlagen</strong> (IP, Gateway, DNS, NAT) für Web-Server-Deployment in Kapitel 4–10 relevant sind</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Aktiviere <strong>Hyper-V</strong> auf dem Windows-Host (falls noch nicht geschehen) und plane dein Subnetz dokumentiert.</li>
+<li>Erstelle den <strong>NAT-Switch</strong> per PowerShell und vergib dem Host die Gateway-IP.</li>
+<li>Lege die <strong>Ubuntu-Server-VM</strong> an, installiere das Betriebssystem und konfiguriere <strong>Netplan</strong> mit statischer IP.</li>
+<li>Installiere <strong>openssh-server</strong>, teste <strong>Ping</strong> und <strong>SSH</strong> vom Host zur VM.</li>
+<li>Führe <strong>System-Updates</strong> durch und dokumentiere alle Netzwerkparameter – du brauchst sie in jedem folgenden Kapitel.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> und den <strong>Workshop</strong>.</li>
+</ol>
+<hr />
+<h2 id="31-virtualisierung-und-hyper-v-uberblick">3.1 Virtualisierung und Hyper-V – Überblick<a class="headerlink" href="#31-virtualisierung-und-hyper-v-uberblick" title="Permanent link">&para;</a></h2>
+<p><strong>Virtualisierung</strong> erlaubt es, mehrere Betriebssysteme auf einem physischen Rechner parallel zu betreiben. Jede <strong>VM (Virtual Machine)</strong> hat eigene virtuelle CPU, RAM, Festplatte und Netzwerkadapter – getrennt vom Host.</p>
+<p>In diesem Modul nutzt du <strong>Microsoft Hyper-V</strong> auf Windows 10/11 Pro oder Windows Server als Host. Die <strong>Linux-VM</strong> wird dein produktionsnaher Webserver – Apache/NGINX, PHP und MariaDB laufen später ausschließlich dort.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph Host["Windows-Host (Hyper-V)"]
+        HV[Hyper-V Manager]
+        NAT[NAT-Switch LabNAT\n10.0.0.1]
+        HV --&gt; NAT
+    end
+    subgraph VMs["Virtuelle Maschinen"]
+        VM1[web-lab-01\nUbuntu Server\n10.0.0.10]
+        VM2[optional: DB-VM\n10.0.0.11]
+    end
+  NAT --&gt; VM1
+  NAT --&gt; VM2
+  Host --&gt;|Internet| WAN([Heimnetz / Internet])</code></pre>
+<h3 id="hyper-v-aktivieren-windows">Hyper-V aktivieren (Windows)<a class="headerlink" href="#hyper-v-aktivieren-windows" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Windows-Features</strong> öffnen: <code>optionalfeatures.exe</code> oder Einstellungen → Apps → Optionale Features → Weitere Windows-Features.</li>
+<li><strong>Hyper-V</strong> aktivieren (inkl. Plattform und Verwaltungstools).</li>
+<li>Neustart durchführen.</li>
+<li><strong>Hyper-V Manager</strong> starten: <code>virtmgmt.msc</code></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Edition und Hardware</p>
+<p>Hyper-V ist in <strong>Windows Home</strong> nicht verfügbar. Prüfen: <code>systeminfo</code> → Zeile „Hyper-V-Anforderungen". <strong>SLAT</strong> (Second Level Address Translation) muss vom Prozessor unterstützt werden. In Firmenumgebungen kann Hyper-V durch Gruppenrichtlinien gesperrt sein – früh mit IT abstimmen.</p>
+</div>
+<h3 id="die-drei-switch-typen-in-hyper-v">Die drei Switch-Typen in Hyper-V<a class="headerlink" href="#die-drei-switch-typen-in-hyper-v" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Switch-Typ</th>
+<th>VMs sichtbar im Heimnetz?</th>
+<th>Internet für VMs?</th>
+<th>Typischer Einsatz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>External</strong></td>
+<td>Ja (eigene IP im LAN)</td>
+<td>Ja</td>
+<td>Produktion, wenn VM „echte" Netz-IP braucht</td>
+</tr>
+<tr>
+<td><strong>Internal</strong></td>
+<td>Nur Host ↔ VM</td>
+<td>Nur wenn Host NAT/Routing einrichtet</td>
+<td><strong>Labor (mit NAT)</strong></td>
+</tr>
+<tr>
+<td><strong>Private</strong></td>
+<td>Nein</td>
+<td>Nein</td>
+<td>Isolierte Testumgebung ohne Host-Zugang</td>
+</tr>
+</tbody>
+</table>
+<p>Für das Modul: <strong>Internal Switch + NAT auf dem Host</strong> – VMs sind vom Heimnetz isoliert, haben aber Internet für <code>apt update</code>.</p>
+<hr />
+<h2 id="32-hyper-v-nat-switch-einrichten">3.2 Hyper-V NAT-Switch einrichten<a class="headerlink" href="#32-hyper-v-nat-switch-einrichten" title="Permanent link">&para;</a></h2>
+<p>Ein <strong>NAT-Switch</strong> (Network Address Translation) gibt den VMs ein <strong>privates Subnetz</strong>. Der Windows-Host fungiert als <strong>Gateway</strong> und leitet ausgehenden Traffic ins Internet; eingehende Verbindungen von außen sind standardmäßig nicht direkt an die VM geroutet.</p>
+<pre class="mermaid"><code>flowchart LR
+    VM([VM 10.0.0.10]) --&gt; GW([Gateway 10.0.0.1\nHost vEthernet])
+    GW --&gt; NAT([Windows NAT\nLabNAT])
+    NAT --&gt; LAN([Physisches LAN\n192.168.x.x])
+    LAN --&gt; INT([Internet])</code></pre>
+<p><strong>Geplantes Labor-Subnetz (Kursstandard):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Wert</th>
+<th>Rolle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subnetz</td>
+<td><code>10.0.0.0/24</code></td>
+<td>254 nutzbare Host-Adressen</td>
+</tr>
+<tr>
+<td>Host-Gateway</td>
+<td><code>10.0.0.1</code></td>
+<td>NAT-Gateway auf dem Windows-Host</td>
+</tr>
+<tr>
+<td>Web-VM</td>
+<td><code>10.0.0.10</code></td>
+<td>Statische IP der Labor-VM</td>
+</tr>
+<tr>
+<td>Optional DB-VM</td>
+<td><code>10.0.0.11</code></td>
+<td>Falls DB getrennt (später)</td>
+</tr>
+<tr>
+<td>Switch-Name</td>
+<td><code>LabNAT</code></td>
+<td>Einheitlich im Kurs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schritt-fur-schritt-powershell-als-administrator">Schritt-für-Schritt (PowerShell als Administrator)<a class="headerlink" href="#schritt-fur-schritt-powershell-als-administrator" title="Permanent link">&para;</a></h3>
+<p><strong>1. Virtuellen Switch anlegen (Internal):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">New-VMSwitch</span> <span class="n">-SwitchName</span> <span class="s2">&quot;LabNAT&quot;</span> <span class="n">-SwitchType</span> <span class="n">Internal</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>2. Interne Schnittstelle finden:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">Get-NetAdapter</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span><span class="nv">$_</span><span class="p">.</span><span class="n">Name</span> <span class="o">-like</span> <span class="s2">&quot;*LabNAT*&quot;</span><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Typischer Name: <code>vEthernet (LabNAT)</code> – InterfaceAlias für die nächsten Befehle notieren.</p>
+<p><strong>3. IP-Adresse auf der Host-Schnittstelle setzen:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">New-NetIPAddress</span> <span class="n">-IPAddress</span> <span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="n">-PrefixLength</span> <span class="n">24</span> <span class="n">-InterfaceAlias</span> <span class="s2">&quot;vEthernet (LabNAT)&quot;</span>
+</code></pre></div></td></tr></table></div>
+<p>Falls die Adresse bereits existiert: <code>Get-NetIPAddress</code> prüfen oder vorher entfernen.</p>
+<p><strong>4. NAT-Regel erstellen:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">New-NetNat</span> <span class="n">-Name</span> <span class="n">LabNAT</span> <span class="n">-InternalIPInterfaceAddressPrefix</span> <span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">/</span><span class="n">24</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>5. Verifizieren:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">Get-VMSwitch</span>
+<span class="nb">Get-NetNat</span>
+<span class="nb">Get-NetIPAddress</span> <span class="n">-InterfaceAlias</span> <span class="s2">&quot;vEthernet (LabNAT)&quot;</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition info">
+<p class="admonition-title">Subnetz planen und dokumentieren</p>
+<p>Dokumentiere <strong>sofort</strong> in deiner Netzwerk-Doku: Switch-Name, Subnetz, Host-IP, geplante VM-IP, DNS-Server. Diese Tabelle ist Pflicht-Deliverable im Workshop und wird in Kapitel 4–10 bei jeder <code>curl</code>- und <code>ssh</code>-Befehlszeile gebraucht.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">NAT bereits vorhanden?</p>
+<p><code>New-NetNat</code> schlägt fehl, wenn <code>LabNAT</code> schon existiert. Prüfen mit <code>Get-NetNat</code>. Entfernen nur im Labor: <code>Remove-NetNat -Name LabNAT</code> – danach neu anlegen.</p>
+</div>
+<hr />
+<h2 id="33-linux-vm-erstellen-und-ubuntu-installieren">3.3 Linux-VM erstellen und Ubuntu installieren<a class="headerlink" href="#33-linux-vm-erstellen-und-ubuntu-installieren" title="Permanent link">&para;</a></h2>
+<h3 id="vm-anlage-im-hyper-v-manager">VM-Anlage im Hyper-V Manager<a class="headerlink" href="#vm-anlage-im-hyper-v-manager" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Empfehlung</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>web-lab-01</code></td>
+<td>Konsistent mit Workshop und Logs</td>
+</tr>
+<tr>
+<td>Generation</td>
+<td><strong>2</strong></td>
+<td>UEFI, Secure Boot, bessere Performance</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>min. <strong>2048 MB</strong>, besser <strong>4096 MB</strong></td>
+<td><code>apt upgrade</code> + Webserver + DB</td>
+</tr>
+<tr>
+<td>Festplatte</td>
+<td><strong>20–40 GB</strong>, dynamisch</td>
+<td>Ubuntu + Pakete + Logs</td>
+</tr>
+<tr>
+<td>Netzwerkadapter</td>
+<td><strong>LabNAT</strong></td>
+<td>NAT-Switch aus 3.2</td>
+</tr>
+<tr>
+<td>ISO</td>
+<td>Ubuntu Server <strong>24.04 LTS</strong></td>
+<td>LTS = Long Term Support, 5 Jahre Updates</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Schritte im Hyper-V Manager:</strong></p>
+<ol>
+<li><strong>Aktion</strong> → <strong>Neu</strong> → <strong>Virtuelle Maschine</strong>.</li>
+<li>Generation <strong>2</strong> wählen.</li>
+<li>Speicher zuweisen (4096 MB empfohlen).</li>
+<li>Netzwerk: virtuellen Switch <strong>LabNAT</strong> auswählen.</li>
+<li>Virtuelle Festplatte erstellen (z. B. 30 GB, dynamisch).</li>
+<li>Installation: Ubuntu Server ISO als „Startmedien" einbinden.</li>
+<li>VM starten und Installer durchlaufen.</li>
+</ol>
+<h3 id="ubuntu-server-installation-kerneinstellungen">Ubuntu Server Installation – Kerneinstellungen<a class="headerlink" href="#ubuntu-server-installation-kerneinstellungen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Installer-Schritt</th>
+<th>Empfehlung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprache</td>
+<td>Deutsch oder Englisch (englische Logs sind in der Admin-Praxis üblich)</td>
+</tr>
+<tr>
+<td>Netzwerk</td>
+<td>Zunächst DHCP OK – statische IP folgt per Netplan</td>
+</tr>
+<tr>
+<td>Hostname</td>
+<td><code>web-lab-01</code></td>
+</tr>
+<tr>
+<td>Benutzer</td>
+<td>z. B. <code>labadmin</code> – <strong>kein</strong> Root-Login per SSH</td>
+</tr>
+<tr>
+<td>OpenSSH</td>
+<td><strong>Installieren</strong> (Häkchen im Installer) – spart Schritt in 3.5</td>
+</tr>
+<tr>
+<td>Zusätzliche Pakete</td>
+<td>Keine (minimale Server-Installation)</td>
+</tr>
+</tbody>
+</table>
+<p>Nach der Installation: ISO aus den VM-Einstellungen <strong>entfernen</strong> (Boot-Reihenfolge), damit nicht erneut der Installer startet.</p>
+<hr />
+<h2 id="34-statische-ip-mit-netplan">3.4 Statische IP mit Netplan<a class="headerlink" href="#34-statische-ip-mit-netplan" title="Permanent link">&para;</a></h2>
+<p>Ab Ubuntu 18.04 ist <strong>Netplan</strong> der Standard für Netzwerkkonfiguration. Dateien liegen unter <code>/etc/netplan/</code> im <strong>YAML-Format</strong> – falsche Einrückung führt zu Fehlern.</p>
+<h3 id="schnittstelle-ermitteln">Schnittstelle ermitteln<a class="headerlink" href="#schnittstelle-ermitteln" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ip<span class="w"> </span>-br<span class="w"> </span>addr
+</code></pre></div></td></tr></table></div>
+<p>Typische Namen: <code>eth0</code> (Hyper-V Generation 2), <code>enp0s1</code>, <code>ens33</code> – <strong>nicht</strong> blind <code>eth0</code> kopieren!</p>
+<h3 id="beispiel-konfiguration-etcnetplan01-labyaml">Beispiel-Konfiguration <code>/etc/netplan/01-lab.yaml</code><a class="headerlink" href="#beispiel-konfiguration-etcnetplan01-labyaml" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">network</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
+<span class="w">  </span><span class="nt">renderer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">networkd</span>
+<span class="w">  </span><span class="nt">ethernets</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">eth0</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">addresses</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.10/24</span>
+<span class="w">    </span><span class="nt">routes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="w">        </span><span class="nt">via</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.0.0.1</span>
+<span class="w">    </span><span class="nt">nameservers</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">addresses</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.8.8.8</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.1.1.1</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Wichtig:</strong> YAML nutzt <strong>Leerzeichen</strong> (keine Tabs). <code>eth0</code> muss dem tatsächlichen Interface-Namen entsprechen.</p>
+<h3 id="anwenden-und-prufen">Anwenden und prüfen<a class="headerlink" href="#anwenden-und-prufen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>netplan<span class="w"> </span>generate
+sudo<span class="w"> </span>netplan<span class="w"> </span>apply
+ip<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>eth0
+ip<span class="w"> </span>route<span class="w"> </span>show<span class="w"> </span>default
+</code></pre></div></td></tr></table></div>
+<p><strong>Erwartung:</strong></p>
+<ul>
+<li>IP: <code>10.0.0.10/24</code></li>
+<li>Default Gateway: <code>10.0.0.1</code> über <code>eth0</code></li>
+<li>Vom Host: <code>ping 10.0.0.10</code> antwortet</li>
+</ul>
+<h3 id="netplan-vs-alte-methoden">Netplan vs. alte Methoden<a class="headerlink" href="#netplan-vs-alte-methoden" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Datei / Tool</th>
+<th>Status auf Ubuntu Server</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Netplan</strong></td>
+<td><code>/etc/netplan/*.yaml</code></td>
+<td><strong>Standard</strong></td>
+</tr>
+<tr>
+<td>ifupdown</td>
+<td><code>/etc/network/interfaces</code></td>
+<td>veraltet, nicht Standard</td>
+</tr>
+<tr>
+<td>NetworkManager</td>
+<td><code>nmcli</code></td>
+<td>eher Desktop</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Cloud-Init Konflikte</p>
+<p>Auf manchen Images existiert <code>50-cloud-init.yaml</code>. Statische IP dort <strong>oder</strong> in eigener Datei mit höherer Priorität (z. B. <code>01-lab.yaml</code>) – nicht doppelt konfigurieren. Bei Konflikt: Cloud-Init-Datei leeren oder deaktivieren (nur im Labor).</p>
+</div>
+<hr />
+<h2 id="35-ssh-zugang-einrichten">3.5 SSH-Zugang einrichten<a class="headerlink" href="#35-ssh-zugang-einrichten" title="Permanent link">&para;</a></h2>
+<p><strong>SSH (Secure Shell)</strong> ist der Standardweg, um Linux-Server remote zu administrieren – Terminal, Dateitransfer (<code>scp</code>), später Deploy (Kapitel 10). Webserver-Konfiguration erfolgt praktisch <strong>immer</strong> per SSH, nicht in der VM-Konsole.</p>
+<h3 id="ssh-server-installieren-und-aktivieren-falls-nicht-im-installer">SSH-Server installieren und aktivieren (falls nicht im Installer)<a class="headerlink" href="#ssh-server-installieren-und-aktivieren-falls-nicht-im-installer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>openssh-server<span class="w"> </span>-y
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>ssh
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>ssh
+</code></pre></div></td></tr></table></div>
+<p>Standard-Port: <strong>22</strong>. Lauscht auf allen Interfaces (<code>0.0.0.0:22</code>).</p>
+<h3 id="erster-login-vom-windows-host-passwort">Erster Login vom Windows-Host (Passwort)<a class="headerlink" href="#erster-login-vom-windows-host-passwort" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">ssh</span> <span class="n">labadmin</span><span class="nv">@10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span>
+</code></pre></div></td></tr></table></div>
+<p>Beim ersten Kontakt: Fingerprint bestätigen (<code>yes</code>). Passwort des Linux-Benutzers eingeben.</p>
+<h3 id="ssh-key-login-empfohlen-fur-labor-und-praxis">SSH-Key-Login (empfohlen für Labor und Praxis)<a class="headerlink" href="#ssh-key-login-empfohlen-fur-labor-und-praxis" title="Permanent link">&para;</a></h3>
+<p><strong>Auf dem Windows-Host (PowerShell oder OpenSSH-Client):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">ssh-keygen</span> <span class="n">-t</span> <span class="n">ed25519</span> <span class="o">-f</span> <span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">lab_vm</span> <span class="n">-C</span> <span class="s2">&quot;lab-web-vm&quot;</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Public Key auf die VM kopieren:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">type </span><span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">lab_vm</span><span class="p">.</span><span class="n">pub</span> <span class="p">|</span> <span class="n">ssh</span> <span class="n">labadmin</span><span class="nv">@10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span> <span class="s2">&quot;mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys&quot;</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Login mit Key:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">ssh</span> <span class="n">-i</span> <span class="nv">$env:USERPROFILE</span><span class="p">\.</span><span class="n">ssh</span><span class="p">\</span><span class="n">lab_vm</span> <span class="n">labadmin</span><span class="nv">@10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="ssh-client-konfiguration-optional-aber-komfortabel">SSH-Client-Konfiguration (optional, aber komfortabel)<a class="headerlink" href="#ssh-client-konfiguration-optional-aber-komfortabel" title="Permanent link">&para;</a></h3>
+<p>Datei <code>C:\Users\&lt;Name&gt;\.ssh\config</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>Host web-lab
+    HostName 10.0.0.10
+    User labadmin
+    IdentityFile ~/.ssh/lab_vm
+</code></pre></div></td></tr></table></div>
+<p>Danach: <code>ssh web-lab</code></p>
+<table>
+<thead>
+<tr>
+<th>Authentifizierung</th>
+<th>Vorteil</th>
+<th>Nachteil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Passwort</td>
+<td>Schnell für erste Tests</td>
+<td>Brute-Force-Risiko, unhandlich</td>
+</tr>
+<tr>
+<td><strong>SSH-Key</strong></td>
+<td>Sicher, automatisierbar</td>
+<td>Key-Verwaltung nötig</td>
+</tr>
+<tr>
+<td>Key + Passwort</td>
+<td>Zusätzliche Absicherung</td>
+<td>Komplexer im Labor</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">SSH-Key statt Passwort</p>
+<p>Für das Labor und die Praxis empfiehlt sich ein <strong>SSH-Key-Pair</strong>. Passwort-Login kann später deaktiviert werden (<code>PasswordAuthentication no</code> in <code>/etc/ssh/sshd_config</code>) – <strong>nur</strong> wenn Key-Login getestet ist!</p>
+</div>
+<hr />
+<h2 id="36-konnektivitat-und-internet-testen">3.6 Konnektivität und Internet testen<a class="headerlink" href="#36-konnektivitat-und-internet-testen" title="Permanent link">&para;</a></h2>
+<p>Systematische Tests vom <strong>Windows-Host</strong> und <strong>in der VM</strong>:</p>
+<h3 id="vom-host-zur-vm">Vom Host zur VM<a class="headerlink" href="#vom-host-zur-vm" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">ping</span> <span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span>
+<span class="nb">Test-NetConnection</span> <span class="n">-ComputerName</span> <span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span> <span class="n">-Port</span> <span class="n">22</span>
+<span class="n">ssh</span> <span class="n">labadmin</span><span class="nv">@10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="in-der-vm-layer-test">In der VM – Layer-Test<a class="headerlink" href="#in-der-vm-layer-test" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Lokale IP</span>
+ip<span class="w"> </span>addr
+
+<span class="c1"># Gateway erreichbar?</span>
+ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">10</span>.0.0.1
+
+<span class="c1"># DNS + Internet</span>
+ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span>google.com
+curl<span class="w"> </span>-I<span class="w"> </span>https://ubuntu.com
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Erwartung</th>
+<th>Wenn fehlgeschlagen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ping 10.0.0.1</code></td>
+<td>Antwort vom Host</td>
+<td>NAT/IP auf Host prüfen</td>
+</tr>
+<tr>
+<td><code>ping 10.0.0.10</code> vom Host</td>
+<td>Antwort von VM</td>
+<td>Netplan, Firewall (UFW später), Switch</td>
+</tr>
+<tr>
+<td><code>ping google.com</code> in VM</td>
+<td>Antwort</td>
+<td>DNS in Netplan, NAT auf Host</td>
+</tr>
+<tr>
+<td><code>ssh labadmin@10.0.0.10</code></td>
+<td>Shell-Login</td>
+<td>sshd, Port 22, Credentials/Key</td>
+</tr>
+<tr>
+<td><code>curl -I http://10.0.0.10</code></td>
+<td>Später in K4: HTTP 200</td>
+<td>Webserver noch nicht installiert = normal</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>sequenceDiagram
+    participant H as Windows-Host
+    participant G as Gateway 10.0.0.1
+    participant V as VM 10.0.0.10
+    participant I as Internet
+
+    H-&gt;&gt;V: ping / ssh (Layer 3)
+    V-&gt;&gt;G: ping Gateway
+    G-&gt;&gt;I: NAT ausgehend
+    I--&gt;&gt;G: Antwort
+    G--&gt;&gt;V: Antwort</code></pre>
+<hr />
+<h2 id="37-system-vorbereiten-fur-kapitel-4">3.7 System vorbereiten für Kapitel 4<a class="headerlink" href="#37-system-vorbereiten-fur-kapitel-4" title="Permanent link">&para;</a></h2>
+<p>Bevor Apache oder NGINX installiert werden, sollte die VM <strong>sauber und aktuell</strong> sein:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>autoremove<span class="w"> </span>-y
+</code></pre></div></td></tr></table></div>
+<p><strong>Checkliste:</strong></p>
+<ul>
+<li>[ ] Internetzugang in der VM (<code>ping google.com</code>)</li>
+<li>[ ] SSH vom Host funktioniert (Key oder Passwort)</li>
+<li>[ ] Statische IP <code>10.0.0.10</code> persistent nach Reboot</li>
+<li>[ ] Hostname dokumentiert (<code>web-lab-01</code>)</li>
+<li>[ ] System-Updates durchgeführt</li>
+<li>[ ] Netzwerk-Dokumentation vollständig (Tabelle Host, VM, Gateway, DNS, Switch)</li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    A([Hyper-V NAT-Switch]) --&gt; B([Linux-VM installiert])
+    B --&gt; C([Netplan statische IP])
+    C --&gt; D([SSH-Zugang])
+    D --&gt; E([apt update / upgrade])
+    E --&gt; F([Webserver installieren\nKapitel 4])</code></pre>
+<h3 id="nutzliche-diagnose-befehle-referenz">Nützliche Diagnose-Befehle (Referenz)<a class="headerlink" href="#nutzliche-diagnose-befehle-referenz" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Befehl</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip -br addr</code></td>
+<td>Kurze Interface-Übersicht</td>
+</tr>
+<tr>
+<td><code>ip route</code></td>
+<td>Routing-Tabelle, Default Gateway</td>
+</tr>
+<tr>
+<td><code>resolvectl status</code></td>
+<td>DNS-Konfiguration</td>
+</tr>
+<tr>
+<td><code>ss -tlnp</code></td>
+<td>Lauschende Ports (sshd = 22)</td>
+</tr>
+<tr>
+<td><code>journalctl -u ssh -n 20</code></td>
+<td>SSH-Dienst-Logs</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="38-haufige-probleme-und-losungen">3.8 Häufige Probleme und Lösungen<a class="headerlink" href="#38-haufige-probleme-und-losungen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Mögliche Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VM hat keine IP</td>
+<td>Netplan falsch, Interface-Name falsch</td>
+<td><code>ip -br addr</code>, YAML korrigieren, <code>netplan apply</code></td>
+</tr>
+<tr>
+<td>Host pingt VM nicht</td>
+<td>Falsche IP, Switch nicht verbunden</td>
+<td>VM-Einstellungen → Netzwerkadapter = LabNAT</td>
+</tr>
+<tr>
+<td>VM pingt Gateway nicht</td>
+<td>Host-IP 10.0.0.1 fehlt auf vEthernet</td>
+<td><code>New-NetIPAddress</code> wiederholen</td>
+</tr>
+<tr>
+<td>VM pingt Internet nicht</td>
+<td>NAT fehlt oder DNS falsch</td>
+<td><code>Get-NetNat</code>, nameservers in Netplan</td>
+</tr>
+<tr>
+<td>SSH „Connection refused"</td>
+<td>sshd nicht installiert/gestartet</td>
+<td><code>sudo systemctl start ssh</code></td>
+</tr>
+<tr>
+<td>SSH „Permission denied"</td>
+<td>Falscher User/Key</td>
+<td><code>authorized_keys</code>, Rechte 600/700</td>
+</tr>
+<tr>
+<td>SSH hängt / timeout</td>
+<td>Falsche IP, Firewall</td>
+<td>IP prüfen, UFW später – im Lab meist aus</td>
+</tr>
+<tr>
+<td>Nach Reboot andere IP</td>
+<td>Cloud-Init überschreibt Netplan</td>
+<td><code>01-lab.yaml</code> Priorität, cloud-init anpassen</td>
+</tr>
+<tr>
+<td>Hyper-V startet nicht</td>
+<td>Home Edition, SLAT fehlt</td>
+<td>Pro-Edition oder VirtualBox-Fallback</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Windows-Firewall auf dem Host</p>
+<p>In seltenen Fällen blockiert die Windows-Firewall NAT oder ICMP zwischen Host und VM. Für das Labor: Regel für vEthernet (LabNAT) prüfen oder temporär testen mit deaktivierter Firewall – <strong>nur im isolierten Labor</strong>, nicht als Dauerlösung.</p>
+</div>
+<hr />
+<h2 id="39-begriffe-glossar-referenz">3.9 Begriffe-Glossar (Referenz)<a class="headerlink" href="#39-begriffe-glossar-referenz" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hyper-V</strong></td>
+<td>Microsoft-Hypervisor für VMs auf Windows</td>
+</tr>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Network Address Translation – private IPs → öffentliche IP des Hosts</td>
+</tr>
+<tr>
+<td><strong>Internal Switch</strong></td>
+<td>Virtuelles LAN nur zwischen Host und VMs</td>
+</tr>
+<tr>
+<td><strong>Gateway</strong></td>
+<td>Router im Subnetz – hier der Host (<code>10.0.0.1</code>)</td>
+</tr>
+<tr>
+<td><strong>Subnetz / Prefix</strong></td>
+<td><code>10.0.0.0/24</code> = 256 Adressen, 24 Bit Netzmaske</td>
+</tr>
+<tr>
+<td><strong>Netplan</strong></td>
+<td>YAML-basierte Netzwerkkonfiguration auf Ubuntu</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>Verschlüsseltes Remote-Login (Port 22)</td>
+</tr>
+<tr>
+<td><strong>sshd</strong></td>
+<td>SSH-Server-Daemon auf Linux</td>
+</tr>
+<tr>
+<td><strong>authorized_keys</strong></td>
+<td>Datei mit erlaubten Public Keys für Key-Login</td>
+</tr>
+<tr>
+<td><strong>Default Route</strong></td>
+<td>Pfad für Traffic außerhalb des lokalen Subnetzes</td>
+</tr>
+<tr>
+<td><strong>DNS</strong></td>
+<td>Auflösung von Hostnamen zu IP-Adressen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> NAT-Switch Grundlagen</summary>
+<ol>
+<li>Was ist der Zweck eines <strong>Hyper-V NAT-Switches</strong>?</li>
+<li>Welche IP hat typischerweise der <strong>Windows-Host</strong> als Gateway im Lab-Subnetz 10.0.0.0/24?</li>
+<li>Nenne einen Vorteil gegenüber „External Switch" für ein Übungslabor.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>NAT = Network Address Translation; VMs teilen Internet über den Host.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>VMs erhalten internes Subnetz mit Internet über NAT des Hosts</li>
+<li>10.0.0.1</li>
+<li>VMs nicht direkt im Heimnetz exponiert; reproduzierbares isoliertes Subnetz</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> VM-Netzwerk konfigurieren</summary>
+<p>Deine VM soll die statische IP <strong>10.0.0.10/24</strong> mit Gateway <strong>10.0.0.1</strong> nutzen.</p>
+<ol>
+<li>Welche Datei konfigurierst du unter Ubuntu Server (Netplan)?</li>
+<li>Welcher Befehl wendet die Konfiguration an?</li>
+<li>Wie testest du Internet-Konnektivität von der VM?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Netplan liegt unter /etc/netplan/; ping oder curl nach extern.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>/etc/netplan/*.yaml (z. B. 01-lab.yaml)</li>
+<li>sudo netplan apply</li>
+<li>ping 8.8.8.8 oder ping google.com; optional curl -I https://ubuntu.com</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> SSH absichern (Lab)</summary>
+<ol>
+<li>Welches Paket installierst du für SSH auf Ubuntu Server?</li>
+<li>Wie aktivierst du den Dienst beim Boot?</li>
+<li>Nenne <strong>zwei</strong> Maßnahmen, um SSH sicherer zu machen (auch für späteres Kapitel 8).</li>
+<li>Wie verbindest du dich vom Windows-Host mit der VM?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>systemctl enable --now; Key-Auth und PermitRootLogin no.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>openssh-server</li>
+<li>sudo systemctl enable --now ssh</li>
+<li>z. B. SSH-Key statt Passwort; PermitRootLogin no; Fail2ban; starker User</li>
+<li>ssh benutzer@10.0.0.10</li>
+</ol>
+</details>
+</details>
+<hr />
+<h2 id="workshop">Workshop<a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--4">Workshop</span> Hyper-V Labor-VM bereitstellen</summary>
+<p><strong>Szenario:</strong> Du richtest die Labor-VM für das Web-Server-Modul ein.</p>
+<hr />
+<p><strong>Aufgabe:</strong></p>
+<ol>
+<li>Erstelle einen <strong>NAT-Switch</strong> (Name, Subnetz, Host-IP dokumentieren).</li>
+<li>Installiere <strong>Ubuntu Server LTS</strong> mit min. 2 GB RAM, 20 GB Disk, statischer IP 10.0.0.10.</li>
+<li>Installiere <strong>openssh-server</strong>, richte <strong>SSH-Key-Login</strong> vom Host ein.</li>
+<li>Führe <code>apt update &amp;&amp; apt upgrade</code> aus.</li>
+<li>Erstelle eine <strong>Netzwerk-Dokumentation</strong>: Tabelle mit Host-IP, VM-IP, Gateway, DNS, Switch-Name.</li>
+<li>Nachweis: Screenshot <code>ping 10.0.0.10</code> vom Host + erfolgreicher SSH-Login.</li>
+</ol>
+<p><strong>Deliverables:</strong> Netzwerk-Doku + Screenshots</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Dokumentiere alle IPs – du brauchst sie in Kapitel 4–10 wieder.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Bewertung: NAT funktioniert; VM erreichbar; SSH mit Key; Updates durchgeführt; Doku vollständig und nachvollziehbar.</p>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel2/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 2 – Entwicklungsumgebung (XAMPP &amp; lokal)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel4/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 4 – Webserver installieren (Apache/NGINX)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 4 – Webserver installieren (Apache/NGINX)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

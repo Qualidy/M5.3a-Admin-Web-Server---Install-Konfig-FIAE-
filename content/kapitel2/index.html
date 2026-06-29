@@ -1,0 +1,1814 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel1/">
+      
+      
+        <link rel="next" href="../kapitel3/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal) - M5.3a Admin: Web-Server – Install & Konfig [FIAE]</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-2-entwicklungsumgebung-xampp-lokal" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-header__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Webserver installieren (Apache/NGINX)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Virtual Hosts & Umgebungen trennen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Grundsicherheit & Firewall (UFW)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 10 – Deployment, Logs & Web-Dashboards
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-nav__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-warum-lokal-entwickeln" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Warum lokal entwickeln?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-xampp-komponenten-und-installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 XAMPP – Komponenten und Installation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 XAMPP – Komponenten und Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enthaltene-dienste" class="md-nav__link">
+    <span class="md-ellipsis">
+      Enthaltene Dienste
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Installation (Windows)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-macos-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      Installation (macOS / Linux)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-apache-ohne-administratorrechte-port-8080" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Apache ohne Administratorrechte – Port 8080
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Apache ohne Administratorrechte – Port 8080">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schritt-fur-schritt-windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schritt-für-Schritt (Windows)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-documentroot-und-projektstruktur" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 DocumentRoot und Projektstruktur
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.4 DocumentRoot und Projektstruktur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wo-liegen-die-webdateien" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wo liegen die Webdateien?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empfohlene-projektstruktur-von-anfang-an" class="md-nav__link">
+    <span class="md-ellipsis">
+      Empfohlene Projektstruktur (von Anfang an!)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#documentroot-in-xampp-anpassen-optional-fortgeschritten" class="md-nav__link">
+    <span class="md-ellipsis">
+      DocumentRoot in XAMPP anpassen (optional, fortgeschritten)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-erste-php-seite-und-phpini" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Erste PHP-Seite und php.ini
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5 Erste PHP-Seite und php.ini">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#minimale-testdatei" class="md-nav__link">
+    <span class="md-ellipsis">
+      Minimale Testdatei
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phpinfo-nur-kurz-nutzen" class="md-nav__link">
+    <span class="md-ellipsis">
+      phpinfo() – nur kurz nutzen!
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phpini-finden-und-anpassen" class="md-nav__link">
+    <span class="md-ellipsis">
+      php.ini finden und anpassen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-lokale-mariadbmysql-einrichten" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Lokale MariaDB/MySQL einrichten
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6 Lokale MariaDB/MySQL einrichten">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dienst-starten" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dienst starten
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phpmyadmin" class="md-nav__link">
+    <span class="md-ellipsis">
+      phpMyAdmin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#datenbank-und-user-anlegen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Datenbank und User anlegen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configdevphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      config.dev.php
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pdo-verbindung-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      PDO-Verbindung testen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-dev-vs-prod-was-du-jetzt-schon-richtig-machst" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.7 Dev vs. Prod – was du jetzt schon richtig machst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#28-haufige-probleme-und-losungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.8 Häufige Probleme und Lösungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshop
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Webserver installieren (Apache/NGINX)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Virtual Hosts & Umgebungen trennen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Grundsicherheit & Firewall (UFW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 10 – Deployment, Logs & Web-Dashboards
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-2-entwicklungsumgebung-xampp-lokal">Kapitel 2 – Entwicklungsumgebung (XAMPP &amp; lokal)<a class="headerlink" href="#kapitel-2-entwicklungsumgebung-xampp-lokal" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress">
+  <div class="step done"></div>
+  <div class="step active"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+</div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Warum eine <strong>lokale Entwicklungsumgebung</strong> vor dem Server-Deployment unverzichtbar ist</li>
+<li>Wie du <strong>XAMPP</strong> installierst, konfigurierst und <strong>ohne Administratorrechte</strong> betreibst</li>
+<li>Wo <strong>DocumentRoot</strong>, <code>php.ini</code> und MySQL-Konfiguration liegen und was du dort anpasst</li>
+<li>Wie du eine <strong>Projektstruktur</strong> anlegst, die später 1:1 auf die Linux-VM deploybar ist</li>
+<li>Wie du die lokale MariaDB für die Beispiel-Webapp vorbereitest</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Installiere XAMPP (oder nutze eine portable Installation) und starte Apache sowie MySQL.</li>
+<li>Passe bei Bedarf den <strong>Port</strong> an (8080), lege die <strong>Projektstruktur</strong> an und teste PHP + DB.</li>
+<li>Dokumentiere deine lokalen Pfade und Einstellungen – du brauchst sie beim Vergleich mit Prod (Kapitel 7).</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> und den <strong>Workshop</strong>.</li>
+</ol>
+<hr />
+<h2 id="21-warum-lokal-entwickeln">2.1 Warum lokal entwickeln?<a class="headerlink" href="#21-warum-lokal-entwickeln" title="Permanent link">&para;</a></h2>
+<p>Bevor du einen Webserver auf einer Linux-VM konfigurierst, entwickelst und testest du die Anwendung <strong>lokal</strong>. Das spart Zeit und vermeidet Fehler auf dem „echten" Server.</p>
+<table>
+<thead>
+<tr>
+<th>Vorteil lokaler Entwicklung</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schnelle Feedback-Schleife</strong></td>
+<td>Datei speichern → Browser refresh – kein Deploy nötig</td>
+</tr>
+<tr>
+<td><strong>Offline möglich</strong></td>
+<td>Kein Internet/VM nötig zum Coden</td>
+</tr>
+<tr>
+<td><strong>Kein Risiko für Prod</strong></td>
+<td>Fehlerhafte SQL-Abfrage zerstört nur die Dev-DB</td>
+</tr>
+<tr>
+<td><strong>Debugging</strong></td>
+<td>Fehler direkt im Browser sichtbar (<code>display_errors</code>)</td>
+</tr>
+<tr>
+<td><strong>Kostenlos</strong></td>
+<td>XAMPP ist frei, läuft auf dem eigenen Rechner</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Der typische Workflow in diesem Modul:</strong></p>
+<pre class="mermaid"><code>flowchart LR
+    A([Idee / Anforderung]) --&gt; B([Lokal in XAMPP\nentwickeln &amp; testen])
+    B --&gt; C([Git commit\nohne Secrets])
+    C --&gt; D([Deploy auf Linux-VM\nKapitel 10])
+    D --&gt; E([Prod-Test\nLogs prüfen])
+    E --&gt;|Bug| B</code></pre>
+<p>Die <strong>gleiche Projektstruktur</strong> (<code>public/</code>, <code>src/</code>, <code>config/</code>) soll lokal und auf der VM funktionieren – nur die Konfiguration (Pfade, Passwörter, Ports) unterscheidet sich.</p>
+<hr />
+<h2 id="22-xampp-komponenten-und-installation">2.2 XAMPP – Komponenten und Installation<a class="headerlink" href="#22-xampp-komponenten-und-installation" title="Permanent link">&para;</a></h2>
+<p><strong>XAMPP</strong> (Cross-Platform, Apache, MariaDB/MySQL, PHP, Perl) ist ein vorkonfiguriertes Paket für lokale Webentwicklung. Es ist <strong>kein</strong> Produktions-Setup – bewusst offen und einfach.</p>
+<h3 id="enthaltene-dienste">Enthaltene Dienste<a class="headerlink" href="#enthaltene-dienste" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Komponente</th>
+<th>Standard-Port</th>
+<th>Aufgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Apache</strong></td>
+<td>80 (bzw. 8080)</td>
+<td>Webserver, liefert PHP aus</td>
+</tr>
+<tr>
+<td><strong>MariaDB/MySQL</strong></td>
+<td>3306</td>
+<td>Relationale Datenbank</td>
+</tr>
+<tr>
+<td><strong>PHP</strong></td>
+<td>–</td>
+<td>Als <strong>mod_php</strong> in Apache eingebunden</td>
+</tr>
+<tr>
+<td><strong>phpMyAdmin</strong></td>
+<td>über Apache</td>
+<td>Web-GUI für SQL (nur lokal!)</td>
+</tr>
+<tr>
+<td><strong>FileZilla FTP</strong> (optional)</td>
+<td>21</td>
+<td>Nicht für dieses Modul nötig</td>
+</tr>
+</tbody>
+</table>
+<h3 id="installation-windows">Installation (Windows)<a class="headerlink" href="#installation-windows" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Installer von <a href="https://www.apachefriends.org/">apachefriends.org</a> laden (PHP-Version notieren, z. B. 8.2).</li>
+<li>Installationspfad wählen – Standard: <code>C:\xampp\</code>.</li>
+<li>Im <strong>XAMPP Control Panel</strong> Apache und MySQL starten (grüne Markierung).</li>
+<li>Browser: <code>http://localhost/</code> – XAMPP-Startseite erscheint.</li>
+</ol>
+<h3 id="installation-macos-linux">Installation (macOS / Linux)<a class="headerlink" href="#installation-macos-linux" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Plattform</th>
+<th>Pfad / Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>/Applications/XAMPP/</code> – ggf. <code>sudo</code> für Ports unter 1024</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>/opt/lampp/</code> – <code>sudo /opt/lampp/lampp start</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">XAMPP niemals produktiv exponieren</p>
+<p>Standard-Passwörter, offene Ports und Debug-Einstellungen machen XAMPP <strong>angreifbar</strong>, wenn der Rechner im Netz erreichbar ist. Nur <strong>localhost</strong> nutzen, Firewall beachten, nach dem Arbeiten Dienste stoppen.</p>
+</div>
+<hr />
+<h2 id="23-apache-ohne-administratorrechte-port-8080">2.3 Apache ohne Administratorrechte – Port 8080<a class="headerlink" href="#23-apache-ohne-administratorrechte-port-8080" title="Permanent link">&para;</a></h2>
+<p>Unter Windows bindet Apache standardmäßig <strong>Port 80</strong>. Dafür sind oft <strong>Administratorrechte</strong> nötig – in Schulungsräumen und Firmen-Laptops häufig nicht verfügbar.</p>
+<p><strong>Lösung:</strong> Apache auf einen <strong>hohen Port</strong> (&gt; 1024) umstellen, z. B. <strong>8080</strong> oder <strong>8888</strong>.</p>
+<h3 id="schritt-fur-schritt-windows">Schritt-für-Schritt (Windows)<a class="headerlink" href="#schritt-fur-schritt-windows" title="Permanent link">&para;</a></h3>
+<ol>
+<li>XAMPP Control Panel → Apache <strong>Stop</strong>.</li>
+<li>Datei öffnen: <code>C:\xampp\apache\conf\httpd.conf</code></li>
+<li>Zeile suchen und ändern:</li>
+</ol>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">Listen</span><span class="w"> </span><span class="m">80</span>
+</code></pre></div></td></tr></table></div>
+<p>wird zu:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">Listen</span><span class="w"> </span><span class="m">8080</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Optional – ServerName anpassen (Kommentar entfernen):</li>
+</ol>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">ServerName</span><span class="w"> </span>localhost:8080
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Apache <strong>Start</strong> – Browser: <code>http://localhost:8080/</code></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Admin nötig?</th>
+<th>Typischer Konflikt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80</td>
+<td>oft ja</td>
+<td>IIS, Skype, andere Webserver</td>
+</tr>
+<tr>
+<td>443</td>
+<td>oft ja</td>
+<td>HTTPS lokal selten nötig</td>
+</tr>
+<tr>
+<td>8080</td>
+<td>nein</td>
+<td>andere Dev-Tools prüfen</td>
+</tr>
+<tr>
+<td>8888</td>
+<td>nein</td>
+<td>Alternative</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Port-Konflikte debuggen</p>
+<p>Wenn Apache nicht startet: Im Control Panel auf <strong>Logs</strong> klicken oder <code>error.log</code> in <code>C:\xampp\apache\logs\</code> lesen. Häufig: „Address already in use" → anderen Port wählen oder blockierenden Dienst beenden.</p>
+</div>
+<hr />
+<h2 id="24-documentroot-und-projektstruktur">2.4 DocumentRoot und Projektstruktur<a class="headerlink" href="#24-documentroot-und-projektstruktur" title="Permanent link">&para;</a></h2>
+<h3 id="wo-liegen-die-webdateien">Wo liegen die Webdateien?<a class="headerlink" href="#wo-liegen-die-webdateien" title="Permanent link">&para;</a></h3>
+<p>Die <strong>DocumentRoot</strong> (Dokumentwurzel) ist das Verzeichnis, das Apache als „Wurzel" der Website behandelt. Alles <strong>darunter</strong> ist per URL erreichbar – deshalb nur <code>public/</code> als Root in echten Projekten.</p>
+<table>
+<thead>
+<tr>
+<th>Plattform</th>
+<th>Standard DocumentRoot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XAMPP Windows</td>
+<td><code>C:\xampp\htdocs\</code></td>
+</tr>
+<tr>
+<td>XAMPP macOS</td>
+<td><code>/Applications/XAMPP/xamppfiles/htdocs/</code></td>
+</tr>
+<tr>
+<td>XAMPP Linux</td>
+<td><code>/opt/lampp/htdocs/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="empfohlene-projektstruktur-von-anfang-an">Empfohlene Projektstruktur (von Anfang an!)<a class="headerlink" href="#empfohlene-projektstruktur-von-anfang-an" title="Permanent link">&para;</a></h3>
+<p>Lege <strong>nicht</strong> alles flach in <code>htdocs/</code> ab, sondern strukturiert:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code>C:\xampp\htdocs\webapp\
+├── public\                 ← DocumentRoot (später auch auf der VM!)
+│   ├── index.php
+│   ├── login.php
+│   └── assets\
+│       ├── css\
+│       └── js\
+├── src\
+│   ├── Database.php
+│   ├── Auth.php
+│   └── ArticleRepository.php
+├── templates\
+│   ├── layout.php
+│   └── articles\
+├── config\
+│   └── config.dev.php
+├── sql\
+│   └── schema.sql
+├── .env.example
+└── .gitignore
+</code></pre></div></td></tr></table></div>
+<p><strong>Warum <code>public/</code> als DocumentRoot?</strong></p>
+<ul>
+<li><code>src/</code>, <code>config/</code> und <code>.env</code> liegen <strong>außerhalb</strong> der URL-Reichweite.</li>
+<li>Auf der VM konfigurierst du den Virtual Host genau so (Kapitel 7).</li>
+<li>Entspricht dem <strong>Front-Controller-Pattern</strong> professioneller PHP-Apps.</li>
+</ul>
+<h3 id="documentroot-in-xampp-anpassen-optional-fortgeschritten">DocumentRoot in XAMPP anpassen (optional, fortgeschritten)<a class="headerlink" href="#documentroot-in-xampp-anpassen-optional-fortgeschritten" title="Permanent link">&para;</a></h3>
+<p>In <code>httpd.conf</code> oder einer Virtual-Host-Datei:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">DocumentRoot</span><span class="w"> </span><span class="s2">&quot;C:/xampp/htdocs/webapp/public&quot;</span>
+<span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">&quot;C:/xampp/htdocs/webapp/public&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nb">AllowOverride</span><span class="w"> </span><span class="k">All</span>
+<span class="w">    </span><span class="nb">Require</span><span class="w"> </span><span class="k">all</span><span class="w"> </span>granted
+<span class="nt">&lt;/Directory&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>Apache neu starten. Aufruf: <code>http://localhost:8080/</code> lädt <code>public/index.php</code>.</p>
+<hr />
+<h2 id="25-erste-php-seite-und-phpini">2.5 Erste PHP-Seite und php.ini<a class="headerlink" href="#25-erste-php-seite-und-phpini" title="Permanent link">&para;</a></h2>
+<h3 id="minimale-testdatei">Minimale Testdatei<a class="headerlink" href="#minimale-testdatei" title="Permanent link">&para;</a></h3>
+<p>Datei <code>public/index.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="k">echo</span> <span class="s1">&#39;&lt;h1&gt;Dev-Umgebung OK&lt;/h1&gt;&#39;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s1">&#39;&lt;p&gt;PHP-Version: &#39;</span> <span class="o">.</span> <span class="k">PHP_VERSION</span> <span class="o">.</span> <span class="s1">&#39;&lt;/p&gt;&#39;</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s1">&#39;&lt;p&gt;Document Root: &#39;</span> <span class="o">.</span> <span class="nv">$_SERVER</span><span class="p">[</span><span class="s1">&#39;DOCUMENT_ROOT&#39;</span><span class="p">]</span> <span class="o">.</span> <span class="s1">&#39;&lt;/p&gt;&#39;</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Aufruf: <code>http://localhost:8080/</code> (wenn DocumentRoot = <code>public/</code>).</p>
+<h3 id="phpinfo-nur-kurz-nutzen">phpinfo() – nur kurz nutzen!<a class="headerlink" href="#phpinfo-nur-kurz-nutzen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="nb">phpinfo</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<p>Die Ausgabe zeigt: geladene Extensions, <code>php.ini</code>-Pfad, Limits (<code>upload_max_filesize</code>, <code>memory_limit</code>). <strong>Nach dem Test löschen</strong> – nie committen, nie auf Prod lassen.</p>
+<h3 id="phpini-finden-und-anpassen">php.ini finden und anpassen<a class="headerlink" href="#phpini-finden-und-anpassen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Plattform</th>
+<th>Typischer Pfad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XAMPP Windows</td>
+<td><code>C:\xampp\php\php.ini</code></td>
+</tr>
+<tr>
+<td>Linux VM (später)</td>
+<td><code>/etc/php/8.x/apache2/php.ini</code> oder <code>.../fpm/php.ini</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wichtige Entwicklungs-Einstellungen:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="na">display_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">On</span>
+<span class="na">display_startup_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">On</span>
+<span class="na">error_reporting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">E_ALL</span>
+<span class="na">log_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">On</span>
+<span class="na">date.timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Europe/Berlin</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Direktive</th>
+<th>Dev</th>
+<th>Prod (VM)</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>display_errors</code></td>
+<td>On</td>
+<td><strong>Off</strong></td>
+<td>Fehler im Browser anzeigen</td>
+</tr>
+<tr>
+<td><code>error_reporting</code></td>
+<td>E_ALL</td>
+<td>E_ALL &amp; ~E_DEPRECATED</td>
+<td>Welche Fehlertypen melden</td>
+</tr>
+<tr>
+<td><code>log_errors</code></td>
+<td>On</td>
+<td>On</td>
+<td>In Logdatei schreiben</td>
+</tr>
+<tr>
+<td><code>max_execution_time</code></td>
+<td>30</td>
+<td>30</td>
+<td>Script-Timeout in Sekunden</td>
+</tr>
+<tr>
+<td><code>upload_max_filesize</code></td>
+<td>20M</td>
+<td>nach Bedarf</td>
+<td>Max. Upload-Größe</td>
+</tr>
+<tr>
+<td><code>post_max_size</code></td>
+<td>20M</td>
+<td>nach Bedarf</td>
+<td>Max. POST-Body</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">php.ini-Änderungen wirksam machen</p>
+<p>Nach Bearbeitung der <code>php.ini</code>: <strong>Apache in XAMPP neu starten</strong> (PHP wird beim Start geladen). Ein Browser-Refresh reicht nicht.</p>
+</div>
+<hr />
+<h2 id="26-lokale-mariadbmysql-einrichten">2.6 Lokale MariaDB/MySQL einrichten<a class="headerlink" href="#26-lokale-mariadbmysql-einrichten" title="Permanent link">&para;</a></h2>
+<h3 id="dienst-starten">Dienst starten<a class="headerlink" href="#dienst-starten" title="Permanent link">&para;</a></h3>
+<p>XAMPP Control Panel → <strong>MySQL</strong> → Start. Port <strong>3306</strong> muss frei sein.</p>
+<h3 id="phpmyadmin">phpMyAdmin<a class="headerlink" href="#phpmyadmin" title="Permanent link">&para;</a></h3>
+<p>URL: <code>http://localhost:8080/phpmyadmin/</code> (Port anpassen!)</p>
+<p>Standard bei XAMPP: Benutzer <code>root</code>, Passwort <strong>leer</strong> (nur lokal akzeptabel!).</p>
+<h3 id="datenbank-und-user-anlegen">Datenbank und User anlegen<a class="headerlink" href="#datenbank-und-user-anlegen" title="Permanent link">&para;</a></h3>
+<p><strong>Variante A – phpMyAdmin:</strong> Reiter „Datenbanken" → <code>webapp_dev</code> anlegen → Benutzer-Rechte vergeben.</p>
+<p><strong>Variante B – SQL (empfohlen zum Lernen):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">webapp_dev</span>
+<span class="w">    </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">utf8mb4</span>
+<span class="w">    </span><span class="k">COLLATE</span><span class="w"> </span><span class="n">utf8mb4_unicode_ci</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;webapp&#39;</span><span class="o">@</span><span class="s1">&#39;localhost&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;dev_passwort_123&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">webapp_dev</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;webapp&#39;</span><span class="o">@</span><span class="s1">&#39;localhost&#39;</span><span class="p">;</span>
+<span class="n">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Warum utf8mb4?</strong> Vollständiges Unicode inkl. Emojis – Standard für moderne Webapps.</p>
+<h3 id="configdevphp">config.dev.php<a class="headerlink" href="#configdevphp" title="Permanent link">&para;</a></h3>
+<p>Datei <code>config/config.dev.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">return</span> <span class="p">[</span>
+    <span class="s1">&#39;db&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">&#39;host&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;127.0.0.1&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;port&#39;</span> <span class="o">=&gt;</span> <span class="mi">3306</span><span class="p">,</span>
+        <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;webapp_dev&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;user&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;webapp&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;pass&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;dev_passwort_123&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;charset&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;utf8mb4&#39;</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="s1">&#39;app&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">&#39;env&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;dev&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;debug&#39;</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+        <span class="s1">&#39;base_url&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;http://localhost:8080&#39;</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">];</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="pdo-verbindung-testen">PDO-Verbindung testen<a class="headerlink" href="#pdo-verbindung-testen" title="Permanent link">&para;</a></h3>
+<p>Datei <code>public/db-test.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="nv">$config</span> <span class="o">=</span> <span class="k">require</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/../config/config.dev.php&#39;</span><span class="p">;</span>
+<span class="nv">$db</span> <span class="o">=</span> <span class="nv">$config</span><span class="p">[</span><span class="s1">&#39;db&#39;</span><span class="p">];</span>
+
+<span class="nv">$dsn</span> <span class="o">=</span> <span class="nb">sprintf</span><span class="p">(</span>
+    <span class="s1">&#39;mysql:host=%s;port=%d;dbname=%s;charset=%s&#39;</span><span class="p">,</span>
+    <span class="nv">$db</span><span class="p">[</span><span class="s1">&#39;host&#39;</span><span class="p">],</span>
+    <span class="nv">$db</span><span class="p">[</span><span class="s1">&#39;port&#39;</span><span class="p">],</span>
+    <span class="nv">$db</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">],</span>
+    <span class="nv">$db</span><span class="p">[</span><span class="s1">&#39;charset&#39;</span><span class="p">]</span>
+<span class="p">);</span>
+
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$pdo</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">PDO</span><span class="p">(</span><span class="nv">$dsn</span><span class="p">,</span> <span class="nv">$db</span><span class="p">[</span><span class="s1">&#39;user&#39;</span><span class="p">],</span> <span class="nv">$db</span><span class="p">[</span><span class="s1">&#39;pass&#39;</span><span class="p">],</span> <span class="p">[</span>
+        <span class="nx">PDO</span><span class="o">::</span><span class="na">ATTR_ERRMODE</span> <span class="o">=&gt;</span> <span class="nx">PDO</span><span class="o">::</span><span class="na">ERRMODE_EXCEPTION</span><span class="p">,</span>
+        <span class="nx">PDO</span><span class="o">::</span><span class="na">ATTR_DEFAULT_FETCH_MODE</span> <span class="o">=&gt;</span> <span class="nx">PDO</span><span class="o">::</span><span class="na">FETCH_ASSOC</span><span class="p">,</span>
+    <span class="p">]);</span>
+    <span class="k">echo</span> <span class="s1">&#39;Verbindung OK – Server: &#39;</span> <span class="o">.</span> <span class="nv">$pdo</span><span class="o">-&gt;</span><span class="na">query</span><span class="p">(</span><span class="s1">&#39;SELECT VERSION()&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">fetchColumn</span><span class="p">();</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">PDOException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">echo</span> <span class="s1">&#39;Fehler: &#39;</span> <span class="o">.</span> <span class="nb">htmlspecialchars</span><span class="p">(</span><span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Erwartung im Browser: „Verbindung OK – Server: 10.x.x-MariaDB …"</p>
+<hr />
+<h2 id="27-dev-vs-prod-was-du-jetzt-schon-richtig-machst">2.7 Dev vs. Prod – was du jetzt schon richtig machst<a class="headerlink" href="#27-dev-vs-prod-was-du-jetzt-schon-richtig-machst" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thema</th>
+<th>Jetzt (XAMPP Dev)</th>
+<th>Später (Ubuntu VM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DocumentRoot</td>
+<td><code>htdocs/webapp/public</code></td>
+<td><code>/var/www/webapp/public</code></td>
+</tr>
+<tr>
+<td>URL</td>
+<td><code>http://localhost:8080</code></td>
+<td><code>http://webapp.lab.local</code></td>
+</tr>
+<tr>
+<td>DB-Name</td>
+<td><code>webapp_dev</code></td>
+<td><code>webapp</code></td>
+</tr>
+<tr>
+<td>DB-Passwort</td>
+<td>einfach, dokumentiert</td>
+<td>stark, nur in <code>.env</code></td>
+</tr>
+<tr>
+<td>Config-Datei</td>
+<td><code>config.dev.php</code></td>
+<td><code>.env</code> + <code>config.prod.php</code></td>
+</tr>
+<tr>
+<td>Fehleranzeige</td>
+<td>im Browser</td>
+<td>nur Log</td>
+</tr>
+</tbody>
+</table>
+<p>Lege <strong><code>config.dev.php</code></strong> ruhig ins Git – <strong>ohne</strong> Passwörter, die du auch in Prod nutzt. Prod-Secrets kommen erst auf die VM (Kapitel 7/10).</p>
+<hr />
+<h2 id="28-haufige-probleme-und-losungen">2.8 Häufige Probleme und Lösungen<a class="headerlink" href="#28-haufige-probleme-und-losungen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Mögliche Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apache startet nicht</td>
+<td>Port 80 belegt</td>
+<td>Port 8080 in <code>httpd.conf</code></td>
+</tr>
+<tr>
+<td>Leere weiße Seite</td>
+<td>PHP-Syntaxfehler, errors off</td>
+<td><code>display_errors</code> On, Log prüfen</td>
+</tr>
+<tr>
+<td>„Access forbidden"</td>
+<td>Falsche DocumentRoot/Rechte</td>
+<td><code>Require all granted</code>, Pfad prüfen</td>
+</tr>
+<tr>
+<td>MySQL startet nicht</td>
+<td>Port 3306 belegt</td>
+<td>Anderen Dienst stoppen oder Port ändern</td>
+</tr>
+<tr>
+<td>PDO connection refused</td>
+<td>MySQL nicht gestartet</td>
+<td>XAMPP MySQL starten</td>
+</tr>
+<tr>
+<td>phpMyAdmin 404</td>
+<td>Falscher Port in URL</td>
+<td><code>:8080</code> ergänzen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> XAMPP-Ports und DocumentRoot</summary>
+<ol>
+<li>Welcher <strong>Standard-Port</strong> nutzt Apache in XAMPP?</li>
+<li>Welchen Port empfiehlst du <strong>ohne Adminrechte</strong>? Warum?</li>
+<li>Nenne den typischen Pfad zur <strong>DocumentRoot</strong> unter Windows-XAMPP.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Ports unter 1024 brauchen auf Unix-Systemen oft root; unter Windows Admin für Port 80.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>Port 80</li>
+<li>z. B. 8080 oder 8888 – kein Admin nötig, kein Konflikt mit anderen Diensten</li>
+<li>C:\xampp\htdocs\</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> php.ini für Entwicklung</summary>
+<p>Für deine lokale XAMPP-Entwicklung soll PHP Fehler anzeigen und loggen.</p>
+<ol>
+<li>Welche zwei <code>php.ini</code>-Direktiven setzt du dafür?</li>
+<li>Welchen Wert hat <code>error_reporting</code> empfohlen in Dev?</li>
+<li>Warum setzt du <code>display_errors</code> in Prod auf <strong>Off</strong>?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>display_errors und log_errors sind die zentralen Schalter.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>display_errors = On; log_errors = On</li>
+<li>E_ALL (alle Fehler anzeigen/reporten)</li>
+<li>Fehlermeldungen können Pfade, SQL und Interna preisgeben – Sicherheitsrisiko und schlechte UX</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Projektstruktur Dev/Prod</summary>
+<p>Skizziere eine <strong>Verzeichnisstruktur</strong> für eine PHP-Webapp mit getrennter Dev-/Prod-Config.</p>
+<p>Anforderungen:
+- <code>public/</code> als einzige DocumentRoot
+- <code>src/</code> für PHP-Logik
+- <code>config.dev.php</code> und <code>config.prod.php</code>
+- <code>.env</code> nicht versioniert</p>
+<p>Erkläre in 3 Sätzen, wie die App die richtige Config lädt.</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>APP_ENV oder getenv() entscheidet, welche Config-Datei geladen wird.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Beispielstruktur:
+webapp/public/index.php, webapp/src/, webapp/config/config.dev.php, config.prod.php, .gitignore mit .env</p>
+<p>Beim Start liest index.php APP_ENV (Standard dev), lädt config.{env}.php; Secrets kommen aus .env via putenv oder dotenv – .env nur auf dem Server, nicht in Git.</p>
+</details>
+</details>
+<hr />
+<h2 id="workshop">Workshop<a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--4">Workshop</span> Lokale Entwicklungsumgebung einrichten</summary>
+<p><strong>Szenario:</strong> Du richtest XAMPP für die Beispiel-Webapp ein (ohne Adminrechte möglich).</p>
+<hr />
+<p><strong>Aufgabe:</strong></p>
+<ol>
+<li>Installiere/konfiguriere XAMPP mit Apache auf Port <strong>8080</strong> ( dokumentiere die geänderte Zeile in httpd.conf ).</li>
+<li>Lege <code>htdocs/webapp/public/index.php</code> an mit Ausgabe „Dev-Umgebung OK" und PHP-Version.</li>
+<li>Starte MariaDB und lege DB <code>webapp_dev</code> + User an (SQL dokumentieren).</li>
+<li>Erstelle <code>config.dev.php</code> mit DB-Zugangsdaten und teste eine PDO-Verbindung.</li>
+<li>Screenshot oder Terminal-Ausgabe: Browser-Aufruf + erfolgreiche DB-Verbindung.</li>
+</ol>
+<p><strong>Deliverables:</strong> Kurze Doku + Screenshots oder Log-Auszüge</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>phpinfo() nur kurz testen, danach löschen oder nicht committen.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Bewertung: Port 8080 funktioniert; public/ als Root; DB und User angelegt; PDO-Verbindung OK; Dev-Config getrennt; keine Secrets in Git.</p>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel1/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 1 – Web-Server-Grundlagen &amp; Stack-Architektur">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel3/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 3 – Hyper-V Labor-VM &amp; Netzwerk">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

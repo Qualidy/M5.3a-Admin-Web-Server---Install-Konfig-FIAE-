@@ -1,0 +1,1975 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel5/">
+      
+      
+        <link rel="next" href="../kapitel7/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp - M5.3a Admin: Web-Server – Install & Konfig [FIAE]</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-6-mariadbmysql-beispiel-webapp" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-header__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Webserver installieren (Apache/NGINX)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Virtual Hosts & Umgebungen trennen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Grundsicherheit & Firewall (UFW)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 10 – Deployment, Logs & Web-Dashboards
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-nav__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Webserver installieren (Apache/NGINX)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#61-mariadb-vs-mysql-kontext-fur-admins" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 MariaDB vs. MySQL – Kontext für Admins
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-mariadb-installieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 MariaDB installieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 MariaDB installieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#paketinstallation-und-dienststart" class="md-nav__link">
+    <span class="md-ellipsis">
+      Paketinstallation und Dienststart
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation-verifizieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      Installation verifizieren
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-mysql_secure_installation-basishartung" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 mysql_secure_installation – Basishärtung
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 mysql_secure_installation – Basishärtung">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#empfohlene-antworten-im-labor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Empfohlene Antworten im Labor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#was-das-skript-im-hintergrund-tut" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was das Skript im Hintergrund tut
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-schema-fur-die-beispiel-webapp" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 Schema für die Beispiel-Webapp
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 Schema für die Beispiel-Webapp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datenbank-und-user-anlegen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Datenbank und User anlegen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#warum-utf8mb4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Warum utf8mb4?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#er-diagramm" class="md-nav__link">
+    <span class="md-ellipsis">
+      ER-Diagramm
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#least-privilege-rechte-bewusst-begrenzen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Least Privilege – Rechte bewusst begrenzen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-testdaten-einfugen" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 Testdaten einfügen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-pdo-verbindung-aus-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.6 PDO-Verbindung aus PHP
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.6 PDO-Verbindung aus PHP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#konfiguration-trennen-dbphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Konfiguration trennen – db.php
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verbindungstest-db-testphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verbindungstest – db-test.php
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wichtige-pdo-optionen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wichtige PDO-Optionen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dateirechte-und-webserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dateirechte und Webserver
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-sql-injection-angriff-und-abwehr" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.7 SQL-Injection – Angriff und Abwehr
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.7 SQL-Injection – Angriff und Abwehr">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unsicher-string-konkatenation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unsicher – String-Konkatenation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sicher-prepared-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sicher – Prepared Statement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weitere-schutzmanahmen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Weitere Schutzmaßnahmen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-backups-grundlagen-fur-admins" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.8 Backups – Grundlagen für Admins
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.8 Backups – Grundlagen für Admins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logischer-dump-mit-mysqldump" class="md-nav__link">
+    <span class="md-ellipsis">
+      Logischer Dump mit mysqldump
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wiederherstellung-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wiederherstellung testen!
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backup-strategie-im-labor" class="md-nav__link">
+    <span class="md-ellipsis">
+      Backup-Strategie im Labor
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69-haufige-probleme-und-losungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.9 Häufige Probleme und Lösungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshop
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Virtual Hosts & Umgebungen trennen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Grundsicherheit & Firewall (UFW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 10 – Deployment, Logs & Web-Dashboards
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-6-mariadbmysql-beispiel-webapp">Kapitel 6 – MariaDB/MySQL &amp; Beispiel-Webapp<a class="headerlink" href="#kapitel-6-mariadbmysql-beispiel-webapp" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress">
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step active"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+</div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Wie du <strong>MariaDB</strong> (oder MySQL) auf der Linux-VM installierst und absicherst</li>
+<li>Wie du Datenbank, Tabellen und einen <strong>dedizierten DB-User</strong> anlegst</li>
+<li>Wie du eine <strong>PDO-Verbindung</strong> aus PHP herstellst</li>
+<li>Welche Grundstruktur die <strong>Beispiel-Webapp</strong> (Artikel/Benutzer) hat</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Installiere MariaDB und führe <code>mysql_secure_installation</code> aus.</li>
+<li>Lege Schema und DB-User an.</li>
+<li>Teste die Verbindung aus PHP.</li>
+<li>Bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
+</ol>
+<hr />
+<h2 id="61-mariadb-vs-mysql-kontext-fur-admins">6.1 MariaDB vs. MySQL – Kontext für Admins<a class="headerlink" href="#61-mariadb-vs-mysql-kontext-fur-admins" title="Permanent link">&para;</a></h2>
+<p>Auf <strong>Ubuntu Server</strong> ist <strong>MariaDB</strong> der Standard-Ersatz für MySQL. Beide nutzen dieselbe Client-Syntax (<code>mysql</code>, SQL-Dialekt) und sind für dieses Modul <strong>austauschbar</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Aspekt</th>
+<th>MariaDB</th>
+<th>MySQL (Oracle)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Herkunft</td>
+<td>Fork von MySQL (2010)</td>
+<td>Original, kommerziell</td>
+</tr>
+<tr>
+<td>Ubuntu Default</td>
+<td><code>mariadb-server</code></td>
+<td>optional über Oracle-Repo</td>
+</tr>
+<tr>
+<td>Syntax &amp; PDO</td>
+<td>weitgehend kompatibel</td>
+<td>kompatibel</td>
+</tr>
+<tr>
+<td>Lizenz</td>
+<td>GPL</td>
+<td>dual (GPL + kommerziell)</td>
+</tr>
+<tr>
+<td>Socket/Pfad</td>
+<td><code>/run/mysqld/mysqld.sock</code></td>
+<td>identisch</td>
+</tr>
+<tr>
+<td>Config</td>
+<td><code>/etc/mysql/mariadb.conf.d/</code></td>
+<td><code>/etc/mysql/mysql.conf.d/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Für PHP-Anwendungen spielt der Unterschied praktisch keine Rolle: Der <strong>PDO-Treiber</strong> heißt <code>mysql:</code> – das gilt für MariaDB und MySQL gleichermaßen.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph VM["Ubuntu VM"]
+        P[PHP / PDO] --&gt;|localhost:3306| M[(MariaDB)]
+        M --&gt; D[(Daten webapp)]
+    end
+    W[Webserver] --&gt; P
+    I([Internet]) -.-&gt;|kein direkter DB-Zugriff| M</code></pre>
+<hr />
+<h2 id="62-mariadb-installieren">6.2 MariaDB installieren<a class="headerlink" href="#62-mariadb-installieren" title="Permanent link">&para;</a></h2>
+<h3 id="paketinstallation-und-dienststart">Paketinstallation und Dienststart<a class="headerlink" href="#paketinstallation-und-dienststart" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>mariadb-server<span class="w"> </span>mariadb-client<span class="w"> </span>-y
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>mariadb
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>mariadb
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Pfad / Befehl</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/etc/mysql/</code></td>
+<td>Hauptkonfigurationsverzeichnis</td>
+</tr>
+<tr>
+<td><code>/var/lib/mysql/</code></td>
+<td>Datendateien (Backups!)</td>
+</tr>
+<tr>
+<td><code>/var/log/mysql/</code></td>
+<td>Error-Log (falls aktiviert)</td>
+</tr>
+<tr>
+<td><code>sudo mysql</code></td>
+<td>Shell als root (auth via Unix-Socket)</td>
+</tr>
+<tr>
+<td><code>mysql -u webapp_user -p</code></td>
+<td>Shell als Anwendungsuser</td>
+</tr>
+</tbody>
+</table>
+<p>Nach der Installation lauscht MariaDB standardmäßig auf <strong>127.0.0.1:3306</strong> – genau das wollen wir für ein Labor: nur lokale Verbindungen von PHP auf derselben VM.</p>
+<h3 id="installation-verifizieren">Installation verifizieren<a class="headerlink" href="#installation-verifizieren" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mysql<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;SELECT VERSION();&quot;</span>
+sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">3306</span><span class="w">    </span><span class="c1"># Erwartung: 127.0.0.1:3306</span>
+</code></pre></div></td></tr></table></div>
+<hr />
+<h2 id="63-mysql_secure_installation-basishartung">6.3 mysql_secure_installation – Basishärtung<a class="headerlink" href="#63-mysql_secure_installation-basishartung" title="Permanent link">&para;</a></h2>
+<p>Frische MariaDB-Installationen bringen <strong>unsichere Defaults</strong> mit: anonyme Benutzer, leeres root-Passwort (je nach Version), Test-Datenbank und theoretisch Remote-Root-Login. Das Skript <code>mysql_secure_installation</code> führt dich interaktiv durch die wichtigsten Schritte.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mysql_secure_installation
+</code></pre></div></td></tr></table></div>
+<h3 id="empfohlene-antworten-im-labor">Empfohlene Antworten im Labor<a class="headerlink" href="#empfohlene-antworten-im-labor" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Frage</th>
+<th>Empfohlene Antwort</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Root-Passwort setzen?</td>
+<td><strong>Ja</strong> – starkes Passwort</td>
+<td>Schutz bei Kompromittierung der VM</td>
+</tr>
+<tr>
+<td>Anonymous users entfernen?</td>
+<td><strong>Ja</strong></td>
+<td>Keine namenlosen Accounts</td>
+</tr>
+<tr>
+<td>Remote root login verbieten?</td>
+<td><strong>Ja</strong></td>
+<td>root nur lokal über <code>sudo mysql</code></td>
+</tr>
+<tr>
+<td>Test-Datenbank entfernen?</td>
+<td><strong>Ja</strong></td>
+<td><code>test</code>-DB hat keinen Produktivzweck</td>
+</tr>
+<tr>
+<td>Privilegientabelle neu laden?</td>
+<td><strong>Ja</strong></td>
+<td>Änderungen sofort wirksam</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Root-Zugang unter Ubuntu</p>
+<p>Auf aktuellen Ubuntu-Versionen authentifiziert sich <code>root</code> oft über den <strong>Unix-Socket</strong> (<code>sudo mysql</code>), nicht über ein Passwort. Das Skript kann trotzdem sinnvoll sein – es entfernt unsichere Accounts und die Test-DB. Dokumentieren Sie für Teilnehmende: <strong>Produktions-Apps nutzen niemals root</strong>, sondern dedizierte User mit Minimalrechten.</p>
+</div>
+<h3 id="was-das-skript-im-hintergrund-tut">Was das Skript im Hintergrund tut<a class="headerlink" href="#was-das-skript-im-hintergrund-tut" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">-- Vereinfachte Darstellung der typischen Effekte:</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="k">user</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">User</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">;</span>
+<span class="k">DROP</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">test</span><span class="p">;</span>
+<span class="k">DELETE</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">mysql</span><span class="p">.</span><span class="n">db</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">Db</span><span class="o">=</span><span class="s1">&#39;test&#39;</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">Db</span><span class="o">=</span><span class="s1">&#39;test\\_%&#39;</span><span class="p">;</span>
+<span class="n">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Nach der Absicherung sollten nur noch definierte Benutzer mit expliziten Rechten existieren.</p>
+<hr />
+<h2 id="64-schema-fur-die-beispiel-webapp">6.4 Schema für die Beispiel-Webapp<a class="headerlink" href="#64-schema-fur-die-beispiel-webapp" title="Permanent link">&para;</a></h2>
+<p>Die Beispiel-Webapp aus Kapitel 2/9 braucht zwei Kerntabellen: <strong>users</strong> (Authentifizierung, Rollen) und <strong>articles</strong> (Inhalte mit Autorenbezug). Das Schema ist bewusst schlank – genug für CRUD und RBAC, ohne Ablenkung durch Normalisierungsdetails.</p>
+<h3 id="datenbank-und-user-anlegen">Datenbank und User anlegen<a class="headerlink" href="#datenbank-und-user-anlegen" title="Permanent link">&para;</a></h3>
+<p>Speichere das folgende Skript als <code>/home/&lt;user&gt;/sql/schema.sql</code> oder führe es interaktiv aus:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">webapp</span>
+<span class="w">    </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">utf8mb4</span>
+<span class="w">    </span><span class="k">COLLATE</span><span class="w"> </span><span class="n">utf8mb4_unicode_ci</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">&#39;webapp_user&#39;</span><span class="o">@</span><span class="s1">&#39;localhost&#39;</span><span class="w"> </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">&#39;StarkesPasswort!&#39;</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span><span class="p">,</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">webapp</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">&#39;webapp_user&#39;</span><span class="o">@</span><span class="s1">&#39;localhost&#39;</span><span class="p">;</span>
+<span class="n">FLUSH</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="p">;</span>
+
+<span class="n">USE</span><span class="w"> </span><span class="n">webapp</span><span class="p">;</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">username</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">UNIQUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">email</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">UNIQUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">password_hash</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">255</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="k">role</span><span class="w"> </span><span class="n">ENUM</span><span class="p">(</span><span class="s1">&#39;admin&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;editor&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;viewer&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;viewer&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span>
+<span class="p">);</span>
+
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">articles</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="n">AUTO_INCREMENT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">content</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">author_id</span><span class="w"> </span><span class="nb">INT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">published</span><span class="w"> </span><span class="n">TINYINT</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">,</span>
+<span class="w">    </span><span class="k">FOREIGN</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="p">(</span><span class="n">author_id</span><span class="p">)</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">RESTRICT</span>
+<span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">CASCADE</span>
+<span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Ausführen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mysql<span class="w"> </span>&lt;<span class="w"> </span>~/sql/schema.sql
+<span class="c1"># oder interaktiv:</span>
+sudo<span class="w"> </span>mysql
+<span class="c1"># dann SQL einfügen</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="warum-utf8mb4">Warum utf8mb4?<a class="headerlink" href="#warum-utf8mb4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Charset</th>
+<th>Zeichen</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>latin1</code></td>
+<td>Westeuropäisch, 1 Byte/Zeichen</td>
+<td>Keine Emojis, eingeschränktes Unicode</td>
+</tr>
+<tr>
+<td><code>utf8</code> (MySQL)</td>
+<td>max. 3 Byte/Zeichen</td>
+<td>„Fake-UTF8" – keine Emojis</td>
+</tr>
+<tr>
+<td><strong><code>utf8mb4</code></strong></td>
+<td>volles Unicode, 4 Byte/Zeichen</td>
+<td>Standard für moderne Webapps</td>
+</tr>
+</tbody>
+</table>
+<h3 id="er-diagramm">ER-Diagramm<a class="headerlink" href="#er-diagramm" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>erDiagram
+    users ||--o{ articles : schreibt
+    users {
+        int id PK
+        string username UK
+        string email UK
+        string password_hash
+        enum role
+        timestamp created_at
+    }
+    articles {
+        int id PK
+        string title
+        text content
+        int author_id FK
+        bool published
+        timestamp created_at
+    }</code></pre>
+<h3 id="least-privilege-rechte-bewusst-begrenzen">Least Privilege – Rechte bewusst begrenzen<a class="headerlink" href="#least-privilege-rechte-bewusst-begrenzen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Recht</th>
+<th>webapp_user</th>
+<th>root</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SELECT, INSERT, UPDATE, DELETE auf <code>webapp.*</code></td>
+<td>ja</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>CREATE/DROP TABLE</td>
+<td><strong>nein</strong></td>
+<td>ja</td>
+</tr>
+<tr>
+<td>CREATE USER / GRANT</td>
+<td><strong>nein</strong></td>
+<td>ja</td>
+</tr>
+<tr>
+<td>Zugriff auf andere DBs</td>
+<td><strong>nein</strong></td>
+<td>ja</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Warum kein <code>GRANT ALL</code>?</strong> Wird die PHP-Anwendung kompromittiert, kann ein Angreifer mit <code>ALL PRIVILEGES</code> Tabellen löschen, User anlegen oder andere Datenbanken lesen. Mit <code>SELECT, INSERT, UPDATE, DELETE</code> ist der Schaden auf die App-Daten begrenzt.</p>
+<hr />
+<h2 id="65-testdaten-einfugen">6.5 Testdaten einfügen<a class="headerlink" href="#65-testdaten-einfugen" title="Permanent link">&para;</a></h2>
+<p>Für den Workshop und Kapitel 9 werden realistische Testdatensätze benötigt. Passwörter <strong>niemals</strong> im Klartext speichern – auch nicht in Testdaten.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">USE</span><span class="w"> </span><span class="n">webapp</span><span class="p">;</span>
+
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="n">username</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">,</span><span class="w"> </span><span class="n">password_hash</span><span class="p">,</span><span class="w"> </span><span class="k">role</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span>
+<span class="p">(</span><span class="s1">&#39;admin&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;admin@lab.local&#39;</span><span class="p">,</span>
+<span class="w"> </span><span class="s1">&#39;$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;admin&#39;</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">&#39;editor1&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;editor@lab.local&#39;</span><span class="p">,</span>
+<span class="w"> </span><span class="s1">&#39;$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;editor&#39;</span><span class="p">);</span>
+
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">articles</span><span class="w"> </span><span class="p">(</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">,</span><span class="w"> </span><span class="n">author_id</span><span class="p">,</span><span class="w"> </span><span class="n">published</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span>
+<span class="p">(</span><span class="s1">&#39;Willkommen im Labor&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Erster Artikel der Beispiel-Webapp.&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">&#39;Entwurf: Sicherheit&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Noch nicht veröffentlicht.&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Der gezeigte Hash entspricht dem Wort <code>password</code> (nur für Labor!). In echten Projekten: <code>password_hash('deinPasswort', PASSWORD_DEFAULT)</code> in PHP erzeugen.</p>
+<hr />
+<h2 id="66-pdo-verbindung-aus-php">6.6 PDO-Verbindung aus PHP<a class="headerlink" href="#66-pdo-verbindung-aus-php" title="Permanent link">&para;</a></h2>
+<p><strong>PDO</strong> (PHP Data Objects) ist die standardisierte Datenbankschnittstelle in PHP. Sie unterstützt Prepared Statements, Exception-basierte Fehlerbehandlung und ist unabhängig vom konkreten DBMS (solange ein Treiber existiert).</p>
+<h3 id="konfiguration-trennen-dbphp">Konfiguration trennen – db.php<a class="headerlink" href="#konfiguration-trennen-dbphp" title="Permanent link">&para;</a></h3>
+<p>Datei <code>/var/www/webapp/config/db.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="k">return</span> <span class="p">[</span>
+    <span class="s1">&#39;host&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;localhost&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;dbname&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;webapp&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;user&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;webapp_user&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;pass&#39;</span> <span class="o">=&gt;</span> <span class="nb">getenv</span><span class="p">(</span><span class="s1">&#39;DB_PASS&#39;</span><span class="p">)</span> <span class="o">?:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;charset&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;utf8mb4&#39;</span><span class="p">,</span>
+<span class="p">];</span>
+</code></pre></div></td></tr></table></div>
+<p>Das Passwort kommt aus einer <strong>Umgebungsvariable</strong> – nicht hardcodiert im Quellcode (Details zu <code>.env</code> in Kapitel 7).</p>
+<h3 id="verbindungstest-db-testphp">Verbindungstest – db-test.php<a class="headerlink" href="#verbindungstest-db-testphp" title="Permanent link">&para;</a></h3>
+<p>Datei <code>/var/www/webapp/public/db-test.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="nv">$config</span> <span class="o">=</span> <span class="k">require</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/../config/db.php&#39;</span><span class="p">;</span>
+
+<span class="nv">$dsn</span> <span class="o">=</span> <span class="nb">sprintf</span><span class="p">(</span>
+    <span class="s1">&#39;mysql:host=%s;dbname=%s;charset=%s&#39;</span><span class="p">,</span>
+    <span class="nv">$config</span><span class="p">[</span><span class="s1">&#39;host&#39;</span><span class="p">],</span>
+    <span class="nv">$config</span><span class="p">[</span><span class="s1">&#39;dbname&#39;</span><span class="p">],</span>
+    <span class="nv">$config</span><span class="p">[</span><span class="s1">&#39;charset&#39;</span><span class="p">]</span>
+<span class="p">);</span>
+
+<span class="k">try</span> <span class="p">{</span>
+    <span class="nv">$pdo</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">PDO</span><span class="p">(</span><span class="nv">$dsn</span><span class="p">,</span> <span class="nv">$config</span><span class="p">[</span><span class="s1">&#39;user&#39;</span><span class="p">],</span> <span class="nv">$config</span><span class="p">[</span><span class="s1">&#39;pass&#39;</span><span class="p">],</span> <span class="p">[</span>
+        <span class="nx">PDO</span><span class="o">::</span><span class="na">ATTR_ERRMODE</span>            <span class="o">=&gt;</span> <span class="nx">PDO</span><span class="o">::</span><span class="na">ERRMODE_EXCEPTION</span><span class="p">,</span>
+        <span class="nx">PDO</span><span class="o">::</span><span class="na">ATTR_DEFAULT_FETCH_MODE</span> <span class="o">=&gt;</span> <span class="nx">PDO</span><span class="o">::</span><span class="na">FETCH_ASSOC</span><span class="p">,</span>
+        <span class="nx">PDO</span><span class="o">::</span><span class="na">ATTR_EMULATE_PREPARES</span>   <span class="o">=&gt;</span> <span class="k">false</span><span class="p">,</span>
+    <span class="p">]);</span>
+
+    <span class="nv">$userCount</span> <span class="o">=</span> <span class="nv">$pdo</span><span class="o">-&gt;</span><span class="na">query</span><span class="p">(</span><span class="s1">&#39;SELECT COUNT(*) FROM users&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">fetchColumn</span><span class="p">();</span>
+    <span class="nv">$articleCount</span> <span class="o">=</span> <span class="nv">$pdo</span><span class="o">-&gt;</span><span class="na">query</span><span class="p">(</span><span class="s1">&#39;SELECT COUNT(*) FROM articles&#39;</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">fetchColumn</span><span class="p">();</span>
+
+    <span class="k">echo</span> <span class="s2">&quot;Verbindung OK – </span><span class="si">{</span><span class="nv">$userCount</span><span class="si">}</span><span class="s2"> Benutzer, </span><span class="si">{</span><span class="nv">$articleCount</span><span class="si">}</span><span class="s2"> Artikel&quot;</span><span class="p">;</span>
+<span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">PDOException</span> <span class="nv">$e</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">error_log</span><span class="p">(</span><span class="s1">&#39;DB-Fehler: &#39;</span> <span class="o">.</span> <span class="nv">$e</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">());</span>
+    <span class="nb">http_response_code</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+    <span class="k">echo</span> <span class="s1">&#39;Datenbankfehler&#39;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="wichtige-pdo-optionen">Wichtige PDO-Optionen<a class="headerlink" href="#wichtige-pdo-optionen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Wert</th>
+<th>Zweck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PDO::ATTR_ERRMODE</code></td>
+<td><code>PDO::ERRMODE_EXCEPTION</code></td>
+<td>Fehler als Exceptions – kein stilles Scheitern</td>
+</tr>
+<tr>
+<td><code>PDO::ATTR_DEFAULT_FETCH_MODE</code></td>
+<td><code>PDO::FETCH_ASSOC</code></td>
+<td>Assoziative Arrays als Standard</td>
+</tr>
+<tr>
+<td><code>PDO::ATTR_EMULATE_PREPARES</code></td>
+<td><code>false</code></td>
+<td>Echte Prepared Statements auf DB-Seite</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dateirechte-und-webserver">Dateirechte und Webserver<a class="headerlink" href="#dateirechte-und-webserver" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/var/www/webapp/config/db.php
+<span class="c1"># .env (Kapitel 7): chmod 600, Owner www-data oder Deploy-User</span>
+</code></pre></div></td></tr></table></div>
+<p>Aufruf im Browser (nach Virtual Host in Kapitel 7): <code>http://webapp.lab.local/db-test.php</code></p>
+<div class="admonition warning">
+<p class="admonition-title">db-test.php nach dem Test absichern</p>
+<p>Testskripte gehören <strong>nicht</strong> dauerhaft in Produktion. Entweder löschen, per <code>.htaccess</code>/VHost sperren oder nur im Dev-Betrieb belassen. In Kapitel 8 lernst du, wie du sensible Pfade blockierst.</p>
+</div>
+<hr />
+<h2 id="67-sql-injection-angriff-und-abwehr">6.7 SQL-Injection – Angriff und Abwehr<a class="headerlink" href="#67-sql-injection-angriff-und-abwehr" title="Permanent link">&para;</a></h2>
+<p><strong>SQL-Injection</strong> entsteht, wenn Benutzereingaben ungefiltert in SQL-Strings eingebaut werden. Der Angreifer kann die Abfrage umleiten, Daten auslesen oder löschen.</p>
+<h3 id="unsicher-string-konkatenation">Unsicher – String-Konkatenation<a class="headerlink" href="#unsicher-string-konkatenation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">// NIEMALS so:</span>
+<span class="x">$id = $_GET[&#39;id&#39;];</span>
+<span class="x">$pdo-&gt;query(&quot;SELECT * FROM articles WHERE id = &quot; . $id);</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Angriff:</strong> <code>?id=1 OR 1=1</code> → alle Artikel. Schlimmer: <code>?id=1; DROP TABLE users;--</code> (je nach Rechten).</p>
+<h3 id="sicher-prepared-statement">Sicher – Prepared Statement<a class="headerlink" href="#sicher-prepared-statement" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$stmt = $pdo-&gt;prepare(&#39;SELECT * FROM articles WHERE id = ?&#39;);</span>
+<span class="x">$stmt-&gt;execute([(int) $_GET[&#39;id&#39;]]);</span>
+<span class="x">$article = $stmt-&gt;fetch();</span>
+</code></pre></div></td></tr></table></div>
+<p>Oder mit benannten Parametern:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$stmt = $pdo-&gt;prepare(&#39;SELECT * FROM articles WHERE id = :id&#39;);</span>
+<span class="x">$stmt-&gt;execute([&#39;id&#39; =&gt; (int) $_GET[&#39;id&#39;]]);</span>
+</code></pre></div></td></tr></table></div>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser
+    participant P as PHP
+    participant D as MariaDB
+
+    B-&gt;&gt;P: GET /article?id=5
+    P-&gt;&gt;P: prepare("... WHERE id = ?")
+    P-&gt;&gt;D: execute([5])
+    Note over P,D: Eingabe wird NICHT als SQL interpretiert
+    D--&gt;&gt;P: 1 Datensatz
+    P--&gt;&gt;B: HTML-Ausgabe</code></pre>
+<h3 id="weitere-schutzmanahmen">Weitere Schutzmaßnahmen<a class="headerlink" href="#weitere-schutzmanahmen" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Maßnahme</th>
+<th>Ebene</th>
+<th>Beschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prepared Statements</td>
+<td>Anwendung</td>
+<td>Pflicht für alle User-Inputs</td>
+</tr>
+<tr>
+<td>Least Privilege</td>
+<td>DB</td>
+<td>App-User ohne DROP/GRANT</td>
+</tr>
+<tr>
+<td>Input-Validierung</td>
+<td>Anwendung</td>
+<td>Typ prüfen (<code>(int)</code>, Whitelist)</td>
+</tr>
+<tr>
+<td>Keine DB-Fehler im Browser</td>
+<td>Prod</td>
+<td><code>display_errors = Off</code>, nur Log</td>
+</tr>
+<tr>
+<td>WAF (optional)</td>
+<td>Infrastruktur</td>
+<td>z. B. ModSecurity – Zusatzschicht</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="68-backups-grundlagen-fur-admins">6.8 Backups – Grundlagen für Admins<a class="headerlink" href="#68-backups-grundlagen-fur-admins" title="Permanent link">&para;</a></h2>
+<p>Datenbanken sind oft der <strong>wertvollste Teil</strong> eines Systems. Code liegt in Git – produktive Daten meist nicht. Backups gehören zur Admin-Verantwortung.</p>
+<h3 id="logischer-dump-mit-mysqldump">Logischer Dump mit mysqldump<a class="headerlink" href="#logischer-dump-mit-mysqldump" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Vollständiges Backup der webapp-DB:</span>
+sudo<span class="w"> </span>mysqldump<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>webapp<span class="w"> </span>&gt;<span class="w"> </span>~/backups/webapp_<span class="k">$(</span>date<span class="w"> </span>+%Y%m%d<span class="k">)</span>.sql
+
+<span class="c1"># Mit Kompression:</span>
+sudo<span class="w"> </span>mysqldump<span class="w"> </span>-u<span class="w"> </span>root<span class="w"> </span>webapp<span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span>~/backups/webapp_<span class="k">$(</span>date<span class="w"> </span>+%Y%m%d<span class="k">)</span>.sql.gz
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-u root</code></td>
+<td>Als root (über <code>sudo</code>, kein Passwort nötig)</td>
+</tr>
+<tr>
+<td><code>--single-transaction</code></td>
+<td>Konsistenter Dump bei InnoDB ohne Lock</td>
+</tr>
+<tr>
+<td><code>--routines --triggers</code></td>
+<td>Stored Procedures und Trigger mit sichern</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wiederherstellung-testen">Wiederherstellung testen!<a class="headerlink" href="#wiederherstellung-testen" title="Permanent link">&para;</a></h3>
+<p>Ein Backup, das nie restoret wurde, ist <strong>wertlos</strong>. Im Labor mindestens einmal:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mysql<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;DROP DATABASE webapp;&quot;</span>
+sudo<span class="w"> </span>mysql<span class="w"> </span>&lt;<span class="w"> </span>~/backups/webapp_20250629.sql
+sudo<span class="w"> </span>mysql<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;SELECT COUNT(*) FROM webapp.users;&quot;</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="backup-strategie-im-labor">Backup-Strategie im Labor<a class="headerlink" href="#backup-strategie-im-labor" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspekt</th>
+<th>Empfehlung Labor</th>
+<th>Produktion (Referenz)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Häufigkeit</td>
+<td>vor größeren Änderungen</td>
+<td>täglich automatisiert</td>
+</tr>
+<tr>
+<td>Aufbewahrung</td>
+<td>3–5 Versionen</td>
+<td>30+ Tage, off-site</td>
+</tr>
+<tr>
+<td>Speicherort</td>
+<td><code>/home/&lt;user&gt;/backups/</code></td>
+<td>separater Server / Object Storage</td>
+</tr>
+<tr>
+<td>Verschlüsselung</td>
+<td>optional</td>
+<td><strong>Pflicht</strong> bei personenbezogenen Daten</td>
+</tr>
+<tr>
+<td>Restore-Test</td>
+<td>einmal pro Modul</td>
+<td>regelmäßig (z. B. monatlich)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Backups außerhalb der VM</p>
+<p>Liegen Backups nur auf derselben VM und die VM wird gelöscht, sind alle Daten verloren. Kopiere Dumps im Labor mindestens auf den <strong>Windows-Host</strong> (Shared Folder, SCP).</p>
+</div>
+<hr />
+<h2 id="69-haufige-probleme-und-losungen">6.9 Häufige Probleme und Lösungen<a class="headerlink" href="#69-haufige-probleme-und-losungen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Mögliche Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Access denied for user 'webapp_user'</code></td>
+<td>Falsches Passwort / User nicht angelegt</td>
+<td>GRANT + FLUSH PRIVILEGES prüfen; <code>.env</code>/<code>DB_PASS</code></td>
+</tr>
+<tr>
+<td><code>Can't connect to MySQL server</code></td>
+<td>MariaDB nicht gestartet</td>
+<td><code>sudo systemctl start mariadb</code></td>
+</tr>
+<tr>
+<td><code>Unknown database 'webapp'</code></td>
+<td>Schema nicht importiert</td>
+<td><code>schema.sql</code> erneut ausführen</td>
+</tr>
+<tr>
+<td>PDO: <code>could not find driver</code></td>
+<td>PHP-Extension fehlt</td>
+<td><code>sudo apt install php-mysql</code> + Webserver/PHP-FPM neu starten</td>
+</tr>
+<tr>
+<td><code>SQLSTATE[HY000] [2002]</code> Connection refused</td>
+<td>Falscher Host/Port</td>
+<td><code>localhost</code> vs. <code>127.0.0.1</code>; Socket prüfen</td>
+</tr>
+<tr>
+<td>FK-Fehler beim INSERT</td>
+<td><code>author_id</code> existiert nicht</td>
+<td>Erst User, dann Artikel einfügen</td>
+</tr>
+<tr>
+<td>Charset-Probleme (???)</td>
+<td>Tabelle nicht utf8mb4</td>
+<td><code>ALTER TABLE ... CONVERT TO CHARACTER SET utf8mb4</code></td>
+</tr>
+<tr>
+<td><code>mysqldump: Got error</code></td>
+<td>Keine Rechte</td>
+<td>Als root oder User mit SELECT-Recht dumpen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> MariaDB Grundlagen</summary>
+<ol>
+<li>Welches Paket installierst du für <strong>MariaDB</strong> auf Ubuntu Server?</li>
+<li>Welcher Befehl startet die interaktive MySQL-Shell als root?</li>
+<li>Warum legst du für die Webapp einen <strong>eigenen DB-User</strong> an statt root zu nutzen?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>mariadb-server; Least Privilege.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>mariadb-server</li>
+<li>sudo mysql (oder mysql -u root -p)</li>
+<li>Minimalrechte, kein voller DB-Zugriff bei Kompromittierung der App</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> Schema und Rechte</summary>
+<p>Gegeben sind Tabellen <code>users</code> und <code>articles</code> (siehe Kapitel 6).</p>
+<ol>
+<li>Welcher <strong>Fremdschlüssel</strong> verbindet articles mit users?</li>
+<li>Schreibe das SQL für: <code>GRANT SELECT, INSERT, UPDATE, DELETE ON webapp.* TO 'webapp_user'@'localhost'</code></li>
+<li>Warum <code>utf8mb4</code> statt <code>latin1</code>?</li>
+<li>Was macht <code>mysql_secure_installation</code>?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>author_id REFERENCES users(id); utf8mb4 für Emojis und volles Unicode.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>author_id → users.id</li>
+<li>GRANT wie angegeben; danach FLUSH PRIVILEGES;</li>
+<li>Vollständiges Unicode inkl. 4-Byte-Zeichen (Emojis)</li>
+<li>Entfernt unsichere Defaults, setzt root-Passwort, löscht anonyme User und Test-DB</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> PDO und SQL-Injection</summary>
+<p><strong>Unsicher:</strong>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="x">$pdo-&gt;query(&quot;SELECT * FROM articles WHERE id = &quot; . $_GET[&#39;id&#39;]);</span>
+</code></pre></div></td></tr></table></div></p>
+<ol>
+<li>Welche Schwachstelle liegt vor?</li>
+<li>Schreibe die <strong>sichere Variante</strong> mit Prepared Statement.</li>
+<li>Welche PDO-Option setzt du, damit Fehler Exceptions werfen?</li>
+<li>Wo speicherst du das DB-Passwort auf der VM?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION; Passwort in .env.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>SQL-Injection – Eingabe wird ungefiltert konkateniert</li>
+<li>$stmt = $pdo-&gt;prepare('SELECT * FROM articles WHERE id = ?'); <span class="arithmatex">\(stmt-&gt;execute([\)</span>_GET['id']]);</li>
+<li>PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION</li>
+<li>Umgebungsvariable / .env auf dem Server, nicht im Repository</li>
+</ol>
+</details>
+</details>
+<hr />
+<h2 id="workshop">Workshop<a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--4">Workshop</span> Datenbank für Beispiel-Webapp</summary>
+<p><strong>Szenario:</strong> Die Beispiel-Webapp braucht MariaDB auf der Lab-VM.</p>
+<hr />
+<p><strong>Aufgabe:</strong></p>
+<ol>
+<li>Installiere MariaDB, führe <code>mysql_secure_installation</code> aus.</li>
+<li>Erstelle DB <code>webapp</code>, User <code>webapp_user</code> mit minimalen Rechten.</li>
+<li>Lege Tabellen <code>users</code> und <code>articles</code> an (Schema aus Kapitel 6).</li>
+<li>Füge je <strong>2 Testdatensätze</strong> pro Tabelle ein (mind. ein admin, ein editor).</li>
+<li>Implementiere <code>db-test.php</code> mit PDO – Ausgabe „Verbindung OK" + Artikelanzahl.</li>
+<li>Dokumentiere ER-Diagramm (Mermaid oder Skizze).</li>
+</ol>
+<p><strong>Deliverables:</strong> SQL-Skript + db-test.php Screenshot + ER-Diagramm</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Passwörter mit password_hash() für users – auch in Testdaten.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Bewertung: DB abgesichert; Schema korrekt; FK vorhanden; PDO funktioniert; keine Klartext-Passwörter in users.password_hash.</p>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel5/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 5 – PHP einbinden (mod_php &amp; PHP-FPM)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel7/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 7 – Virtual Hosts &amp; Umgebungen trennen">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 7 – Virtual Hosts & Umgebungen trennen
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

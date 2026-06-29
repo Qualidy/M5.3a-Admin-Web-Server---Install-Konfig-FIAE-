@@ -1,0 +1,1896 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../kapitel2/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur - M5.3a Admin: Web-Server – Install & Konfig [FIAE]</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-1-web-server-grundlagen-stack-architektur" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-header__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Webserver installieren (Apache/NGINX)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel5/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Virtual Hosts & Umgebungen trennen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Grundsicherheit & Firewall (UFW)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 10 – Deployment, Logs & Web-Dashboards
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-nav__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-das-web-als-system-uberblick" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 Das Web als System – Überblick
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-http-anfragen-antworten-und-statuscodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 HTTP – Anfragen, Antworten und Statuscodes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 HTTP – Anfragen, Antworten und Statuscodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aufbau-einer-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aufbau einer URL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wichtige-http-methoden" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wichtige HTTP-Methoden
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#haufige-http-statuscodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Häufige HTTP-Statuscodes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requestresponse-im-dynamischen-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      Request/Response im dynamischen Stack
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-was-macht-ein-webserver-konkret" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Was macht ein Webserver konkret?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Was macht ein Webserver konkret?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apache-vs-nginx-ein-ehrlicher-vergleich" class="md-nav__link">
+    <span class="md-ellipsis">
+      Apache vs. NGINX – ein ehrlicher Vergleich
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-lamp-und-lemp-der-klassische-web-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 LAMP und LEMP – der klassische Web-Stack
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 LAMP und LEMP – der klassische Web-Stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rolle-jeder-schicht" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rolle jeder Schicht
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-entwicklung-vs-produktion-warum-trennung-pflicht-ist" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Entwicklung vs. Produktion – warum Trennung Pflicht ist
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-deine-rolle-in-diesem-modul-ae" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.6 Deine Rolle in diesem Modul [AE]
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Deine Rolle in diesem Modul [AE]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#roadmap-durch-alle-10-kapitel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Roadmap durch alle 10 Kapitel
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-hosting-modelle-einordnung-fur-das-modul" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.7 Hosting-Modelle – Einordnung für das Modul
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-sessions-und-cookies-vorschau-kapitel-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.8 Sessions und Cookies – Vorschau (Kapitel 9)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-typische-fehlerbilder-schon-jetzt-kennen" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.9 Typische Fehlerbilder – schon jetzt kennen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-begriffe-glossar-referenz" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.10 Begriffe glossar (Referenz)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshop
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Webserver installieren (Apache/NGINX)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Virtual Hosts & Umgebungen trennen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Grundsicherheit & Firewall (UFW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 10 – Deployment, Logs & Web-Dashboards
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-1-web-server-grundlagen-stack-architektur">Kapitel 1 – Web-Server-Grundlagen &amp; Stack-Architektur<a class="headerlink" href="#kapitel-1-web-server-grundlagen-stack-architektur" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress">
+  <div class="step active"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+</div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Wie das <strong>World Wide Web</strong> technisch funktioniert und welche Rolle HTTP, DNS und der Webserver spielen</li>
+<li>Wie eine <strong>HTTP-Anfrage</strong> vom Browser bis zur Antwort durch den Stack wandert</li>
+<li>Was <strong>LAMP</strong> und <strong>LEMP</strong> bedeuten, wann welcher Stack sinnvoll ist und wie die Komponenten zusammenwirken</li>
+<li>Welche Unterschiede zwischen <strong>Entwicklungs-</strong> und <strong>Produktionsumgebung</strong> bestehen und warum die Trennung Pflicht ist</li>
+<li>Welche Aufgaben du als Admin und Entwickler in diesem Modul übernimmst und wie die Kapitel 2–10 zusammenhängen</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Lies die Kapitelinhalte der Reihe nach – besonders Abschnitt 1.1 und 1.2 bilden das Fundament für alles Folgende.</li>
+<li>Skizziere für dich den <strong>Request-Flow</strong> (Diagramm in 1.3) und präge dir die Begriffe <strong>DocumentRoot</strong>, <strong>Virtual Host</strong> und <strong>Stack</strong> ein.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> von leicht nach schwer.</li>
+<li>Arbeite die <strong>Workshop-Aufgabe</strong> durch: Sie ist dein persönlicher Architekturplan für das gesamte Modul.</li>
+</ol>
+<hr />
+<h2 id="11-das-web-als-system-uberblick">1.1 Das Web als System – Überblick<a class="headerlink" href="#11-das-web-als-system-uberblick" title="Permanent link">&para;</a></h2>
+<p>Wenn du im Browser eine Adresse wie <code>https://shop.example.de/produkte?id=42</code> aufrufst, passiert weit mehr, als „eine Datei geladen wird". Mehrere Schichten arbeiten zusammen:</p>
+<pre class="mermaid"><code>flowchart LR
+    A([Browser]) --&gt; B([DNS-Auflösung])
+    B --&gt; C([TCP-Verbindung\nPort 443])
+    C --&gt; D([TLS-Handshake])
+    D --&gt; E([HTTP-Request])
+    E --&gt; F([Webserver])
+    F --&gt; G([PHP / App])
+    G --&gt; H([Datenbank])
+    H --&gt; G
+    G --&gt; F
+    F --&gt; A</code></pre>
+<p><strong>Schritt für Schritt erklärt:</strong></p>
+<ol>
+<li><strong>DNS (Domain Name System):</strong> Der Browser fragt: „Welche IP-Adresse gehört zu <code>shop.example.de</code>?" Ein DNS-Server antwortet z. B. mit <code>203.0.113.10</code>.</li>
+<li><strong>TCP-Verbindung:</strong> Der Browser baut eine Verbindung zum Server auf <strong>Port 443</strong> (HTTPS) oder <strong>80</strong> (HTTP) auf.</li>
+<li><strong>TLS (bei HTTPS):</strong> Client und Server verhandeln Verschlüsselung und prüfen das <strong>Zertifikat</strong> – erst danach fließen die eigentlichen Webdaten verschlüsselt.</li>
+<li><strong>HTTP-Request:</strong> Der Browser sendet eine strukturierte Nachricht, z. B. <code>GET /produkte?id=42 HTTP/1.1</code> plus Header (Host, User-Agent, Cookies …).</li>
+<li><strong>Webserver:</strong> Apache oder NGINX empfängt die Anfrage, entscheidet anhand des Hostnamens und Pfads, welche Site und welche Datei zuständig ist.</li>
+<li><strong>Dynamische Verarbeitung:</strong> Bei <code>.php</code>-Dateien wird PHP ausgeführt; PHP kann SQL-Abfragen an MariaDB senden.</li>
+<li><strong>HTTP-Response:</strong> Der Server antwortet mit Statuscode (z. B. 200), Headern und Body (HTML, JSON, Bild …).</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Analogie</p>
+<p>Stell dir den Webserver als <strong>Empfang eines Hotels</strong> vor: Er nimmt die Anfrage entgegen, prüft den „Namen auf dem Zettel" (Virtual Host / Host-Header) und leitet den Gast entweder direkt ins Zimmer (statische Datei) oder zur richtigen Abteilung (PHP, API, Proxy).</p>
+</div>
+<hr />
+<h2 id="12-http-anfragen-antworten-und-statuscodes">1.2 HTTP – Anfragen, Antworten und Statuscodes<a class="headerlink" href="#12-http-anfragen-antworten-und-statuscodes" title="Permanent link">&para;</a></h2>
+<p><strong>HTTP (Hypertext Transfer Protocol)</strong> ist ein textbasiertes Protokoll. Du musst nicht jedes Detail auswendig kennen – aber diese Bausteine sind im Alltag und in Logs ständig präsent.</p>
+<h3 id="aufbau-einer-url">Aufbau einer URL<a class="headerlink" href="#aufbau-einer-url" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Beispiel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema</td>
+<td><code>https://</code></td>
+<td>Protokoll (HTTP vs. HTTPS)</td>
+</tr>
+<tr>
+<td>Host</td>
+<td><code>shop.example.de</code></td>
+<td>Servername (Virtual Host!)</td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>:443</code> (implizit bei HTTPS)</td>
+<td>Netzwerk-Port</td>
+</tr>
+<tr>
+<td>Pfad</td>
+<td><code>/produkte</code></td>
+<td>Ressource auf dem Server</td>
+</tr>
+<tr>
+<td>Query</td>
+<td><code>?id=42&amp;sort=asc</code></td>
+<td>Parameter für dynamische Seiten</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wichtige-http-methoden">Wichtige HTTP-Methoden<a class="headerlink" href="#wichtige-http-methoden" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Typische Verwendung</th>
+<th>Idempotent?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Seite abrufen, Daten lesen</td>
+<td>Ja</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Formular absenden, Datensatz anlegen</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td><strong>PUT/PATCH</strong></td>
+<td>Datensatz aktualisieren (APIs)</td>
+<td>Ja / Nein</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Datensatz löschen (APIs)</td>
+<td>Ja</td>
+</tr>
+</tbody>
+</table>
+<p>In der <strong>PHP-CRUD-Adminoberfläche</strong> (Kapitel 9) nutzt du vor allem <strong>GET</strong> (Listen anzeigen, Formulare laden) und <strong>POST</strong> (Anlegen, Bearbeiten, Löschen bestätigen).</p>
+<h3 id="haufige-http-statuscodes">Häufige HTTP-Statuscodes<a class="headerlink" href="#haufige-http-statuscodes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Bedeutung</th>
+<th>Typische Ursache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>200</strong></td>
+<td>OK</td>
+<td>Anfrage erfolgreich</td>
+</tr>
+<tr>
+<td><strong>301/302</strong></td>
+<td>Weiterleitung</td>
+<td>HTTP→HTTPS, alte URL</td>
+</tr>
+<tr>
+<td><strong>403</strong></td>
+<td>Forbidden</td>
+<td>Keine Berechtigung (Rollen-Check!)</td>
+</tr>
+<tr>
+<td><strong>404</strong></td>
+<td>Not Found</td>
+<td>Falsche URL, fehlende Datei</td>
+</tr>
+<tr>
+<td><strong>500</strong></td>
+<td>Internal Server Error</td>
+<td>PHP-Fehler, DB down, Config kaputt</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">404 vs. 500 unterscheiden</p>
+<p><strong>404</strong> = „Die Adresse existiert nicht" (Routing, Dateiname, VHost). <strong>500</strong> = „Der Server ist da, aber etwas ist intern kaputt" (PHP-Syntax, DB-Verbindung, fehlende Extension). In Kapitel 10 übst du bewusst beides und liest die passenden Logs.</p>
+</div>
+<h3 id="requestresponse-im-dynamischen-stack">Request/Response im dynamischen Stack<a class="headerlink" href="#requestresponse-im-dynamischen-stack" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser
+    participant W as Webserver
+    participant P as PHP
+    participant D as MariaDB
+
+    B-&gt;&gt;W: GET /artikel.php?id=5
+    Note over W: Virtual Host prüfen&lt;br/&gt;Datei in DocumentRoot suchen
+    W-&gt;&gt;P: Request weiterleiten (mod_php / FPM)
+    P-&gt;&gt;D: SELECT * FROM articles WHERE id = ?
+    D--&gt;&gt;P: Ergebniszeile
+    P--&gt;&gt;W: HTML generiert
+    W--&gt;&gt;B: HTTP/1.1 200 OK + HTML-Body</code></pre>
+<hr />
+<h2 id="13-was-macht-ein-webserver-konkret">1.3 Was macht ein Webserver konkret?<a class="headerlink" href="#13-was-macht-ein-webserver-konkret" title="Permanent link">&para;</a></h2>
+<p>Ein <strong>Webserver</strong> (Apache HTTP Server, NGINX) ist ein Dienst (Daemon), der auf einem oder mehreren <strong>Ports</strong> lauscht und HTTP(S)-Anfragen bearbeitet. Er ist <strong>nicht</strong> dasselbe wie der physische „Server" (Rechner/VM) – der Begriff bezeichnet die <strong>Software</strong>.</p>
+<p><strong>Typische Aufgaben:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aufgabe</th>
+<th>Erklärung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statische Dateien ausliefern</td>
+<td>Datei vom Dateisystem lesen und senden</td>
+<td><code>style.css</code>, <code>logo.png</code>, <code>index.html</code></td>
+</tr>
+<tr>
+<td>Dynamische Inhalte ausführen</td>
+<td>Request an PHP (mod_php oder PHP-FPM)</td>
+<td><code>artikel.php</code>, <code>admin/index.php</code></td>
+</tr>
+<tr>
+<td>Virtual Hosts / Server Blocks</td>
+<td>Mehrere Domains auf einer IP</td>
+<td><code>shop.example.de</code> und <code>blog.example.de</code></td>
+</tr>
+<tr>
+<td>TLS-Terminierung</td>
+<td>HTTPS entschlüsseln/verschlüsseln</td>
+<td>Zertifikat von Let's Encrypt</td>
+</tr>
+<tr>
+<td>Reverse Proxy</td>
+<td>Anfragen an Backend weiterleiten</td>
+<td>NGINX → Node.js, PHP-FPM</td>
+</tr>
+<tr>
+<td>Zugriffskontrolle</td>
+<td>IP-Filter, Basic Auth, Dateisperren</td>
+<td><code>.env</code> blockieren</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Jede Anfrage protokollieren</td>
+<td>Access-Log, Error-Log</td>
+</tr>
+<tr>
+<td>Kompression &amp; Caching</td>
+<td>Performance (optional)</td>
+<td>gzip, Cache-Header</td>
+</tr>
+</tbody>
+</table>
+<h3 id="apache-vs-nginx-ein-ehrlicher-vergleich">Apache vs. NGINX – ein ehrlicher Vergleich<a class="headerlink" href="#apache-vs-nginx-ein-ehrlicher-vergleich" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>Apache</th>
+<th>NGINX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architektur</td>
+<td>Prozess/Thread-Modell (MPM)</td>
+<td>Event-basiert, wenig Speicher pro Verbindung</td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td><code>.conf</code>, Virtual Hosts, <code>.htaccess</code> möglich</td>
+<td>Server Blocks, keine <code>.htaccess</code></td>
+</tr>
+<tr>
+<td>PHP (klassisch)</td>
+<td><strong>mod_php</strong> – PHP im Apache-Prozess</td>
+<td><strong>PHP-FPM</strong> über FastCGI</td>
+</tr>
+<tr>
+<td>Verbreitung</td>
+<td>Sehr verbreitet, Shared Hosting</td>
+<td>Cloud, Container, High Traffic</td>
+</tr>
+<tr>
+<td>Lernkurve</td>
+<td>Viele Tutorials, viel Legacy</td>
+<td>Schlank, „eine Aufgabe pro Block"</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Entscheidung im Kurs</p>
+<p>Teilnehmende wählen <strong>einen</strong> Webserver für das Labor und bleiben dabei. Beide Pfade führen zum gleichen Lernziel. Apache eignet sich gut, wenn XAMPP-Erfahrung mitgenommen werden soll (gleicher Hersteller-Denke). NGINX eignet sich, wenn der Fokus auf moderner PHP-FPM-Architektur liegt.</p>
+</div>
+<hr />
+<h2 id="14-lamp-und-lemp-der-klassische-web-stack">1.4 LAMP und LEMP – der klassische Web-Stack<a class="headerlink" href="#14-lamp-und-lemp-der-klassische-web-stack" title="Permanent link">&para;</a></h2>
+<p>Ein <strong>Stack</strong> ist die <strong>Schichtenarchitektur</strong> einer Webanwendung. Die Buchstaben sind Akronyme:</p>
+<table>
+<thead>
+<tr>
+<th>Stack</th>
+<th>Aufschlüsselung</th>
+<th>Kurzbeschreibung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LAMP</strong></td>
+<td><strong>L</strong>inux + <strong>A</strong>pache + <strong>M</strong>ariaDB/MySQL + <strong>P</strong>HP</td>
+<td>Der „Klassiker" – Millionen WordPress-/PHP-Sites</td>
+</tr>
+<tr>
+<td><strong>LEMP</strong></td>
+<td><strong>L</strong>inux + <strong>E</strong>ngine X (NGINX) + <strong>M</strong>ariaDB + <strong>P</strong>HP</td>
+<td>Performance-orientiert, PHP fast immer über FPM</td>
+</tr>
+<tr>
+<td><strong>WAMP/MAMP</strong></td>
+<td>Windows/macOS statt Linux</td>
+<td>Entwicklung lokal (XAMPP ist verwandt)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TB
+    subgraph Schichten["Schichtenmodell (produktionsnah)"]
+        direction TB
+        L1[Präsentation – Browser / HTML / CSS / JS]
+        L2[Webserver – Apache oder NGINX]
+        L3[Applikation – PHP, Sessions, CRUD-Logik]
+        L4[Daten – MariaDB / MySQL]
+        L5[Betriebssystem – Linux Ubuntu Server]
+    end
+    L1 --&gt; L2 --&gt; L3 --&gt; L4
+    L4 --&gt; L5</code></pre>
+<h3 id="rolle-jeder-schicht">Rolle jeder Schicht<a class="headerlink" href="#rolle-jeder-schicht" title="Permanent link">&para;</a></h3>
+<p><strong>Linux (Betriebssystem):</strong> Stellt Prozesse, Dateisystem, Netzwerk, Paketverwaltung (<code>apt</code>) und Dienste (<code>systemd</code>) bereit. In diesem Modul läuft der produktionsnahe Stack auf <strong>Ubuntu Server</strong> in einer <strong>Hyper-V-VM</strong> (Kapitel 3).</p>
+<p><strong>Webserver:</strong> Nimmt HTTP entgegen, mappt URLs auf Dateien, leitet an PHP weiter, schreibt Logs. Konfiguration über Virtual Hosts (Apache) oder Server Blocks (NGINX) – Kapitel 4 und 7.</p>
+<p><strong>PHP:</strong> Serverseitige Programmiersprache. Generiert HTML, spricht mit der DB, verwaltet Sessions (Login). Anbindung über mod_php oder PHP-FPM – Kapitel 5.</p>
+<p><strong>MariaDB/MySQL:</strong> Relationale Datenbank für persistente Daten (Benutzer, Artikel). Eigener Dienst auf Port 3306 (nur localhost!) – Kapitel 6.</p>
+<div class="admonition tip">
+<p class="admonition-title">MariaDB vs. MySQL</p>
+<p>Seit Ubuntu 20.04 ist <strong>MariaDB</strong> der Standard bei <code>apt install mariadb-server</code>. Für PHP-PDO und dieses Modul sind Syntax und Treiber (<code>php-mysql</code>) praktisch identisch. Erwähne kurz: MariaDB ist ein Open-Source-Fork, Oracle MySQL ist kommerziell mitgeliefert.</p>
+</div>
+<hr />
+<h2 id="15-entwicklung-vs-produktion-warum-trennung-pflicht-ist">1.5 Entwicklung vs. Produktion – warum Trennung Pflicht ist<a class="headerlink" href="#15-entwicklung-vs-produktion-warum-trennung-pflicht-ist" title="Permanent link">&para;</a></h2>
+<p>In der Praxis arbeitest du <strong>mindestens</strong> in zwei Welten:</p>
+<table>
+<thead>
+<tr>
+<th>Aspekt</th>
+<th>Entwicklung (lokal / XAMPP)</th>
+<th>Staging (optional)</th>
+<th>Produktion (Linux-VM / Hosting)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zweck</strong></td>
+<td>Schnell coden, debuggen</td>
+<td>Abnahme, Test</td>
+<td>Echte Nutzer</td>
+</tr>
+<tr>
+<td><strong>Webserver</strong></td>
+<td>XAMPP-Apache, Port 8080</td>
+<td>wie Prod</td>
+<td>Apache/NGINX, Port 80/443</td>
+</tr>
+<tr>
+<td><strong>PHP-Fehler</strong></td>
+<td><code>display_errors = On</code></td>
+<td>gemischt</td>
+<td><strong>Off</strong> – nur ins Log</td>
+</tr>
+<tr>
+<td><strong>Datenbank</strong></td>
+<td><code>webapp_dev</code>, einfache Passwörter</td>
+<td>anonymisierte Kopie</td>
+<td>starker DB-User, echte Daten</td>
+</tr>
+<tr>
+<td><strong>TLS</strong></td>
+<td>meist HTTP</td>
+<td>optional HTTPS</td>
+<td><strong>HTTPS Pflicht</strong></td>
+</tr>
+<tr>
+<td><strong>Secrets</strong></td>
+<td>in <code>config.dev.php</code> OK</td>
+<td>getrennt</td>
+<td><code>.env</code> auf Server, <strong>nie in Git</strong></td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>egal</td>
+<td>Lasttest optional</td>
+<td>relevant</td>
+</tr>
+<tr>
+<td><strong>Rechte</strong></td>
+<td>User-Port ohne Admin</td>
+<td>sudo</td>
+<td>least privilege, eigener Deploy-User</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typische Katastrophen ohne Trennung:</strong></p>
+<ul>
+<li>Debug-Ausgabe mit SQL-Fehlern und Pfaden landet beim Kunden (<strong>Informationsleck</strong>).</li>
+<li>Entwickler-DB-Passwort <code>123456</code> wird in Produktion übernommen.</li>
+<li><code>phpinfo()</code> vergisst man auf dem Server – Angreifer sehen die komplette Konfiguration.</li>
+<li><code>.env</code> mit Prod-Secrets wird committed und ist auf GitHub öffentlich.</li>
+</ul>
+<p><strong>Best Practice – Konfiguration nach Umgebung:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>meine-webapp/
+├── public/              ← einzige DocumentRoot (Prod + Dev)
+├── src/
+├── config/
+│   ├── config.dev.php   ← kann ins Repo (ohne echte Prod-Secrets)
+│   └── config.prod.php  ← Template ohne Passwörter, oder nur .env
+├── .env.example         ← Vorlage für Team (ins Repo)
+├── .env                 ← echte Secrets (in .gitignore!)
+└── .gitignore
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Niemals Prod-Zugangsdaten in Git</p>
+<p><code>.gitignore</code> muss mindestens enthalten: <code>.env</code>, <code>config.prod.local.php</code>, private Keys. Im Unterricht: Zeige bewusst ein <code>.env.example</code> mit Platzhaltern – das Team kopiert es lokal zu <code>.env</code>.</p>
+</div>
+<hr />
+<h2 id="16-deine-rolle-in-diesem-modul-ae">1.6 Deine Rolle in diesem Modul [AE]<a class="headerlink" href="#16-deine-rolle-in-diesem-modul-ae" title="Permanent link">&para;</a></h2>
+<p>Als Teilnehmende der Umschulung (Fachrichtung <strong>Anwendungsentwicklung</strong>) durchläufst du in M5.3a den kompletten Weg von der <strong>lokalen Entwicklung</strong> bis zum <strong>betriebsnahen Deployment</strong>. Du bist gleichzeitig <strong>Entwickler</strong> und <strong>Administrator</strong> – genau wie in vielen KMU, wo eine Person „die Webseite" und den Server mitbetreut.</p>
+<table>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Aufgaben in diesem Modul</th>
+<th>Kapitel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entwickler</strong></td>
+<td>PHP-App, CRUD, Login, Rollen</td>
+<td>2, 6, 9</td>
+</tr>
+<tr>
+<td><strong>Sysadmin</strong></td>
+<td>VM, Webserver, PHP, DB, UFW, TLS</td>
+<td>3–5, 7, 8</td>
+</tr>
+<tr>
+<td><strong>DevOps-light</strong></td>
+<td>Deploy, Logs, Konnektivität prüfen</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Architekt</strong></td>
+<td>Stack wählen, Dev/Prod trennen, dokumentieren</td>
+<td>1, 7, 9</td>
+</tr>
+<tr>
+<td><strong>Evaluator</strong></td>
+<td>Plesk/CloudPanel vs. manuell</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Dev["Entwicklung"]
+        X[XAMPP lokal]
+    end
+    subgraph Prod["Produktion (Lab)"]
+        HV[Hyper-V VM]
+        WS[Webserver]
+        PHP[PHP]
+        DB[MariaDB]
+        SEC[UFW + TLS]
+        UI[CRUD-Admin]
+    end
+    X -.-&gt;|Deploy| HV
+    HV --&gt; WS --&gt; PHP --&gt; DB
+    WS --&gt; SEC
+    PHP --&gt; UI</code></pre>
+<h3 id="roadmap-durch-alle-10-kapitel">Roadmap durch alle 10 Kapitel<a class="headerlink" href="#roadmap-durch-alle-10-kapitel" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kapitel</th>
+<th>Inhalt</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Grundlagen (dieses Kapitel)</td>
+<td>Verständnis Stack &amp; Architektur</td>
+</tr>
+<tr>
+<td>2</td>
+<td>XAMPP, lokale Dev</td>
+<td>App lokal lauffähig</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hyper-V, NAT, VM</td>
+<td>Linux-Server erreichbar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Apache/NGINX installieren</td>
+<td>HTTP-Antwort „It works"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PHP anbinden</td>
+<td><code>test.php</code> zeigt Version</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MariaDB, Schema</td>
+<td>Tabellen users + articles</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Virtual Hosts, .env</td>
+<td><code>webapp.lab.local</code> getrennt von Dev</td>
+</tr>
+<tr>
+<td>8</td>
+<td>UFW, Härtung</td>
+<td>Nur 22, 80, 443 offen</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TLS + CRUD-Admin</td>
+<td>HTTPS + Login + Artikel/Benutzer</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Deploy, Logs, Dashboards</td>
+<td>Prod-Checkliste, Evaluation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="17-hosting-modelle-einordnung-fur-das-modul">1.7 Hosting-Modelle – Einordnung für das Modul<a class="headerlink" href="#17-hosting-modelle-einordnung-fur-das-modul" title="Permanent link">&para;</a></h2>
+<p>Damit Teilnehmende verstehen, <strong>wo</strong> ihr späteres Wissen einsetzen, lohnt ein kurzer Überblick über typische Betriebsmodelle:</p>
+<table>
+<thead>
+<tr>
+<th>Modell</th>
+<th>Beschreibung</th>
+<th>Wer administriert?</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shared Hosting</strong></td>
+<td>Viele Kunden auf einem Server, Panel (Plesk/cPanel)</td>
+<td>Provider; Kunde nutzt GUI</td>
+<td>Günstige WordPress-Hostings</td>
+</tr>
+<tr>
+<td><strong>VPS / Cloud-VM</strong></td>
+<td>Eigene virtuelle Maschine, root/sudo</td>
+<td>Kunde oder Agentur</td>
+<td>Hetzner Cloud, AWS EC2</td>
+</tr>
+<tr>
+<td><strong>Dedicated Server</strong></td>
+<td>Physischer Rechner</td>
+<td>Kunde / Rechenzentrum</td>
+<td>Eigener Rack-Server</td>
+</tr>
+<tr>
+<td><strong>Lokal / Lab (Hyper-V)</strong></td>
+<td>VM im Unterricht, NAT</td>
+<td>Du (Lernender)</td>
+<td>Dieses Modul</td>
+</tr>
+</tbody>
+</table>
+<p>In <strong>M5.3a</strong> simulierst du ein <strong>VPS-Szenario</strong>: Du hast volle Kontrolle über Linux, installierst Dienste manuell und verstehst jeden Layer. Web-Dashboards (Plesk, CloudPanel – Kapitel 10) sind die <strong>Alternative</strong>, wenn Zeit oder Expertise fehlen – du sollst bewusst wählen können.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph Manuell["Manuell (dieses Modul)"]
+        M1[apt install] --&gt; M2[Config-Dateien]
+        M2 --&gt; M3[systemctl + Logs]
+    end
+    subgraph Panel["Web-Dashboard"]
+        P1[GUI-Klick] --&gt; P2[Panel schreibt Config]
+        P2 --&gt; P3[Weniger sichtbare Details]
+    end</code></pre>
+<div class="admonition tip">
+<p class="admonition-title">Manuell vs. Panel</p>
+<p>Wenn du in Plesk auf „SSL aktivieren" klickst, passiert im Grunde dasselbe wie in Kapitel 9 manuell: Certbot (oder ein vergleichbares Tool) erstellt oder bindet ein Zertifikat und passt die Webserver-Konfiguration an.</p>
+</div>
+<hr />
+<h2 id="18-sessions-und-cookies-vorschau-kapitel-9">1.8 Sessions und Cookies – Vorschau (Kapitel 9)<a class="headerlink" href="#18-sessions-und-cookies-vorschau-kapitel-9" title="Permanent link">&para;</a></h2>
+<p>Für die <strong>CRUD-Adminoberfläche</strong> musst du verstehen, wie der Server „merkt", wer eingeloggt ist:</p>
+<ol>
+<li>Nutzer sendet <strong>POST</strong> mit Benutzername + Passwort an <code>login.php</code>.</li>
+<li>PHP prüft Credentials gegen die DB (<code>password_verify</code>).</li>
+<li>Bei Erfolg: PHP startet eine <strong>Session</strong> (<code>session_start()</code>) und speichert z. B. <code>$_SESSION['user_id']</code> und <code>$_SESSION['role']</code>.</li>
+<li>Der Server sendet ein <strong>Session-Cookie</strong> (<code>PHPSESSID</code>) an den Browser.</li>
+<li>Bei jedem weiteren Request sendet der Browser das Cookie mit – PHP lädt die Session und kennt die Rolle (<strong>RBAC</strong>).</li>
+</ol>
+<p>Ohne <strong>HTTPS</strong> (Kapitel 9) kann das Cookie mitgelesen werden (<strong>Session Hijacking</strong>). Deshalb: Admin-UI nur über TLS.</p>
+<hr />
+<h2 id="19-typische-fehlerbilder-schon-jetzt-kennen">1.9 Typische Fehlerbilder – schon jetzt kennen<a class="headerlink" href="#19-typische-fehlerbilder-schon-jetzt-kennen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Wahrscheinliche Schicht</th>
+<th>Erste Prüfung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„Seite nicht erreichbar"</td>
+<td>Netzwerk / VM / Firewall</td>
+<td>ping, SSH, UFW</td>
+</tr>
+<tr>
+<td><strong>404 Not Found</strong></td>
+<td>Webserver-Routing</td>
+<td>URL, DocumentRoot, VHost</td>
+</tr>
+<tr>
+<td><strong>403 Forbidden</strong></td>
+<td>Rechte / Rollen</td>
+<td>Dateirechte, RBAC</td>
+</tr>
+<tr>
+<td><strong>500 Internal Server Error</strong></td>
+<td>PHP / DB</td>
+<td>Error-Log, PHP-Log</td>
+</tr>
+<tr>
+<td>Leere weiße Seite</td>
+<td>PHP (Fatal Error)</td>
+<td><code>display_errors</code> in Dev</td>
+</tr>
+<tr>
+<td>„Zu langsam"</td>
+<td>DB / PHP / Netz</td>
+<td>Queries, Indizes (später)</td>
+</tr>
+</tbody>
+</table>
+<p>Diese Tabelle begleitet dich durch Kapitel 4–10. <strong>Logs lesen</strong> ist die wichtigste Admin-Fähigkeit.</p>
+<hr />
+<h2 id="110-begriffe-glossar-referenz">1.10 Begriffe glossar (Referenz)<a class="headerlink" href="#110-begriffe-glossar-referenz" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DocumentRoot</strong></td>
+<td>Verzeichnis, aus dem der Webserver Dateien für eine Site ausliefert</td>
+</tr>
+<tr>
+<td><strong>Virtual Host (Apache)</strong></td>
+<td>Konfigurationsblock für eine Domain auf demselben Server</td>
+</tr>
+<tr>
+<td><strong>Server Block (NGINX)</strong></td>
+<td>Entsprechendes Konzept bei NGINX</td>
+</tr>
+<tr>
+<td><strong>mod_php</strong></td>
+<td>Apache-Modul – PHP läuft im Apache-Prozess</td>
+</tr>
+<tr>
+<td><strong>PHP-FPM</strong></td>
+<td>PHP FastCGI Process Manager – PHP als eigener Dienst</td>
+</tr>
+<tr>
+<td><strong>PDO</strong></td>
+<td>PHP Data Objects – einheitliche DB-Schnittstelle</td>
+</tr>
+<tr>
+<td><strong>CRUD</strong></td>
+<td>Create, Read, Update, Delete</td>
+</tr>
+<tr>
+<td><strong>TLS/HTTPS</strong></td>
+<td>Verschlüsselte HTTP-Verbindung</td>
+</tr>
+<tr>
+<td><strong>UFW</strong></td>
+<td>Uncomplicated Firewall – Firewall-Frontend für Linux</td>
+</tr>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Network Address Translation – VMs teilen IP des Hosts</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> HTTP-Request verstehen</summary>
+<p>Ein Browser ruft <code>http://webapp.lab.local/artikel.php?id=5</code> auf.</p>
+<ol>
+<li>Nenne die <strong>HTTP-Methode</strong>, die der Browser typischerweise verwendet.</li>
+<li>Was ist der <strong>Request-Pfad</strong> (ohne Query-String)?</li>
+<li>Welche <strong>Query-Parameter</strong> werden übergeben?</li>
+<li>Nenne <strong>drei Komponenten</strong> eines LAMP-Stacks und ihre Aufgabe in je einem Satz.</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>GET-Anfragen übergeben Parameter in der URL. LAMP = Linux, Apache, MariaDB/MySQL, PHP.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>GET</li>
+<li>/artikel.php</li>
+<li>id=5</li>
+<li>Beispiel: Linux = Betriebssystem; Apache = Webserver; MariaDB = relationale Datenbank; PHP = serverseitige Logik.</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> LAMP vs. LEMP</summary>
+<p>Erstelle eine Vergleichstabelle mit mindestens <strong>4 Kriterien</strong> zwischen <strong>LAMP</strong> und <strong>LEMP</strong>.</p>
+<p>Kriterien-Vorschläge: Webserver, PHP-Anbindung, typische Performance-Eigenschaft, Konfigurationsbegriff für mehrere Sites.</p>
+<p><strong>Zusatzfrage:</strong> Wann würdest du NGINX statt Apache wählen? (2–3 Sätze)</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>LAMP nutzt Apache (Virtual Hosts), LEMP NGINX (Server Blocks) mit PHP-FPM.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>LAMP</th>
+<th>LEMP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Webserver</td>
+<td>Apache</td>
+<td>NGINX</td>
+</tr>
+<tr>
+<td>PHP-Anbindung</td>
+<td>mod_php oder FPM</td>
+<td>PHP-FPM (FastCGI)</td>
+</tr>
+<tr>
+<td>Mehrere Sites</td>
+<td>Virtual Hosts</td>
+<td>Server Blocks</td>
+</tr>
+<tr>
+<td>Prozessmodell</td>
+<td>pro Request Worker (Apache)</td>
+<td>event-basiert, schlank</td>
+</tr>
+</tbody>
+</table>
+<p>NGINX eignet sich bei vielen gleichzeitigen Verbindungen, als Reverse Proxy oder wenn PHP-FPM-Isolierung gewünscht ist.</p>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> Dev vs. Prod unterscheiden</summary>
+<p>Du entwickelst eine PHP-Webapp lokal mit XAMPP und deployst sie später auf eine Ubuntu-VM.</p>
+<ol>
+<li>Nenne <strong>5 Einstellungen oder Aspekte</strong>, die sich zwischen Dev und Prod unterscheiden sollten.</li>
+<li>Warum sollte <code>phpinfo()</code> auf Prod <strong>nicht</strong> öffentlich erreichbar sein?</li>
+<li>Wo speicherst du das DB-Passwort für Prod? Was gehört <strong>nicht</strong> ins Git-Repository?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>Denke an display_errors, Passwörter, TLS, DocumentRoot und Debug-Dateien.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>Beispiele: display_errors, DB-Passwort-Stärke, TLS/HTTPS, Fehler-Logging statt Anzeige, getrennte Config-Dateien/.env</li>
+<li>phpinfo() zeigt Pfade, Extensions, Versionen – Angriffsfläche für Angreifer</li>
+<li>DB-Passwort in .env oder Umgebungsvariable auf der VM; nicht committen: .env, config.prod.php mit Secrets, Private Keys</li>
+</ol>
+</details>
+</details>
+<hr />
+<h2 id="workshop">Workshop<a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--4">Workshop</span> Stack-Architektur planen</summary>
+<p><strong>Szenario:</strong> Du sollst für eine kleine Artikel-Verwaltung (PHP + MariaDB) die Infrastruktur planen.</p>
+<hr />
+<p><strong>Aufgabe:</strong></p>
+<ol>
+<li>Entscheide dich für <strong>LAMP oder LEMP</strong> und begründe in 5–8 Sätzen.</li>
+<li>Zeichne ein <strong>Architekturdiagramm</strong> (Mermaid oder Skizze): Browser → Webserver → PHP → DB, inkl. Dev (XAMPP) und Prod (VM).</li>
+<li>Erstelle eine <strong>Tabelle Dev vs. Prod</strong> mit mindestens 8 Zeilen (Hostname, Ports, PHP-Fehler, DB-User, TLS, Config, DocumentRoot, Secrets).</li>
+<li>Liste <strong>5 Admin-Aufgaben</strong>, die du in den Kapiteln 2–10 umsetzen wirst.</li>
+</ol>
+<p><strong>Deliverables:</strong> 1–2 Seiten Dokumentation oder Wiki-Eintrag</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Nutze die Kapitelübersicht als Roadmap für Aufgabe 4.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Bewertung: Stack-Wahl begründet; Diagramm vollständig; Dev/Prod-Tabelle differenziert; Admin-Aufgaben passen zu Hyper-V, Webserver, PHP, DB, VHost, UFW, TLS, CRUD, Deploy/Logs.</p>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Previous: Übersicht">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Übersicht
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel2/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 2 – Entwicklungsumgebung (XAMPP &amp; lokal)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

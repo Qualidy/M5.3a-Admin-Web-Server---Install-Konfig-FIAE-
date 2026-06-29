@@ -1,0 +1,2031 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../kapitel4/">
+      
+      
+        <link rel="next" href="../kapitel6/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>Kapitel 5 – PHP einbinden (mod_php & PHP-FPM) - M5.3a Admin: Web-Server – Install & Konfig [FIAE]</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/theme.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/grid.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/logo.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/video_admonition.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/mermaid.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kapitel-5-php-einbinden-mod_php-php-fpm" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-header__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Übersicht
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel1/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel2/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel3/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel4/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 4 – Webserver installieren (Apache/NGINX)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel6/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel7/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 7 – Virtual Hosts & Umgebungen trennen
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel8/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 8 – Grundsicherheit & Firewall (UFW)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel9/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../kapitel10/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Kapitel 10 – Deployment, Logs & Web-Dashboards
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="M5.3a Admin: Web-Server – Install &amp; Konfig [FIAE]" class="md-nav__button md-logo" aria-label="M5.3a Admin: Web-Server – Install & Konfig [FIAE]" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    M5.3a Admin: Web-Server – Install & Konfig [FIAE]
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Übersicht
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 1 – Web-Server-Grundlagen & Stack-Architektur
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 2 – Entwicklungsumgebung (XAMPP & lokal)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 3 – Hyper-V Labor-VM & Netzwerk
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 4 – Webserver installieren (Apache/NGINX)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 5 – PHP einbinden (mod_php & PHP-FPM)
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#was-du-in-diesem-kapitel-lernst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was du in diesem Kapitel lernst
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#so-gehst-du-vor" class="md-nav__link">
+    <span class="md-ellipsis">
+      So gehst du vor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#51-warum-php-serverseitig" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Warum PHP serverseitig?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-mod_php-mit-apache-deep-dive" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 mod_php mit Apache – Deep Dive
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 mod_php mit Apache – Deep Dive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#was-ist-mod_php" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was ist mod_php?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Installation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wie-apache-php-dateien-erkennt" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wie Apache .php-Dateien erkennt
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-php-fpm-mit-nginx-deep-dive" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 PHP-FPM mit NGINX – Deep Dive
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 PHP-FPM mit NGINX – Deep Dive">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#was-ist-php-fpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Was ist PHP-FPM?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installation_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Installation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nginx-server-block-php-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      NGINX Server Block – PHP-Location
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#php-fpm-pool-kurzuberblick" class="md-nav__link">
+    <span class="md-ellipsis">
+      PHP-FPM Pool (Kurzüberblick)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-mod_php-vs-php-fpm-vergleichstabelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 mod_php vs. PHP-FPM – Vergleichstabelle
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-php-extensions-installieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 PHP-Extensions installieren
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-phpini-struktur-und-wichtige-einstellungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.6 php.ini – Struktur und wichtige Einstellungen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 php.ini – Struktur und wichtige Einstellungen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pfade-finden" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pfade finden
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entwicklung-vs-produktion-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Entwicklung vs. Produktion (VM)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#produktions-snippets-anlegen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Produktions-Snippets anlegen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-request-flow-schritt-fur-schritt" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.7 Request-Flow – Schritt für Schritt
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 Request-Flow – Schritt für Schritt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apache-mod_php" class="md-nav__link">
+    <span class="md-ellipsis">
+      Apache + mod_php
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nginx-php-fpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      NGINX + PHP-FPM
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-testphp-erstellen-und-verifizieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.8 test.php erstellen und verifizieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.8 test.php erstellen und verifizieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phpinfo-nur-kurz" class="md-nav__link">
+    <span class="md-ellipsis">
+      phpinfo() – nur kurz!
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifikations-checkliste" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verifikations-Checkliste
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#59-haufige-probleme-und-losungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.9 Häufige Probleme und Lösungen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.9 Häufige Probleme und Lösungen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx-502-debuggen" class="md-nav__link">
+    <span class="md-ellipsis">
+      NGINX 502 debuggen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apache-mod_php-debuggen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Apache mod_php debuggen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#510-vorbereitung-fur-kapitel-6-mariadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.10 Vorbereitung für Kapitel 6 (MariaDB)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#511-begriffe-glossar-referenz" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.11 Begriffe-Glossar (Referenz)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kurzubungen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kurzübungen
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Workshop
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 7 – Virtual Hosts & Umgebungen trennen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 8 – Grundsicherheit & Firewall (UFW)
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 9 – TLS & CRUD-Administrationsoberfläche
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kapitel10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Kapitel 10 – Deployment, Logs & Web-Dashboards
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="kapitel-5-php-einbinden-mod_php-php-fpm">Kapitel 5 – PHP einbinden (mod_php &amp; PHP-FPM)<a class="headerlink" href="#kapitel-5-php-einbinden-mod_php-php-fpm" title="Permanent link">&para;</a></h1>
+<div class="kurs-progress">
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step done"></div>
+  <div class="step active"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+  <div class="step"></div>
+</div>
+
+<div class="lernziele">
+<h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Den <strong>technischen Unterschied</strong> zwischen <strong>mod_php</strong> (Apache) und <strong>PHP-FPM</strong> (NGINX/Apache) – Prozessmodell, Isolierung, Performance</li>
+<li>Wie du <strong>PHP</strong> und benötigte <strong>Extensions</strong> installierst und an deinen Webserver aus Kapitel 4 anbindest</li>
+<li>Wo <strong>php.ini</strong> und <strong>Pool-Konfiguration</strong> liegen und welche Einstellungen für <strong>Produktion</strong> Pflicht sind</li>
+<li>Wie der <strong>Request-Flow</strong> vom Browser bis zur PHP-Ausführung und zurück abläuft</li>
+<li>Wie du PHP mit <strong>test.php</strong>, <code>php --ini</code> und Logs verifizierst und typische Integration-Fehler löst</li>
+</ul>
+</div>
+<hr />
+<h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Öffne SSH zur Lab-VM – Webserver aus Kapitel 4 muss laufen (<code>curl -I http://10.0.0.10</code>).</li>
+<li>Installiere <strong>PHP</strong> und Extensions (<code>mysql</code>, <code>mbstring</code>, <code>xml</code>) passend zu Apache <strong>oder</strong> NGINX.</li>
+<li>Binde PHP an: <strong>mod_php</strong> (Apache) oder <strong>PHP-FPM + FastCGI</strong> (NGINX).</li>
+<li>Erstelle <code>test.php</code>, rufe sie auf, prüfe Version und <code>php_uname()</code>.</li>
+<li>Setze <strong>php.ini</strong> für Produktion: <code>display_errors Off</code>, <code>log_errors On</code>, <code>date.timezone</code>.</li>
+<li>Beschreibe den <strong>Request-Flow</strong> in deiner Doku und bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
+</ol>
+<hr />
+<h2 id="51-warum-php-serverseitig">5.1 Warum PHP serverseitig?<a class="headerlink" href="#51-warum-php-serverseitig" title="Permanent link">&para;</a></h2>
+<p><strong>PHP</strong> generiert HTML (und JSON) <strong>auf dem Server</strong>. Der Browser erhält das Ergebnis – Quellcode und DB-Zugangsdaten bleiben auf der VM. In diesem Modul: Login, CRUD für Artikel und Benutzer (Kapitel 9).</p>
+<p>Der Webserver liefert <strong>statische</strong> Dateien direkt. Für <code>.php</code>-Dateien braucht er eine <strong>Brücke</strong> zur PHP-Runtime – entweder <strong>mod_php</strong> oder <strong>PHP-FPM</strong>.</p>
+<pre class="mermaid"><code>flowchart LR
+    C([Client]) --&gt; W([Webserver])
+    W --&gt;|\.html, .css| FS([Dateisystem])
+    W --&gt;|\.php| PHP([PHP Runtime])
+    PHP --&gt; FS
+    PHP --&gt; DB([MariaDB\nKapitel 6])</code></pre>
+<hr />
+<h2 id="52-mod_php-mit-apache-deep-dive">5.2 mod_php mit Apache – Deep Dive<a class="headerlink" href="#52-mod_php-mit-apache-deep-dive" title="Permanent link">&para;</a></h2>
+<h3 id="was-ist-mod_php">Was ist mod_php?<a class="headerlink" href="#was-ist-mod_php" title="Permanent link">&para;</a></h3>
+<p><strong>mod_php</strong> ist ein <strong>Apache-Modul</strong> (<code>libapache2-mod-php</code>). PHP wird <strong>in den Apache-Worker-Prozessen</strong> geladen – jede Anfrage an <code>.php</code> wird vom selben Prozess interpretiert, der auch HTTP bedient.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph ApacheWorker["Apache Worker-Prozess"]
+        AP[httpd Worker]
+        MOD[mod_php Modul]
+        AP --- MOD
+        MOD --&gt; SKRIPT[PHP-Skript ausführen]
+    end
+    Client([Client]) --&gt; AP
+    SKRIPT --&gt; Response([HTML Response])</code></pre>
+<table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>mod_php</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prozessmodell</td>
+<td>PHP <strong>im</strong> Apache-Prozess</td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td>Apache-Module, <code>/etc/php/8.x/apache2/</code></td>
+</tr>
+<tr>
+<td>Dienste</td>
+<td>nur <code>apache2</code> (PHP kein eigener Dienst)</td>
+</tr>
+<tr>
+<td>Typisch</td>
+<td>Shared Hosting, XAMPP, Ubuntu + Apache</td>
+</tr>
+<tr>
+<td>Reload nach php.ini</td>
+<td><strong>Apache restart</strong> nötig</td>
+</tr>
+</tbody>
+</table>
+<h3 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>php<span class="w"> </span>libapache2-mod-php<span class="w"> </span>php-mysql<span class="w"> </span>php-xml<span class="w"> </span>php-mbstring<span class="w"> </span>-y
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
+<p>Paket <code>libapache2-mod-php</code> aktiviert das Modul automatisch. Prüfen:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>apache2ctl<span class="w"> </span>-M<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>php
+<span class="c1"># php_module (shared)</span>
+php<span class="w"> </span>-v
+</code></pre></div></td></tr></table></div>
+<h3 id="wie-apache-php-dateien-erkennt">Wie Apache .php-Dateien erkennt<a class="headerlink" href="#wie-apache-php-dateien-erkennt" title="Permanent link">&para;</a></h3>
+<p>Standard in Ubuntu: Datei <code>/etc/apache2/mods-available/dir.conf</code> und PHP-Handler über <code>mod_php</code>. Anfragen an <code>/test.php</code> werden an das PHP-Modul übergeben, nicht als Text ausgeliefert.</p>
+<div class="admonition warning">
+<p class="admonition-title">PHP als Text sichtbar</p>
+<p>Wenn im Browser <code>&lt;?php echo ...</code> als Klartext erscheint: mod_php nicht geladen oder Datei nicht <code>.php</code>. <code>apache2ctl -M | grep php</code> prüfen.</p>
+</div>
+<hr />
+<h2 id="53-php-fpm-mit-nginx-deep-dive">5.3 PHP-FPM mit NGINX – Deep Dive<a class="headerlink" href="#53-php-fpm-mit-nginx-deep-dive" title="Permanent link">&para;</a></h2>
+<h3 id="was-ist-php-fpm">Was ist PHP-FPM?<a class="headerlink" href="#was-ist-php-fpm" title="Permanent link">&para;</a></h3>
+<p><strong>PHP-FPM (FastCGI Process Manager)</strong> läuft als <strong>eigener systemd-Dienst</strong>. Er verwaltet einen <strong>Pool</strong> von PHP-Worker-Prozessen. NGINX (oder Apache mit <code>proxy_fcgi</code>) leitet <code>.php</code>-Anfragen per <strong>FastCGI</strong> an FPM – nicht an ein eingebettetes Modul.</p>
+<pre class="mermaid"><code>flowchart TB
+    C([Client]) --&gt; N([NGINX])
+    N --&gt;|statisch| FS([Dateisystem])
+    N --&gt;|FastCGI\nUnix-Socket| FPM([php-fpm Pool\nwww])
+    FPM --&gt; W1[PHP Worker 1]
+    FPM --&gt; W2[PHP Worker 2]
+    W1 --&gt; SKRIPT[Skript ausführen]
+    SKRIPT --&gt; N
+    N --&gt; C</code></pre>
+<table>
+<thead>
+<tr>
+<th>Merkmal</th>
+<th>PHP-FPM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prozessmodell</td>
+<td><strong>Getrennte</strong> PHP-Worker</td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td><code>/etc/php/8.x/fpm/pool.d/www.conf</code>, php.ini unter <code>fpm/</code></td>
+</tr>
+<tr>
+<td>Dienste</td>
+<td><code>nginx</code> + <code>php8.3-fpm</code> (Version beachten!)</td>
+</tr>
+<tr>
+<td>Typisch</td>
+<td>NGINX, moderne PHP-Deployments</td>
+</tr>
+<tr>
+<td>Reload nach php.ini</td>
+<td><code>systemctl restart php8.3-fpm</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="installation_1">Installation<a class="headerlink" href="#installation_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>php-fpm<span class="w"> </span>php-mysql<span class="w"> </span>php-xml<span class="w"> </span>php-mbstring<span class="w"> </span>-y
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>php8.3-fpm
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>php8.3-fpm
+</code></pre></div></td></tr></table></div>
+<p><strong>PHP-Version prüfen</strong> – Socket-Pfad hängt davon ab:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>-v
+ls<span class="w"> </span>/run/php/
+<span class="c1"># php8.3-fpm.sock oder php8.2-fpm.sock</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="nginx-server-block-php-location">NGINX Server Block – PHP-Location<a class="headerlink" href="#nginx-server-block-php-location" title="Permanent link">&para;</a></h3>
+<p>Bearbeite <code>/etc/nginx/sites-available/default</code> (Auszug):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">root</span><span class="w"> </span><span class="s">/var/www/html</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">index</span><span class="w"> </span><span class="s">index.php</span><span class="w"> </span><span class="s">index.html</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">try_files</span><span class="w"> </span><span class="nv">$uri</span><span class="w"> </span><span class="nv">$uri/</span><span class="w"> </span><span class="p">=</span><span class="mi">404</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">\.php$</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">include</span><span class="w"> </span><span class="s">snippets/fastcgi-php.conf</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">fastcgi_pass</span><span class="w"> </span><span class="s">unix:/run/php/php8.3-fpm.sock</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">/\.ht</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">deny</span><span class="w"> </span><span class="s">all</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Socket-Pfad</strong> muss exakt passen – bei 8.2: <code>php8.2-fpm.sock</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
+</code></pre></div></td></tr></table></div>
+<h3 id="php-fpm-pool-kurzuberblick">PHP-FPM Pool (Kurzüberblick)<a class="headerlink" href="#php-fpm-pool-kurzuberblick" title="Permanent link">&para;</a></h3>
+<p>Datei <code>/etc/php/8.3/fpm/pool.d/www.conf</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Einstellung</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>listen = /run/php/php8.3-fpm.sock</code></td>
+<td>Socket für FastCGI</td>
+</tr>
+<tr>
+<td><code>user = www-data</code></td>
+<td>Prozess-User (wie NGINX)</td>
+</tr>
+<tr>
+<td><code>pm = dynamic</code></td>
+<td>Worker dynamisch skalieren</td>
+</tr>
+<tr>
+<td><code>pm.max_children</code></td>
+<td>Max. parallele PHP-Prozesse</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">PHP-FPM auch mit Apache</p>
+<p>In Produktion nutzt man PHP-FPM oft auch mit Apache über <code>proxy_fcgi</code> und <code>SetHandler</code> – bessere <strong>Prozessisolierung</strong> als mod_php. Für das Lab bei Apache-Wahl reicht <strong>mod_php</strong>; FPM+Apache ist optionaler Vertiefungspfad.</p>
+</div>
+<hr />
+<h2 id="54-mod_php-vs-php-fpm-vergleichstabelle">5.4 mod_php vs. PHP-FPM – Vergleichstabelle<a class="headerlink" href="#54-mod_php-vs-php-fpm-vergleichstabelle" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>mod_php</th>
+<th>PHP-FPM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Webserver (typisch)</td>
+<td>Apache</td>
+<td>NGINX (auch Apache möglich)</td>
+</tr>
+<tr>
+<td>PHP-Prozesse</td>
+<td>In Apache-Workern</td>
+<td>Eigener Pool</td>
+</tr>
+<tr>
+<td>Speicher</td>
+<td>Apache+PHP kombiniert</td>
+<td>Getrennt messbar</td>
+</tr>
+<tr>
+<td>Crash-Isolierung</td>
+<td>PHP-Crash kann Worker killen</td>
+<td>Webserver bleibt oft stabil</td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td>Einfacher (ein Dienst)</td>
+<td>Zwei Dienste + FastCGI</td>
+</tr>
+<tr>
+<td>Performance High Traffic</td>
+<td>oft schlechter</td>
+<td>oft besser skalierbar</td>
+</tr>
+<tr>
+<td>XAMPP-Vergleich</td>
+<td><strong>identisch</strong> (mod_php)</td>
+<td>NGINX-Pfad im Modul</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TB
+    subgraph Apache_mod_php["Apache + mod_php"]
+        A1[Client] --&gt; A2[Apache-Prozess\nmit PHP-Modul]
+        A2 --&gt; A3[PHP-Skript]
+        A3 --&gt; A2
+        A2 --&gt; A1
+    end
+    subgraph NGINX_FPM["NGINX + PHP-FPM"]
+        N1[Client] --&gt; N2[NGINX]
+        N2 --&gt;|FastCGI| N3[PHP-FPM Pool]
+        N3 --&gt; N4[PHP-Skript]
+        N4 --&gt; N3
+        N3 --&gt; N2
+        N2 --&gt; N1
+    end</code></pre>
+<hr />
+<h2 id="55-php-extensions-installieren">5.5 PHP-Extensions installieren<a class="headerlink" href="#55-php-extensions-installieren" title="Permanent link">&para;</a></h2>
+<p>Extensions erweitern PHP um Funktionen – für das Modul <strong>Pflicht</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Paket (Ubuntu)</th>
+<th>Extension</th>
+<th>Zweck im Modul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>php-mysql</code></td>
+<td><code>pdo_mysql</code></td>
+<td>MariaDB / PDO (K6, K9)</td>
+</tr>
+<tr>
+<td><code>php-mbstring</code></td>
+<td><code>mbstring</code></td>
+<td>UTF-8, String-Funktionen</td>
+</tr>
+<tr>
+<td><code>php-xml</code></td>
+<td><code>xml</code>, <code>dom</code></td>
+<td>XML/HTML-Verarbeitung</td>
+</tr>
+<tr>
+<td><code>php-fpm</code></td>
+<td>–</td>
+<td>nur NGINX-Pfad</td>
+</tr>
+<tr>
+<td><code>libapache2-mod-php</code></td>
+<td>–</td>
+<td>nur Apache-Pfad</td>
+</tr>
+</tbody>
+</table>
+<p>Installation (Beispiel, beide Pfade):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>php-mysql<span class="w"> </span>php-xml<span class="w"> </span>php-mbstring<span class="w"> </span>-y
+</code></pre></div></td></tr></table></div>
+<p><strong>Geladene Extensions prüfen:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>-m<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;pdo|mysql|mbstring|xml&#39;</span>
+</code></pre></div></td></tr></table></div>
+<p>In PHP-Skript:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="nb">print_r</span><span class="p">(</span><span class="nx">PDO</span><span class="o">::</span><span class="na">getAvailableDrivers</span><span class="p">());</span>
+</code></pre></div></td></tr></table></div>
+<hr />
+<h2 id="56-phpini-struktur-und-wichtige-einstellungen">5.6 php.ini – Struktur und wichtige Einstellungen<a class="headerlink" href="#56-phpini-struktur-und-wichtige-einstellungen" title="Permanent link">&para;</a></h2>
+<p>PHP liest Konfiguration aus <strong>php.ini</strong> und Snippets in <code>conf.d/</code>. CLI (<code>php</code> im Terminal) und Web (mod_php/FPM) können <strong>unterschiedliche</strong> ini-Dateien nutzen!</p>
+<h3 id="pfade-finden">Pfade finden<a class="headerlink" href="#pfade-finden" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>php<span class="w"> </span>--ini
+</code></pre></div></td></tr></table></div>
+<p>Typische Ausgabe:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>Configuration File (php.ini) Path: /etc/php/8.3/cli
+Loaded Configuration File:         /etc/php/8.3/cli/php.ini
+Scan for additional .ini files in: /etc/php/8.3/cli/conf.d
+</code></pre></div></td></tr></table></div>
+<p>Für <strong>Web</strong>:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Apache mod_php</label><label for="__tabbed_1_2">PHP-FPM</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Hauptdatei: <code>/etc/php/8.3/apache2/php.ini</code>
+Snippets: <code>/etc/php/8.3/apache2/conf.d/*.ini</code></p>
+</div>
+<div class="tabbed-block">
+<p>Hauptdatei: <code>/etc/php/8.3/fpm/php.ini</code>
+Snippets: <code>/etc/php/8.3/fpm/conf.d/*.ini</code></p>
+</div>
+</div>
+</div>
+<h3 id="entwicklung-vs-produktion-vm">Entwicklung vs. Produktion (VM)<a class="headerlink" href="#entwicklung-vs-produktion-vm" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Direktive</th>
+<th>Entwicklung (XAMPP K2)</th>
+<th>Produktion (VM)</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>display_errors</code></td>
+<td>On</td>
+<td><strong>Off</strong></td>
+<td>Fehler im Browser – Prod: Informationsleck</td>
+</tr>
+<tr>
+<td><code>display_startup_errors</code></td>
+<td>On</td>
+<td><strong>Off</strong></td>
+<td>Startfehler nicht anzeigen</td>
+</tr>
+<tr>
+<td><code>log_errors</code></td>
+<td>On</td>
+<td><strong>On</strong></td>
+<td>Fehler in Logdatei</td>
+</tr>
+<tr>
+<td><code>error_log</code></td>
+<td>optional</td>
+<td><code>/var/log/php/error.log</code></td>
+<td>Ziel der Fehlerlogs</td>
+</tr>
+<tr>
+<td><code>error_reporting</code></td>
+<td>E_ALL</td>
+<td>E_ALL &amp; ~E_DEPRECATED</td>
+<td>Welche Fehlertypen</td>
+</tr>
+<tr>
+<td><code>upload_max_filesize</code></td>
+<td>20M</td>
+<td>nach Bedarf</td>
+<td>Max. Upload</td>
+</tr>
+<tr>
+<td><code>post_max_size</code></td>
+<td>20M</td>
+<td>nach Bedarf</td>
+<td>Max. POST-Body</td>
+</tr>
+<tr>
+<td><code>max_execution_time</code></td>
+<td>30</td>
+<td>30</td>
+<td>Script-Timeout (Sekunden)</td>
+</tr>
+<tr>
+<td><code>memory_limit</code></td>
+<td>128M</td>
+<td>128M–256M</td>
+<td>RAM pro Script</td>
+</tr>
+<tr>
+<td><code>date.timezone</code></td>
+<td>Europe/Berlin</td>
+<td><strong>Europe/Berlin</strong></td>
+<td>Ohne TZ: falsche Zeiten in Logs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="produktions-snippets-anlegen">Produktions-Snippets anlegen<a class="headerlink" href="#produktions-snippets-anlegen" title="Permanent link">&para;</a></h3>
+<p>Log-Verzeichnis:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/log/php
+sudo<span class="w"> </span>chown<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/log/php
+</code></pre></div></td></tr></table></div>
+<p>Datei <code>/etc/php/8.3/fpm/conf.d/99-prod.ini</code> (FPM) oder <code>.../apache2/conf.d/99-prod.ini</code> (mod_php):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="na">display_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Off</span>
+<span class="na">display_startup_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Off</span>
+<span class="na">log_errors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">On</span>
+<span class="na">error_log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">/var/log/php/error.log</span>
+<span class="na">date.timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">Europe/Berlin</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Wirksam machen:</strong></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Apache mod_php</label><label for="__tabbed_2_2">PHP-FPM</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>php8.3-fpm
+sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Nur CLI php.ini bearbeitet</p>
+<p>Häufiger Fehler: <code>php --ini</code> zeigt CLI-Pfad – Web nutzt <code>apache2</code> oder <code>fpm</code> Unterverzeichnis. Im Browser <code>test.php</code> mit <code>php_ini_loaded_file()</code> prüfen.</p>
+</div>
+<hr />
+<h2 id="57-request-flow-schritt-fur-schritt">5.7 Request-Flow – Schritt für Schritt<a class="headerlink" href="#57-request-flow-schritt-fur-schritt" title="Permanent link">&para;</a></h2>
+<h3 id="apache-mod_php">Apache + mod_php<a class="headerlink" href="#apache-mod_php" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser
+    participant A as Apache + mod_php
+    participant F as Dateisystem
+
+    B-&gt;&gt;A: GET /test.php HTTP/1.1
+    Note over A: Virtual Host, DocumentRoot
+    A-&gt;&gt;F: /var/www/html/test.php lesen
+    A-&gt;&gt;A: mod_php interpretiert Skript
+    A--&gt;&gt;B: HTTP 200 + HTML Body
+    Note over A: access.log Zeile geschrieben</code></pre>
+<ol>
+<li>Client sendet HTTP-Request an Port 80.</li>
+<li>Apache wählt Virtual Host, mappt URL auf Pfad unter DocumentRoot.</li>
+<li>Handler für <code>.php</code> → mod_php führt Skript im Apache-Worker aus.</li>
+<li>PHP gibt Output (echo) an Apache zurück.</li>
+<li>Apache sendet HTTP-Response; schreibt Access-Log.</li>
+</ol>
+<h3 id="nginx-php-fpm">NGINX + PHP-FPM<a class="headerlink" href="#nginx-php-fpm" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser
+    participant N as NGINX
+    participant F as PHP-FPM
+    participant FS as Dateisystem
+
+    B-&gt;&gt;N: GET /test.php
+    N-&gt;&gt;N: location ~ \.php$ match
+    N-&gt;&gt;F: FastCGI Request (Socket)
+    F-&gt;&gt;FS: Skript laden &amp; ausführen
+    F--&gt;&gt;N: FastCGI Response (stdout)
+    N--&gt;&gt;B: HTTP 200 + Body</code></pre>
+<ol>
+<li>NGINX empfängt Request – statische Dateien direkt, <code>.php</code> an FastCGI.</li>
+<li>FastCGI übergibt Script-Pfad, Umgebungsvariablen an FPM.</li>
+<li>FPM-Worker führt PHP aus, gibt Ergebnis an NGINX.</li>
+<li>NGINX liefert an Client; beide schreiben Logs (nginx + optional php).</li>
+</ol>
+<p><strong>Textbeschreibung für Workshop (4–6 Sätze):</strong></p>
+<p>Der Browser sendet eine HTTP-Anfrage an die VM-IP. Der Webserver (Apache oder NGINX) nimmt die Verbindung auf Port 80 entgegen und ermittelt die Datei im DocumentRoot. Bei <code>.php</code> wird die Anfrage an PHP übergeben – bei Apache direkt über mod_php im selben Prozess, bei NGINX über FastCGI an den php-fpm-Dienst. PHP führt das Skript aus und erzeugt HTML. Der Webserver sendet die HTTP-Antwort zurück an den Browser und protokolliert die Anfrage im Access-Log.</p>
+<hr />
+<h2 id="58-testphp-erstellen-und-verifizieren">5.8 test.php erstellen und verifizieren<a class="headerlink" href="#58-testphp-erstellen-und-verifizieren" title="Permanent link">&para;</a></h2>
+<p>Datei <code>/var/www/html/test.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="nb">header</span><span class="p">(</span><span class="s1">&#39;Content-Type: text/plain; charset=utf-8&#39;</span><span class="p">);</span>
+
+<span class="k">echo</span> <span class="s1">&#39;PHP &#39;</span> <span class="o">.</span> <span class="k">PHP_VERSION</span> <span class="o">.</span> <span class="s1">&#39; läuft&#39;</span> <span class="o">.</span> <span class="nx">PHP_EOL</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s1">&#39;SAPI: &#39;</span> <span class="o">.</span> <span class="nb">php_sapi_name</span><span class="p">()</span> <span class="o">.</span> <span class="nx">PHP_EOL</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s1">&#39;System: &#39;</span> <span class="o">.</span> <span class="nb">php_uname</span><span class="p">()</span> <span class="o">.</span> <span class="nx">PHP_EOL</span><span class="p">;</span>
+<span class="k">echo</span> <span class="s1">&#39;ini: &#39;</span> <span class="o">.</span> <span class="nb">php_ini_loaded_file</span><span class="p">()</span> <span class="o">.</span> <span class="nx">PHP_EOL</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>SAPI-Wert</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apache2handler</code></td>
+<td>mod_php unter Apache</td>
+</tr>
+<tr>
+<td><code>fpm-fcgi</code></td>
+<td>PHP-FPM</td>
+</tr>
+</tbody>
+</table>
+<p>Aufruf: <code>http://10.0.0.10/test.php</code> oder <code>curl http://10.0.0.10/test.php</code></p>
+<h3 id="phpinfo-nur-kurz">phpinfo() – nur kurz!<a class="headerlink" href="#phpinfo-nur-kurz" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span> <span class="nb">phpinfo</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<p>Zeigt komplette Konfiguration – <strong>nach Test löschen</strong>. Nie auf Prod lassen, nie committen.</p>
+<h3 id="verifikations-checkliste">Verifikations-Checkliste<a class="headerlink" href="#verifikations-checkliste" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Befehl / Aktion</th>
+<th>Erwartung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Webserver läuft</td>
+<td><code>curl -I http://10.0.0.10</code></td>
+<td>200 OK</td>
+</tr>
+<tr>
+<td>PHP antwortet</td>
+<td><code>curl http://10.0.0.10/test.php</code></td>
+<td>PHP-Version, SAPI</td>
+</tr>
+<tr>
+<td>Extensions</td>
+<td><code>php -m</code> in SSH</td>
+<td>pdo_mysql, mbstring, xml</td>
+</tr>
+<tr>
+<td>display_errors</td>
+<td>absichtlicher Fehler in temp.php</td>
+<td>Keine Fehler im Browser (Prod)</td>
+</tr>
+<tr>
+<td>error_log</td>
+<td>Fehler provozieren</td>
+<td>Eintrag in <code>/var/log/php/error.log</code></td>
+</tr>
+<tr>
+<td>Nach Reboot</td>
+<td>VM neu starten</td>
+<td>test.php weiter erreichbar</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="59-haufige-probleme-und-losungen">5.9 Häufige Probleme und Lösungen<a class="headerlink" href="#59-haufige-probleme-und-losungen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Mögliche Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PHP-Quellcode im Browser</td>
+<td>mod_php fehlt / NGINX ohne FPM</td>
+<td>Module/Socket prüfen</td>
+</tr>
+<tr>
+<td>502 Bad Gateway (NGINX)</td>
+<td>FPM down, falscher Socket</td>
+<td><code>systemctl status php8.3-fpm</code>, Pfad in nginx</td>
+</tr>
+<tr>
+<td>404 bei test.php</td>
+<td>Datei nicht in DocumentRoot</td>
+<td><code>ls /var/www/html/</code></td>
+</tr>
+<tr>
+<td>Blank page</td>
+<td>Fatal error, display_errors Off</td>
+<td>error_log lesen</td>
+</tr>
+<tr>
+<td>PDO „could not find driver"</td>
+<td>php-mysql fehlt</td>
+<td><code>apt install php-mysql</code>, Dienst restart</td>
+</tr>
+<tr>
+<td>php.ini ohne Wirkung</td>
+<td>falsche ini (CLI vs fpm)</td>
+<td><code>php_ini_loaded_file()</code> in test.php</td>
+</tr>
+<tr>
+<td>Permission denied in log</td>
+<td>Logpfad/Rechte</td>
+<td><code>chown www-data</code> auf <code>/var/log/php</code></td>
+</tr>
+<tr>
+<td>Apache nach PHP-Install down</td>
+<td>Modul-Konflikt</td>
+<td><code>journalctl -u apache2 -n 30</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="nginx-502-debuggen">NGINX 502 debuggen<a class="headerlink" href="#nginx-502-debuggen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>tail<span class="w"> </span>-20<span class="w"> </span>/var/log/nginx/error.log
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>php8.3-fpm
+ls<span class="w"> </span>-la<span class="w"> </span>/run/php/
+</code></pre></div></td></tr></table></div>
+<p>Typische Meldung: <code>connect() to unix:/run/php/php8.3-fpm.sock failed</code> → Socket-Name in Config korrigieren.</p>
+<h3 id="apache-mod_php-debuggen">Apache mod_php debuggen<a class="headerlink" href="#apache-mod_php-debuggen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>apache2ctl<span class="w"> </span>-M<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>php
+sudo<span class="w"> </span>tail<span class="w"> </span>-20<span class="w"> </span>/var/log/apache2/error.log
+</code></pre></div></td></tr></table></div>
+<hr />
+<h2 id="510-vorbereitung-fur-kapitel-6-mariadb">5.10 Vorbereitung für Kapitel 6 (MariaDB)<a class="headerlink" href="#510-vorbereitung-fur-kapitel-6-mariadb" title="Permanent link">&para;</a></h2>
+<p>Nach diesem Kapitel sollte auf der VM gelten:</p>
+<ul>
+<li>[ ] PHP läuft mit korrektem SAPI (apache2handler oder fpm-fcgi)</li>
+<li>[ ] Extensions <code>pdo_mysql</code>, <code>mbstring</code>, <code>xml</code> geladen</li>
+<li>[ ] php.ini Prod-Einstellungen aktiv</li>
+<li>[ ] <code>test.php</code> erreichbar, <code>phpinfo()</code> entfernt</li>
+<li>[ ] Request-Flow dokumentiert</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    K4([K4 Webserver]) --&gt; K5([K5 PHP])
+    K5 --&gt; K6([K6 MariaDB])
+    K6 --&gt; K9([K9 CRUD-App])</code></pre>
+<hr />
+<h2 id="511-begriffe-glossar-referenz">5.11 Begriffe-Glossar (Referenz)<a class="headerlink" href="#511-begriffe-glossar-referenz" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>mod_php</strong></td>
+<td>Apache-Modul – PHP im Apache-Prozess</td>
+</tr>
+<tr>
+<td><strong>PHP-FPM</strong></td>
+<td>FastCGI Process Manager – PHP als eigener Dienst</td>
+</tr>
+<tr>
+<td><strong>FastCGI</strong></td>
+<td>Schnittstelle zwischen Webserver und App-Runtime</td>
+</tr>
+<tr>
+<td><strong>SAPI</strong></td>
+<td>Server API – wie PHP an den Webserver angebunden ist</td>
+</tr>
+<tr>
+<td><strong>php.ini</strong></td>
+<td>Hauptkonfigurationsdatei für PHP</td>
+</tr>
+<tr>
+<td><strong>conf.d</strong></td>
+<td>Verzeichnis mit zusätzlichen .ini-Snippets</td>
+</tr>
+<tr>
+<td><strong>Extension</strong></td>
+<td>Erweiterungsmodul (pdo_mysql, mbstring)</td>
+</tr>
+<tr>
+<td><strong>Pool</strong></td>
+<td>Gruppe von FPM-Worker-Prozessen (<code>www</code>)</td>
+</tr>
+<tr>
+<td><strong>Unix-Socket</strong></td>
+<td>lokale IPC – NGINX ↔ FPM ohne TCP</td>
+</tr>
+<tr>
+<td><strong>display_errors</strong></td>
+<td>Fehler im Browser (Dev: On, Prod: Off)</td>
+</tr>
+<tr>
+<td><strong>PDO</strong></td>
+<td>PHP Data Objects – DB-Abstraktionsschicht</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--1">Grundlagen</span> mod_php vs. PHP-FPM</summary>
+<ol>
+<li>Welche PHP-Anbindung nutzt <strong>Apache</strong> typischerweise out-of-the-box in Ubuntu (Paket <code>libapache2-mod-php</code>)?</li>
+<li>Welche Anbindung nutzt <strong>NGINX</strong> standardmäßig?</li>
+<li>Wie heißt der Dienst, der PHP-Prozesse bei FPM verwaltet?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>mod_php = Modul in Apache; NGINX leitet an FastCGI weiter.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>mod_php</li>
+<li>PHP-FPM (FastCGI)</li>
+<li>php-fpm (z. B. php8.3-fpm)</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--2">Fortgeschritten</span> PHP installieren und testen</summary>
+<ol>
+<li>Welche Pakete installierst du für PHP mit <strong>MySQL-Unterstützung</strong> auf Ubuntu? (min. 3 Pakete nennen)</li>
+<li>Welche Datei erstellst du, um PHP unter Apache zu testen?</li>
+<li>Welcher Befehl zeigt dir den Pfad zur aktiven <strong>php.ini</strong>?</li>
+<li>Setze <code>display_errors</code> für die <strong>Produktions-VM</strong> – On oder Off?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>php, php-mysql, libapache2-mod-php oder php-fpm.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>z. B. php, php-mysql, libapache2-mod-php (Apache) oder php-fpm (NGINX)</li>
+<li>test.php mit &lt;?php echo oder phpinfo();</li>
+<li>php --ini</li>
+<li>Off</li>
+</ol>
+</details>
+</details>
+<details class="question">
+<summary><span class="task-level task-level--3">Experte</span> NGINX + PHP-FPM konfigurieren</summary>
+<p>Ergänze die fehlenden Teile im NGINX-Server-Block:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">\.php$</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">include</span><span class="w"> </span><span class="s">snippets/fastcgi-php.conf</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">fastcgi_pass</span><span class="w"> </span><span class="s">unix:/run/php/_________.sock</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<ol>
+<li>Wie lautet der typische Socket-Name für PHP 8.3 auf Ubuntu?</li>
+<li>Welche zwei Befehle führst du nach einer Config-Änderung aus?</li>
+<li>Was passiert, wenn der PHP-FPM-Dienst gestoppt ist und du eine .php-Datei aufrufst?</li>
+</ol>
+<details class="info">
+<summary>Tipp</summary>
+<p>nginx -t vor reload; 502 Bad Gateway bei totem FPM.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<ol>
+<li>php8.3-fpm.sock</li>
+<li>sudo nginx -t &amp;&amp; sudo systemctl reload nginx (ggf. php8.3-fpm restart)</li>
+<li>HTTP 502 Bad Gateway – NGINX erreicht FPM nicht</li>
+</ol>
+</details>
+</details>
+<hr />
+<h2 id="workshop">Workshop<a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary><span class="task-level task-level--4">Workshop</span> PHP an Webserver anbinden</summary>
+<p><strong>Szenario:</strong> Apache oder NGINX läuft auf 10.0.0.10 – PHP fehlt noch.</p>
+<hr />
+<p><strong>Aufgabe:</strong></p>
+<ol>
+<li>Installiere PHP inkl. <strong>mysql</strong>, <strong>mbstring</strong>, <strong>xml</strong> Extension.</li>
+<li>Binde PHP an deinen Webserver an (mod_php oder FPM – passend zur Wahl in K4).</li>
+<li>Erstelle <code>test.php</code> mit PHP-Version und <code>php_uname()</code>.</li>
+<li>Passe <strong>php.ini</strong> für Prod an: display_errors Off, log_errors On, timezone Europe/Berlin.</li>
+<li>Dokumentiere Request-Flow in 4–6 Sätzen (Browser → Webserver → PHP).</li>
+</ol>
+<p><strong>Deliverables:</strong> test.php Ausgabe (Screenshot) + php.ini-Auszug + Kurzbeschreibung</p>
+<details class="info">
+<summary>Tipp</summary>
+<p>Nach php.ini-Änderung Webserver bzw. php-fpm neu laden.</p>
+</details>
+<details class="success">
+<summary>Lösung</summary>
+<p>Bewertung: PHP läuft; Extensions geladen; Prod-Einstellungen gesetzt; Request-Flow korrekt beschrieben; test.php erreichbar.</p>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../kapitel4/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Kapitel 4 – Webserver installieren (Apache/NGINX)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 4 – Webserver installieren (Apache/NGINX)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../kapitel6/" class="md-footer__link md-footer__link--next" aria-label="Next: Kapitel 6 – MariaDB/MySQL &amp; Beispiel-Webapp">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Kapitel 6 – MariaDB/MySQL & Beispiel-Webapp
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Qualidy GmbH
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://de.linkedin.com/company/qualidy" target="_blank" rel="noopener" title="de.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://qualidy.de" target="_blank" rel="noopener" title="qualidy.de" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.tracking", "navigation.path", "navigation.top", "navigation.footer", "navigation.prune", "toc.follow", "toc.integrate", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
