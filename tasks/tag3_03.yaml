@@ -1,0 +1,14 @@
+title: SSH absichern (Lab)
+difficulty: 3
+question: |
+  1. Welches Paket installierst du für SSH auf Ubuntu Server?
+  2. Wie aktivierst du den Dienst beim Boot?
+  3. Nenne **zwei** Maßnahmen, um SSH sicherer zu machen (auch für späteres Kapitel 8).
+  4. Wie verbindest du dich vom Windows-Host mit der VM?
+tip: |
+  systemctl enable --now; Key-Auth und PermitRootLogin no.
+solution: |
+  1. openssh-server
+  2. sudo systemctl enable --now ssh
+  3. z. B. SSH-Key statt Passwort; PermitRootLogin no; Fail2ban; starker User
+  4. ssh benutzer@10.0.0.10

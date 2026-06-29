@@ -1,0 +1,21 @@
+title: Grundsicherheit umsetzen
+difficulty: 4
+question: |
+  **Szenario:** Die Web-VM ist installiert, aber noch ungeschützt.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Aktiviere **UFW** mit OpenSSH + Apache Full (oder Nginx Full).
+  2. Führe `apt upgrade` aus und dokumentiere den Stand.
+  3. Härte **SSH**: PermitRootLogin no ( dokumentiere Zeile in sshd_config ).
+  4. Blockiere Zugriff auf Dotfiles im Webserver (`.env`).
+  5. Erstelle eine **Sicherheits-Checkliste** mit min. 10 Punkten für dein Lab.
+  6. Nachweis: `ufw status` + erfolgreicher SSH-Test nach Aktivierung.
+
+  **Deliverables:** Checkliste + Config-Auszüge + Terminal-Output
+tip: |
+  Immer SSH-Regel vor ufw enable – bei Hyper-V hast du Konsole als Fallback.
+solution: |
+  Bewertung: UFW aktiv mit korrekten Regeln; SSH erreichbar; Dotfiles blockiert; Checkliste vollständig und sinnvoll.

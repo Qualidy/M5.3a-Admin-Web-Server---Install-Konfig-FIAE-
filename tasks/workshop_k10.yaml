@@ -1,0 +1,21 @@
+title: Gesamtdeployment und Evaluation
+difficulty: 4
+question: |
+  **Szenario:** Abschluss des Moduls M5.3a – die Beispiel-Webapp soll produktionsnah auf der Lab-VM laufen.
+
+  ---
+
+  **Aufgabe:**
+
+  1. **Deploye** die vollständige Webapp (rsync/scp/git) auf 10.0.0.10.
+  2. Arbeite die **Deployment-Checkliste** ab und dokumentiere jeden Punkt (OK/Fehler).
+  3. Führe **Konnektivitätstests** durch: SSH, HTTP, HTTPS, DB, Admin-Login.
+  4. Analysiere absichtlich einen **404** und einen **500** – zeige relevante Log-Zeilen.
+  5. Erstelle eine **Evaluation** Plesk vs. CloudPanel vs. manuell (1 Seite): Systemanforderungen, Einsatzzweck, exemplarische Dashboard-Aufgaben (Domain, SSL, DB-User).
+  6. **Gesamtarchitektur-Diagramm**: XAMPP Dev → Hyper-V VM → Stack → Admin-UI.
+
+  **Deliverables:** Deployment-Protokoll + Log-Auszüge + Evaluationsmatrix + Architekturdiagramm
+tip: |
+  Das ist die Abschlussaufgabe – alle Kapitel fließen zusammen.
+solution: |
+  Bewertung: App deployed und erreichbar; Checkliste vollständig; Tests dokumentiert; Logs korrekt interpretiert; Evaluation differenziert; Architektur zeigt Dev/Prod-Trennung und gesamten Stack.

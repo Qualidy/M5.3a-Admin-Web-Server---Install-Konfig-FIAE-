@@ -1,0 +1,12 @@
+title: Webserver-Pakete
+difficulty: 1
+question: |
+  1. Welches Paket installierst du für **Apache** auf Ubuntu?
+  2. Welches Paket für **NGINX**?
+  3. Wo liegt die Standard-**DocumentRoot** bei beiden?
+tip: |
+  apt install apache2 bzw. nginx.
+solution: |
+  1. apache2
+  2. nginx
+  3. /var/www/html/

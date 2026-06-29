@@ -1,0 +1,16 @@
+title: Schema und Rechte
+difficulty: 2
+question: |
+  Gegeben sind Tabellen `users` und `articles` (siehe Kapitel 6).
+
+  1. Welcher **Fremdschlüssel** verbindet articles mit users?
+  2. Schreibe das SQL für: `GRANT SELECT, INSERT, UPDATE, DELETE ON webapp.* TO 'webapp_user'@'localhost'`
+  3. Warum `utf8mb4` statt `latin1`?
+  4. Was macht `mysql_secure_installation`?
+tip: |
+  author_id REFERENCES users(id); utf8mb4 für Emojis und volles Unicode.
+solution: |
+  1. author_id → users.id
+  2. GRANT wie angegeben; danach FLUSH PRIVILEGES;
+  3. Vollständiges Unicode inkl. 4-Byte-Zeichen (Emojis)
+  4. Entfernt unsichere Defaults, setzt root-Passwort, löscht anonyme User und Test-DB

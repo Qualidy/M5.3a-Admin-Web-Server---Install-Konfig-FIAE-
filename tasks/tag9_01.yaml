@@ -1,0 +1,14 @@
+title: Let's Encrypt Grundlagen
+difficulty: 1
+question: |
+  1. Welches Tool nutzt du typischerweise für **Let's Encrypt** auf Ubuntu mit Apache?
+  2. Wie lange ist ein Let's-Encrypt-Zertifikat gültig?
+  3. Welcher Befehl testet die **Auto-Renewal**-Konfiguration?
+  4. Welche Ports müssen für HTTP-01-Challenge erreichbar sein?
+tip: |
+  certbot renew --dry-run; Port 80 für Validation.
+solution: |
+  1. Certbot (python3-certbot-apache oder -nginx)
+  2. 90 Tage
+  3. sudo certbot renew --dry-run
+  4. Port 80 (und 443 für HTTPS-Betrieb)

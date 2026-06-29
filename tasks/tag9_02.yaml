@@ -1,0 +1,16 @@
+title: Rollen und Berechtigungen
+difficulty: 2
+question: |
+  Gegeben: Rollen **admin**, **editor**, **viewer**.
+
+  1. Wer darf **Benutzer anlegen/löschen**?
+  2. Wer darf **Artikel bearbeiten**, aber keine Benutzer verwalten?
+  3. Erstelle eine **Berechtigungsmatrix** (Tabelle) mit 4 Aktionen: Artikel lesen, erstellen, löschen, Benutzer verwalten.
+  4. Wie speicherst du Passwörter sicher in PHP?
+tip: |
+  password_hash() und password_verify().
+solution: |
+  1. admin
+  2. editor (und admin)
+  3. Matrix wie in Kapitel 9: viewer nur lesen; editor CRUD Artikel; admin alles
+  4. password_hash($pw, PASSWORD_DEFAULT) speichern; login mit password_verify()

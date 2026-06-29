@@ -1,0 +1,14 @@
+title: VHost aktivieren
+difficulty: 2
+question: |
+  Du hast `/etc/apache2/sites-available/webapp.conf` angelegt.
+
+  1. Welche zwei Befehle **aktivieren** den Site und laden Apache neu?
+  2. Welche Direktive setzt den Hostnamen?
+  3. Warum zeigt `DocumentRoot` auf `public/` und nicht auf das Projekt-Root?
+tip: |
+  a2ensite; systemctl reload; public/ = nur öffentliche Dateien.
+solution: |
+  1. sudo a2ensite webapp.conf; sudo systemctl reload apache2
+  2. ServerName
+  3. src/, config/ und .env liegen außerhalb der DocumentRoot – nicht direkt per URL erreichbar

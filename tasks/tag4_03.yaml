@@ -1,0 +1,16 @@
+title: Config testen und Logs finden
+difficulty: 3
+question: |
+  Du hast Apache (oder NGINX) installiert und eine Testseite aufgerufen.
+
+  1. Welchen Befehl nutzt du, um die **Syntax** der Konfiguration zu prüfen? (Apache UND NGINX nennen)
+  2. Wo findest du das **Access-Log** bei Apache?
+  3. Was steht typischerweise in einer Access-Log-Zeile nach einem GET?
+  4. Warum solltest du nicht Apache und NGINX gleichzeitig auf Port 80 laufen lassen?
+tip: |
+  apache2ctl configtest; nginx -t; nur ein Dienst pro Port.
+solution: |
+  1. Apache: sudo apache2ctl configtest; NGINX: sudo nginx -t
+  2. /var/log/apache2/access.log (bzw. site-spezifisch)
+  3. IP, Zeitstempel, Methode GET, Pfad, Statuscode (z. B. 200), User-Agent
+  4. Port-Konflikt – nur ein Prozess kann Port 80 binden

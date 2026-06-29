@@ -1,0 +1,19 @@
+title: PDO und SQL-Injection
+difficulty: 3
+question: |
+  **Unsicher:**
+  ```php
+  $pdo->query("SELECT * FROM articles WHERE id = " . $_GET['id']);
+  ```
+
+  1. Welche Schwachstelle liegt vor?
+  2. Schreibe die **sichere Variante** mit Prepared Statement.
+  3. Welche PDO-Option setzt du, damit Fehler Exceptions werfen?
+  4. Wo speicherst du das DB-Passwort auf der VM?
+tip: |
+  PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION; Passwort in .env.
+solution: |
+  1. SQL-Injection – Eingabe wird ungefiltert konkateniert
+  2. $stmt = $pdo->prepare('SELECT * FROM articles WHERE id = ?'); $stmt->execute([$_GET['id']]);
+  3. PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+  4. Umgebungsvariable / .env auf dem Server, nicht im Repository

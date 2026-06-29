@@ -1,0 +1,21 @@
+title: Virtual Hosts einrichten
+difficulty: 4
+question: |
+  **Szenario:** Die Webapp soll unter `webapp.lab.local` laufen, DocumentRoot `/var/www/webapp/public`.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Lege VHost/Server Block an (Apache oder NGINX).
+  2. Setze eigene Access- und Error-Logs.
+  3. Trage `10.0.0.10 webapp.lab.local` in die **hosts-Datei** des Windows-Hosts ein.
+  4. Deploye ein minimales `public/index.php` („Webapp Prod OK").
+  5. Optional: zweiter VHost `admin.webapp.lab.local` für späteres Admin-UI-Verzeichnis.
+  6. Dokumentiere Dev- vs. Prod-Pfade in einer Tabelle.
+
+  **Deliverables:** Config-Datei + Browser-Screenshot + hosts-Eintrag
+tip: |
+  nginx -t / apache2ctl configtest vor reload.
+solution: |
+  Bewertung: Site erreichbar unter webapp.lab.local; DocumentRoot korrekt; Logs getrennt; Dev/Prod-Tabelle vollständig.

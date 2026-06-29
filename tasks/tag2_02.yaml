@@ -1,0 +1,14 @@
+title: php.ini für Entwicklung
+difficulty: 2
+question: |
+  Für deine lokale XAMPP-Entwicklung soll PHP Fehler anzeigen und loggen.
+
+  1. Welche zwei `php.ini`-Direktiven setzt du dafür?
+  2. Welchen Wert hat `error_reporting` empfohlen in Dev?
+  3. Warum setzt du `display_errors` in Prod auf **Off**?
+tip: |
+  display_errors und log_errors sind die zentralen Schalter.
+solution: |
+  1. display_errors = On; log_errors = On
+  2. E_ALL (alle Fehler anzeigen/reporten)
+  3. Fehlermeldungen können Pfade, SQL und Interna preisgeben – Sicherheitsrisiko und schlechte UX

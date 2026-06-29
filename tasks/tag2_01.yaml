@@ -1,0 +1,12 @@
+title: XAMPP-Ports und DocumentRoot
+difficulty: 1
+question: |
+  1. Welcher **Standard-Port** nutzt Apache in XAMPP?
+  2. Welchen Port empfiehlst du **ohne Adminrechte**? Warum?
+  3. Nenne den typischen Pfad zur **DocumentRoot** unter Windows-XAMPP.
+tip: |
+  Ports unter 1024 brauchen auf Unix-Systemen oft root; unter Windows Admin für Port 80.
+solution: |
+  1. Port 80
+  2. z. B. 8080 oder 8888 – kein Admin nötig, kein Konflikt mit anderen Diensten
+  3. C:\xampp\htdocs\

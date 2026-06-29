@@ -1,0 +1,16 @@
+title: HTTP-Request verstehen
+difficulty: 1
+question: |
+  Ein Browser ruft `http://webapp.lab.local/artikel.php?id=5` auf.
+
+  1. Nenne die **HTTP-Methode**, die der Browser typischerweise verwendet.
+  2. Was ist der **Request-Pfad** (ohne Query-String)?
+  3. Welche **Query-Parameter** werden übergeben?
+  4. Nenne **drei Komponenten** eines LAMP-Stacks und ihre Aufgabe in je einem Satz.
+tip: |
+  GET-Anfragen übergeben Parameter in der URL. LAMP = Linux, Apache, MariaDB/MySQL, PHP.
+solution: |
+  1. GET
+  2. /artikel.php
+  3. id=5
+  4. Beispiel: Linux = Betriebssystem; Apache = Webserver; MariaDB = relationale Datenbank; PHP = serverseitige Logik.

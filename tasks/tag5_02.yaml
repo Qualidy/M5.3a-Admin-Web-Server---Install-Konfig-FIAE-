@@ -1,0 +1,14 @@
+title: PHP installieren und testen
+difficulty: 2
+question: |
+  1. Welche Pakete installierst du für PHP mit **MySQL-Unterstützung** auf Ubuntu? (min. 3 Pakete nennen)
+  2. Welche Datei erstellst du, um PHP unter Apache zu testen?
+  3. Welcher Befehl zeigt dir den Pfad zur aktiven **php.ini**?
+  4. Setze `display_errors` für die **Produktions-VM** – On oder Off?
+tip: |
+  php, php-mysql, libapache2-mod-php oder php-fpm.
+solution: |
+  1. z. B. php, php-mysql, libapache2-mod-php (Apache) oder php-fpm (NGINX)
+  2. test.php mit <?php echo oder phpinfo();
+  3. php --ini
+  4. Off

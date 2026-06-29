@@ -1,0 +1,14 @@
+title: Log-Dateien finden
+difficulty: 1
+question: |
+  1. Wo liegt das **Apache Access-Log** standardmäßig?
+  2. Welcher Befehl zeigt die **letzten 20 Zeilen** live (follow)?
+  3. Was bedeutet Statuscode **404** im Access-Log?
+  4. Wo findest du **PHP-FPM**-Logs auf Ubuntu?
+tip: |
+  tail -f; /var/log/php8.3-fpm.log.
+solution: |
+  1. /var/log/apache2/access.log
+  2. sudo tail -f /var/log/apache2/access.log
+  3. Ressource nicht gefunden
+  4. /var/log/php8.3-fpm.log (Version kann abweichen)

@@ -1,0 +1,14 @@
+title: CRUD und Sicherheit
+difficulty: 3
+question: |
+  1. Was bedeutet **CRUD**?
+  2. Schreibe ein **Prepared Statement** für UPDATE eines Artikels (title, content, id).
+  3. Warum brauchen Lösch-Formulare ein **CSRF-Token**?
+  4. Skizziere in Stichpunkten den **Login-Flow** (Session-basiert).
+tip: |
+  Create, Read, Update, Delete; Session nach erfolgreichem password_verify.
+solution: |
+  1. Create, Read, Update, Delete
+  2. $stmt = $pdo->prepare('UPDATE articles SET title=?, content=? WHERE id=?'); $stmt->execute([$title, $content, $id]);
+  3. Verhindert ungewollte Aktionen durch fremde Sites (Cross-Site Request Forgery)
+  4. Formular → Credentials prüfen → password_verify → Session setzen → geschützte Seiten prüfen $_SESSION

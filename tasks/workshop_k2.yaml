@@ -1,0 +1,20 @@
+title: Lokale Entwicklungsumgebung einrichten
+difficulty: 4
+question: |
+  **Szenario:** Du richtest XAMPP für die Beispiel-Webapp ein (ohne Adminrechte möglich).
+
+  ---
+
+  **Aufgabe:**
+
+  1. Installiere/konfiguriere XAMPP mit Apache auf Port **8080** ( dokumentiere die geänderte Zeile in httpd.conf ).
+  2. Lege `htdocs/webapp/public/index.php` an mit Ausgabe „Dev-Umgebung OK" und PHP-Version.
+  3. Starte MariaDB und lege DB `webapp_dev` + User an (SQL dokumentieren).
+  4. Erstelle `config.dev.php` mit DB-Zugangsdaten und teste eine PDO-Verbindung.
+  5. Screenshot oder Terminal-Ausgabe: Browser-Aufruf + erfolgreiche DB-Verbindung.
+
+  **Deliverables:** Kurze Doku + Screenshots oder Log-Auszüge
+tip: |
+  phpinfo() nur kurz testen, danach löschen oder nicht committen.
+solution: |
+  Bewertung: Port 8080 funktioniert; public/ als Root; DB und User angelegt; PDO-Verbindung OK; Dev-Config getrennt; keine Secrets in Git.

@@ -1,0 +1,12 @@
+title: mod_php vs. PHP-FPM
+difficulty: 1
+question: |
+  1. Welche PHP-Anbindung nutzt **Apache** typischerweise out-of-the-box in Ubuntu (Paket `libapache2-mod-php`)?
+  2. Welche Anbindung nutzt **NGINX** standardmäßig?
+  3. Wie heißt der Dienst, der PHP-Prozesse bei FPM verwaltet?
+tip: |
+  mod_php = Modul in Apache; NGINX leitet an FastCGI weiter.
+solution: |
+  1. mod_php
+  2. PHP-FPM (FastCGI)
+  3. php-fpm (z. B. php8.3-fpm)

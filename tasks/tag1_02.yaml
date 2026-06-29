@@ -1,0 +1,19 @@
+title: LAMP vs. LEMP
+difficulty: 2
+question: |
+  Erstelle eine Vergleichstabelle mit mindestens **4 Kriterien** zwischen **LAMP** und **LEMP**.
+
+  Kriterien-Vorschläge: Webserver, PHP-Anbindung, typische Performance-Eigenschaft, Konfigurationsbegriff für mehrere Sites.
+
+  **Zusatzfrage:** Wann würdest du NGINX statt Apache wählen? (2–3 Sätze)
+tip: |
+  LAMP nutzt Apache (Virtual Hosts), LEMP NGINX (Server Blocks) mit PHP-FPM.
+solution: |
+  | Kriterium | LAMP | LEMP |
+  |-----------|------|------|
+  | Webserver | Apache | NGINX |
+  | PHP-Anbindung | mod_php oder FPM | PHP-FPM (FastCGI) |
+  | Mehrere Sites | Virtual Hosts | Server Blocks |
+  | Prozessmodell | pro Request Worker (Apache) | event-basiert, schlank |
+
+  NGINX eignet sich bei vielen gleichzeitigen Verbindungen, als Reverse Proxy oder wenn PHP-FPM-Isolierung gewünscht ist.

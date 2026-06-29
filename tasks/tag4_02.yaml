@@ -1,0 +1,16 @@
+title: systemd-Dienste
+difficulty: 2
+question: |
+  Ordne die Befehle ihrer Wirkung zu:
+
+  **Befehle:** A) `systemctl reload apache2`  B) `systemctl enable apache2`  C) `systemctl status apache2`  D) `systemctl restart apache2`
+
+  **Wirkungen:**
+  1. Dienst beim Systemstart automatisch starten
+  2. Konfiguration neu laden ohne harte Unterbrechung
+  3. Aktuellen Dienststatus anzeigen
+  4. Dienst komplett neu starten
+tip: |
+  reload = graceful; restart = harter Neustart.
+solution: |
+  A→2, B→1, C→3, D→4

@@ -1,0 +1,14 @@
+title: Dev vs. Prod unterscheiden
+difficulty: 3
+question: |
+  Du entwickelst eine PHP-Webapp lokal mit XAMPP und deployst sie später auf eine Ubuntu-VM.
+
+  1. Nenne **5 Einstellungen oder Aspekte**, die sich zwischen Dev und Prod unterscheiden sollten.
+  2. Warum sollte `phpinfo()` auf Prod **nicht** öffentlich erreichbar sein?
+  3. Wo speicherst du das DB-Passwort für Prod? Was gehört **nicht** ins Git-Repository?
+tip: |
+  Denke an display_errors, Passwörter, TLS, DocumentRoot und Debug-Dateien.
+solution: |
+  1. Beispiele: display_errors, DB-Passwort-Stärke, TLS/HTTPS, Fehler-Logging statt Anzeige, getrennte Config-Dateien/.env
+  2. phpinfo() zeigt Pfade, Extensions, Versionen – Angriffsfläche für Angreifer
+  3. DB-Passwort in .env oder Umgebungsvariable auf der VM; nicht committen: .env, config.prod.php mit Secrets, Private Keys

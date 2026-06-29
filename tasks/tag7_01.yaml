@@ -1,0 +1,14 @@
+title: Virtual Host Begriffe
+difficulty: 1
+question: |
+  1. Wie heißen bei **Apache** die Konfigurationsdateien für mehrere Websites?
+  2. Wie heißt das Äquivalent bei **NGINX**?
+  3. Was ist die **DocumentRoot**?
+  4. Welche Datei auf Windows mappt `webapp.lab.local` auf 10.0.0.10?
+tip: |
+  Virtual Hosts vs. Server Blocks; hosts-Datei.
+solution: |
+  1. Virtual Hosts (sites-available/sites-enabled)
+  2. Server Blocks
+  3. Verzeichnis, aus dem der Webserver Dateien für eine Site ausliefert
+  4. C:\Windows\System32\drivers\etc\hosts

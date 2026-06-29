@@ -1,0 +1,14 @@
+title: Firewall-Reihenfolge
+difficulty: 2
+question: |
+  Du willst UFW auf einer Remote-VM aktivieren.
+
+  1. In welcher **Reihenfolge** setzt du Regeln, bevor du `ufw enable` ausführst?
+  2. Was passiert, wenn du SSH vergisst und UFW mit default deny incoming aktivierst?
+  3. Nenne zwei **Default-Policies**, die du setzt.
+tip: |
+  Erst SSH, dann Web, dann enable.
+solution: |
+  1. default policies → allow OpenSSH → allow Web (80/443) → ufw enable
+  2. Du sperrst dich aus – kein SSH mehr möglich (Recovery über Hyper-V-Konsole)
+  3. default deny incoming; default allow outgoing

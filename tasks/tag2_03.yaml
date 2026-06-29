@@ -1,0 +1,19 @@
+title: Projektstruktur Dev/Prod
+difficulty: 3
+question: |
+  Skizziere eine **Verzeichnisstruktur** für eine PHP-Webapp mit getrennter Dev-/Prod-Config.
+
+  Anforderungen:
+  - `public/` als einzige DocumentRoot
+  - `src/` für PHP-Logik
+  - `config.dev.php` und `config.prod.php`
+  - `.env` nicht versioniert
+
+  Erkläre in 3 Sätzen, wie die App die richtige Config lädt.
+tip: |
+  APP_ENV oder getenv() entscheidet, welche Config-Datei geladen wird.
+solution: |
+  Beispielstruktur:
+  webapp/public/index.php, webapp/src/, webapp/config/config.dev.php, config.prod.php, .gitignore mit .env
+
+  Beim Start liest index.php APP_ENV (Standard dev), lädt config.{env}.php; Secrets kommen aus .env via putenv oder dotenv – .env nur auf dem Server, nicht in Git.

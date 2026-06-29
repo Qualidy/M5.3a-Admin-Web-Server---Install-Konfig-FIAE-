@@ -1,0 +1,21 @@
+title: Datenbank für Beispiel-Webapp
+difficulty: 4
+question: |
+  **Szenario:** Die Beispiel-Webapp braucht MariaDB auf der Lab-VM.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Installiere MariaDB, führe `mysql_secure_installation` aus.
+  2. Erstelle DB `webapp`, User `webapp_user` mit minimalen Rechten.
+  3. Lege Tabellen `users` und `articles` an (Schema aus Kapitel 6).
+  4. Füge je **2 Testdatensätze** pro Tabelle ein (mind. ein admin, ein editor).
+  5. Implementiere `db-test.php` mit PDO – Ausgabe „Verbindung OK" + Artikelanzahl.
+  6. Dokumentiere ER-Diagramm (Mermaid oder Skizze).
+
+  **Deliverables:** SQL-Skript + db-test.php Screenshot + ER-Diagramm
+tip: |
+  Passwörter mit password_hash() für users – auch in Testdaten.
+solution: |
+  Bewertung: DB abgesichert; Schema korrekt; FK vorhanden; PDO funktioniert; keine Klartext-Passwörter in users.password_hash.

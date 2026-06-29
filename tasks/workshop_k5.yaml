@@ -1,0 +1,20 @@
+title: PHP an Webserver anbinden
+difficulty: 4
+question: |
+  **Szenario:** Apache oder NGINX läuft auf 10.0.0.10 – PHP fehlt noch.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Installiere PHP inkl. **mysql**, **mbstring**, **xml** Extension.
+  2. Binde PHP an deinen Webserver an (mod_php oder FPM – passend zur Wahl in K4).
+  3. Erstelle `test.php` mit PHP-Version und `php_uname()`.
+  4. Passe **php.ini** für Prod an: display_errors Off, log_errors On, timezone Europe/Berlin.
+  5. Dokumentiere Request-Flow in 4–6 Sätzen (Browser → Webserver → PHP).
+
+  **Deliverables:** test.php Ausgabe (Screenshot) + php.ini-Auszug + Kurzbeschreibung
+tip: |
+  Nach php.ini-Änderung Webserver bzw. php-fpm neu laden.
+solution: |
+  Bewertung: PHP läuft; Extensions geladen; Prod-Einstellungen gesetzt; Request-Flow korrekt beschrieben; test.php erreichbar.

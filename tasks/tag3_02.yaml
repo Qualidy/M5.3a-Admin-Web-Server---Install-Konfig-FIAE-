@@ -1,0 +1,14 @@
+title: VM-Netzwerk konfigurieren
+difficulty: 2
+question: |
+  Deine VM soll die statische IP **10.0.0.10/24** mit Gateway **10.0.0.1** nutzen.
+
+  1. Welche Datei konfigurierst du unter Ubuntu Server (Netplan)?
+  2. Welcher Befehl wendet die Konfiguration an?
+  3. Wie testest du Internet-Konnektivität von der VM?
+tip: |
+  Netplan liegt unter /etc/netplan/; ping oder curl nach extern.
+solution: |
+  1. /etc/netplan/*.yaml (z. B. 01-lab.yaml)
+  2. sudo netplan apply
+  3. ping 8.8.8.8 oder ping google.com; optional curl -I https://ubuntu.com

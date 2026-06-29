@@ -1,0 +1,21 @@
+title: Hyper-V Labor-VM bereitstellen
+difficulty: 4
+question: |
+  **Szenario:** Du richtest die Labor-VM für das Web-Server-Modul ein.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Erstelle einen **NAT-Switch** (Name, Subnetz, Host-IP dokumentieren).
+  2. Installiere **Ubuntu Server LTS** mit min. 2 GB RAM, 20 GB Disk, statischer IP 10.0.0.10.
+  3. Installiere **openssh-server**, richte **SSH-Key-Login** vom Host ein.
+  4. Führe `apt update && apt upgrade` aus.
+  5. Erstelle eine **Netzwerk-Dokumentation**: Tabelle mit Host-IP, VM-IP, Gateway, DNS, Switch-Name.
+  6. Nachweis: Screenshot `ping 10.0.0.10` vom Host + erfolgreicher SSH-Login.
+
+  **Deliverables:** Netzwerk-Doku + Screenshots
+tip: |
+  Dokumentiere alle IPs – du brauchst sie in Kapitel 4–10 wieder.
+solution: |
+  Bewertung: NAT funktioniert; VM erreichbar; SSH mit Key; Updates durchgeführt; Doku vollständig und nachvollziehbar.

@@ -1,0 +1,21 @@
+title: NGINX + PHP-FPM konfigurieren
+difficulty: 3
+question: |
+  Ergänze die fehlenden Teile im NGINX-Server-Block:
+
+  ```nginx
+  location ~ \.php$ {
+      include snippets/fastcgi-php.conf;
+      fastcgi_pass unix:/run/php/_________.sock;
+  }
+  ```
+
+  1. Wie lautet der typische Socket-Name für PHP 8.3 auf Ubuntu?
+  2. Welche zwei Befehle führst du nach einer Config-Änderung aus?
+  3. Was passiert, wenn der PHP-FPM-Dienst gestoppt ist und du eine .php-Datei aufrufst?
+tip: |
+  nginx -t vor reload; 502 Bad Gateway bei totem FPM.
+solution: |
+  1. php8.3-fpm.sock
+  2. sudo nginx -t && sudo systemctl reload nginx (ggf. php8.3-fpm restart)
+  3. HTTP 502 Bad Gateway – NGINX erreicht FPM nicht

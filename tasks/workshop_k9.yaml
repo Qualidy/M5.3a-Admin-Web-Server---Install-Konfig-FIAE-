@@ -1,0 +1,21 @@
+title: TLS und CRUD-Admin-Oberfläche
+difficulty: 4
+question: |
+  **Szenario:** Die Webapp braucht HTTPS und eine Admin-UI für Artikel und Benutzer.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Richte **TLS** ein (Certbot mit öffentlicher Domain ODER selbstsigniert/DNS-Challenge – Wahl dokumentieren).
+  2. Teste Auto-Renewal mit `--dry-run` (falls Certbot).
+  3. Implementiere **Login** mit Sessions und `password_hash`.
+  4. CRUD für **Artikel** (Liste, Anlegen, Bearbeiten, Löschen) mit Prepared Statements.
+  5. **Rollen-Check**: viewer sieht nur Liste; editor darf schreiben; admin zusätzlich Benutzerliste.
+  6. Dokumentiere **Architektur** (Diagramm) und **Berechtigungsmatrix**.
+
+  **Deliverables:** Admin-UI Screenshots + Architektur-Doku + TLS-Nachweis
+tip: |
+  htmlspecialchars() bei Ausgabe; requireRole() vor jeder schreibenden Aktion.
+solution: |
+  Bewertung: HTTPS erreichbar; Login sicher; CRUD funktional; Rollen durchgesetzt; SQL mit Prepared Statements; Doku vollständig.

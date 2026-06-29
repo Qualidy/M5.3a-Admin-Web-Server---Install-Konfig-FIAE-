@@ -1,0 +1,12 @@
+title: MariaDB Grundlagen
+difficulty: 1
+question: |
+  1. Welches Paket installierst du für **MariaDB** auf Ubuntu Server?
+  2. Welcher Befehl startet die interaktive MySQL-Shell als root?
+  3. Warum legst du für die Webapp einen **eigenen DB-User** an statt root zu nutzen?
+tip: |
+  mariadb-server; Least Privilege.
+solution: |
+  1. mariadb-server
+  2. sudo mysql (oder mysql -u root -p)
+  3. Minimalrechte, kein voller DB-Zugriff bei Kompromittierung der App

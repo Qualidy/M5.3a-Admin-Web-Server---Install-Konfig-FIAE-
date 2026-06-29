@@ -1,0 +1,20 @@
+title: Webserver installieren und verifizieren
+difficulty: 4
+question: |
+  **Szenario:** Auf deiner Lab-VM (10.0.0.10) soll der Webserver laufen.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Installiere **Apache ODER NGINX** (Entscheidung dokumentieren).
+  2. Aktiviere Autostart, prüfe Status mit systemctl.
+  3. Lege `/var/www/html/lab-test.html` an und rufe sie vom Host auf.
+  4. Prüfe Config-Syntax und zeige die **letzten 5 Zeilen** des Access-Logs nach dem Aufruf.
+  5. Dokumentiere: Config-Pfad, Log-Pfad, Paketname, Test-URL.
+
+  **Deliverables:** Kurzdoku + Terminal-Auszüge
+tip: |
+  curl -I http://10.0.0.10 vom Windows-Host ist ein schneller Test.
+solution: |
+  Bewertung: Dienst läuft und startet automatisch; Testseite erreichbar; Config OK; Logs zeigen GET; Pfade dokumentiert.

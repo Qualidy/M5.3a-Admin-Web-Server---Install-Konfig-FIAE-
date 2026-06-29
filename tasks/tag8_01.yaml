@@ -1,0 +1,14 @@
+title: UFW-Profile
+difficulty: 1
+question: |
+  1. Wofür steht **UFW**?
+  2. Welches Profil öffnet Port **22**?
+  3. Welches Profil öffnet **80 und 443** für Apache?
+  4. Welcher Befehl zeigt den Firewall-Status?
+tip: |
+  Apache Full = HTTP + HTTPS.
+solution: |
+  1. Uncomplicated Firewall
+  2. OpenSSH
+  3. Apache Full (alternativ: Nginx Full)
+  4. sudo ufw status verbose

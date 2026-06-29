@@ -1,0 +1,14 @@
+title: Umgebungen trennen
+difficulty: 3
+question: |
+  Vergleiche die Konfiguration für dieselbe Webapp in **Dev (XAMPP)** und **Prod (VM)**.
+
+  Erstelle eine Tabelle mit mindestens **6 Zeilen**: Hostname, DocumentRoot, DB-Name, display_errors, TLS, Secrets-Speicher.
+
+  Erkläre in 3 Sätzen, wie du verhinderst, dass `.env` aus Prod versehentlich in Git landet.
+tip: |
+  .gitignore, separate Deploy-Schritte, keine Prod-Secrets in Dev-Config committen.
+solution: |
+  Beispiel-Tabelle mit localhost:8080 vs webapp.lab.local; webapp_dev vs webapp; On vs Off; HTTP vs HTTPS; config.dev.php vs .env auf Server.
+
+  .gitignore für .env; Secrets nur auf VM; CI/CD oder manuelles Anlegen von .env beim Deploy; Code-Review ohne Passwörter.

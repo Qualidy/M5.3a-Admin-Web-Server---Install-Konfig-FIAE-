@@ -1,0 +1,10 @@
+title: Deployment-Checkliste
+difficulty: 2
+question: |
+  Nenne **8 Punkte** einer Deployment-Checkliste für die Webapp auf der VM (aus Kapitel 10).
+
+  Ordne sie in sinnvoller **Reihenfolge** (1–8).
+tip: |
+  Erst Dateien, dann Config, dann Dienste, dann Tests.
+solution: |
+  Beispiel: 1) Dateien deployen 2) .env anlegen 3) Rechte setzen 4) VHost aktiv 5) DB erreichbar 6) UFW/TLS 7) display_errors Off 8) Browser- und CRUD-Test

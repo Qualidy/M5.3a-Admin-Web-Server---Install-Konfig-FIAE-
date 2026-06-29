@@ -1,0 +1,19 @@
+title: Stack-Architektur planen
+difficulty: 4
+question: |
+  **Szenario:** Du sollst für eine kleine Artikel-Verwaltung (PHP + MariaDB) die Infrastruktur planen.
+
+  ---
+
+  **Aufgabe:**
+
+  1. Entscheide dich für **LAMP oder LEMP** und begründe in 5–8 Sätzen.
+  2. Zeichne ein **Architekturdiagramm** (Mermaid oder Skizze): Browser → Webserver → PHP → DB, inkl. Dev (XAMPP) und Prod (VM).
+  3. Erstelle eine **Tabelle Dev vs. Prod** mit mindestens 8 Zeilen (Hostname, Ports, PHP-Fehler, DB-User, TLS, Config, DocumentRoot, Secrets).
+  4. Liste **5 Admin-Aufgaben**, die du in den Kapiteln 2–10 umsetzen wirst.
+
+  **Deliverables:** 1–2 Seiten Dokumentation oder Wiki-Eintrag
+tip: |
+  Nutze die Kapitelübersicht als Roadmap für Aufgabe 4.
+solution: |
+  Bewertung: Stack-Wahl begründet; Diagramm vollständig; Dev/Prod-Tabelle differenziert; Admin-Aufgaben passen zu Hyper-V, Webserver, PHP, DB, VHost, UFW, TLS, CRUD, Deploy/Logs.

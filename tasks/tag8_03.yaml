@@ -1,0 +1,14 @@
+title: Webserver absichern
+difficulty: 3
+question: |
+  1. Wie blockierst du in **NGINX** den Zugriff auf `.env` und `.git`?
+  2. Nenne **drei** SSH-Härtungsmaßnahmen aus Kapitel 8.
+  3. Warum soll MariaDB in einem Standard-Lab nur auf **localhost** lauschen?
+  4. Was ist der Zweck von **Fail2ban**?
+tip: |
+  location ~ /\. { deny all; }; Brute-Force-Schutz.
+solution: |
+  1. location ~ /\. { deny all; return 404; }
+  2. z. B. PermitRootLogin no, Key-Auth, PasswordAuthentication off, Fail2ban
+  3. DB nicht aus dem Netz erreichbar – nur lokale App-Verbindung
+  4. Blockiert IPs nach wiederholten Fehlversuchen (z. B. SSH)

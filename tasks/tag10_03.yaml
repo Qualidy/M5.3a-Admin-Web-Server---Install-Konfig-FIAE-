@@ -1,0 +1,16 @@
+title: Plesk vs. CloudPanel
+difficulty: 3
+question: |
+  Vergleiche **manuelle Konfiguration**, **Plesk** und **CloudPanel** anhand dieser Kriterien:
+
+  - Lizenz/Kosten
+  - Eignung Single-VM-Lab
+  - Eignung Hosting/Produktion
+  - Domain & SSL einrichten
+  - Lernwert für Admins
+
+  **Frage:** Für welchen Einsatzzweck würdest du welches Tool empfehlen? (je 1–2 Sätze)
+tip: |
+  Manuell = maximales Verständnis; CloudPanel = leichtgewichtig OSS; Plesk = kommerziell/Enterprise.
+solution: |
+  Manuell: kostenlos, bestes Lernen, Lab ideal. CloudPanel: OSS, GUI, gut für Single-VM Self-Hosting. Plesk: kommerziell, viele Features, Agenturen/Provider. Empfehlungen je nach Szenario begründet.
