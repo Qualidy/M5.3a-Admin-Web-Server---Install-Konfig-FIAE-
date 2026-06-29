@@ -524,36 +524,150 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#11-was-macht-ein-webserver" class="md-nav__link">
+  <a href="#11-das-web-als-system-uberblick" class="md-nav__link">
     <span class="md-ellipsis">
-      1.1 Was macht ein Webserver?
+      1.1 Das Web als System – Überblick
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-lamp-und-lemp-der-klassische-web-stack" class="md-nav__link">
+  <a href="#12-http-anfragen-antworten-und-statuscodes" class="md-nav__link">
     <span class="md-ellipsis">
-      1.2 LAMP und LEMP – der klassische Web-Stack
+      1.2 HTTP – Anfragen, Antworten und Statuscodes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 HTTP – Anfragen, Antworten und Statuscodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aufbau-einer-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aufbau einer URL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wichtige-http-methoden" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wichtige HTTP-Methoden
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#haufige-http-statuscodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Häufige HTTP-Statuscodes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requestresponse-im-dynamischen-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      Request/Response im dynamischen Stack
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-was-macht-ein-webserver-konkret" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Was macht ein Webserver konkret?
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Was macht ein Webserver konkret?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apache-vs-nginx-ein-ehrlicher-vergleich" class="md-nav__link">
+    <span class="md-ellipsis">
+      Apache vs. NGINX – ein ehrlicher Vergleich
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-lamp-und-lemp-der-klassische-web-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 LAMP und LEMP – der klassische Web-Stack
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 LAMP und LEMP – der klassische Web-Stack">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rolle-jeder-schicht" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rolle jeder Schicht
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-entwicklung-vs-produktion-warum-trennung-pflicht-ist" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Entwicklung vs. Produktion – warum Trennung Pflicht ist
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#13-entwicklung-vs-produktion" class="md-nav__link">
+  <a href="#16-deine-rolle-in-diesem-modul-ae" class="md-nav__link">
     <span class="md-ellipsis">
-      1.3 Entwicklung vs. Produktion
+      1.6 Deine Rolle in diesem Modul [AE]
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 Deine Rolle in diesem Modul [AE]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#roadmap-durch-alle-10-kapitel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Roadmap durch alle 10 Kapitel
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#14-deine-rolle-als-admin-ae" class="md-nav__link">
+  <a href="#17-begriffe-glossar-referenz" class="md-nav__link">
     <span class="md-ellipsis">
-      1.4 Deine Rolle als Admin [AE]
+      1.7 Begriffe glossar (Referenz)
     </span>
   </a>
   
@@ -816,168 +930,588 @@
 <div class="lernziele">
 <h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Wie HTTP-Anfragen und -Antworten funktionieren und welche Rolle der Webserver spielt</li>
-<li>Was <strong>LAMP</strong> und <strong>LEMP</strong> bedeuten und wie die Komponenten zusammenwirken</li>
-<li>Welche Unterschiede zwischen <strong>Entwicklungs-</strong> und <strong>Produktionsumgebung</strong> bestehen</li>
-<li>Welche Aufgaben du als Admin für Web-Server-Installation und -Konfiguration übernimmst</li>
+<li>Wie das <strong>World Wide Web</strong> technisch funktioniert und welche Rolle HTTP, DNS und der Webserver spielen</li>
+<li>Wie eine <strong>HTTP-Anfrage</strong> vom Browser bis zur Antwort durch den Stack wandert</li>
+<li>Was <strong>LAMP</strong> und <strong>LEMP</strong> bedeuten, wann welcher Stack sinnvoll ist und wie die Komponenten zusammenwirken</li>
+<li>Welche Unterschiede zwischen <strong>Entwicklungs-</strong> und <strong>Produktionsumgebung</strong> bestehen und warum die Trennung Pflicht ist</li>
+<li>Welche Aufgaben du als Admin und Entwickler in diesem Modul übernimmst und wie die Kapitel 2–10 zusammenhängen</li>
 </ul>
 </div>
 <hr />
 <h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Lies die Kapitelinhalte und verstehe den Aufbau eines typischen Web-Stacks.</li>
-<li>Bearbeite die <strong>Kurzübungen</strong> der Reihe nach – von Grundlagen bis Experte.</li>
-<li>Arbeite die <strong>Workshop-Aufgabe</strong> durch. Sie vertieft das Gelernte an einem zusammenhängenden Szenario.</li>
+<li>Lies die Kapitelinhalte der Reihe nach – besonders Abschnitt 1.1 und 1.2 bilden das Fundament für alles Folgende.</li>
+<li>Skizziere für dich den <strong>Request-Flow</strong> (Diagramm in 1.3) und präge dir die Begriffe <strong>DocumentRoot</strong>, <strong>Virtual Host</strong> und <strong>Stack</strong> ein.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> von leicht nach schwer.</li>
+<li>Arbeite die <strong>Workshop-Aufgabe</strong> durch: Sie ist dein persönlicher Architekturplan für das gesamte Modul.</li>
 </ol>
+<div class="admonition info">
+<p class="admonition-title">Hinweis für Dozierende</p>
+<p>Kapitel 1 ist bewusst konzeptionell gehalten – <strong>keine Installation</strong>. Empfehlung: 90–120 Minuten Frontalunterricht mit Whiteboard (Request-Flow), danach Kurzübungen. Die Workshop-Aufgabe kann als Hausaufgabe oder Gruppenarbeit (2–3 Personen) dienen. Verknüpfe früh mit dem Praxisziel: „Am Ende deployen wir eine PHP-Admin-App auf einer Hyper-V-VM."</p>
+</div>
 <hr />
-<h2 id="11-was-macht-ein-webserver">1.1 Was macht ein Webserver?<a class="headerlink" href="#11-was-macht-ein-webserver" title="Permanent link">&para;</a></h2>
-<p>Ein <strong>Webserver</strong> (Apache, NGINX) empfängt HTTP(S)-Anfragen von Clients (Browser, API-Clients) und liefert Antworten zurück – meist HTML, CSS, JavaScript, Bilder oder JSON.</p>
+<h2 id="11-das-web-als-system-uberblick">1.1 Das Web als System – Überblick<a class="headerlink" href="#11-das-web-als-system-uberblick" title="Permanent link">&para;</a></h2>
+<p>Wenn du im Browser eine Adresse wie <code>https://shop.example.de/produkte?id=42</code> aufrufst, passiert weit mehr, als „eine Datei geladen wird". Mehrere Schichten arbeiten zusammen:</p>
+<pre class="mermaid"><code>flowchart LR
+    A([Browser]) --&gt; B([DNS-Auflösung])
+    B --&gt; C([TCP-Verbindung\nPort 443])
+    C --&gt; D([TLS-Handshake])
+    D --&gt; E([HTTP-Request])
+    E --&gt; F([Webserver])
+    F --&gt; G([PHP / App])
+    G --&gt; H([Datenbank])
+    H --&gt; G
+    G --&gt; F
+    F --&gt; A</code></pre>
+<p><strong>Schritt für Schritt erklärt:</strong></p>
+<ol>
+<li><strong>DNS (Domain Name System):</strong> Der Browser fragt: „Welche IP-Adresse gehört zu <code>shop.example.de</code>?" Ein DNS-Server antwortet z. B. mit <code>203.0.113.10</code>.</li>
+<li><strong>TCP-Verbindung:</strong> Der Browser baut eine Verbindung zum Server auf <strong>Port 443</strong> (HTTPS) oder <strong>80</strong> (HTTP) auf.</li>
+<li><strong>TLS (bei HTTPS):</strong> Client und Server verhandeln Verschlüsselung und prüfen das <strong>Zertifikat</strong> – erst danach fließen die eigentlichen Webdaten verschlüsselt.</li>
+<li><strong>HTTP-Request:</strong> Der Browser sendet eine strukturierte Nachricht, z. B. <code>GET /produkte?id=42 HTTP/1.1</code> plus Header (Host, User-Agent, Cookies …).</li>
+<li><strong>Webserver:</strong> Apache oder NGINX empfängt die Anfrage, entscheidet anhand des Hostnamens und Pfads, welche Site und welche Datei zuständig ist.</li>
+<li><strong>Dynamische Verarbeitung:</strong> Bei <code>.php</code>-Dateien wird PHP ausgeführt; PHP kann SQL-Abfragen an MariaDB senden.</li>
+<li><strong>HTTP-Response:</strong> Der Server antwortet mit Statuscode (z. B. 200), Headern und Body (HTML, JSON, Bild …).</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Analogie für den Unterricht</p>
+<p>Stell dir den Webserver als <strong>Empfang eines Hotels</strong> vor: Er nimmt die Anfrage entgegen, prüft den „Namen auf dem Zettel" (Virtual Host / Host-Header) und leitet den Gast entweder direkt ins Zimmer (statische Datei) oder zur richtigen Abteilung (PHP, API, Proxy).</p>
+</div>
+<hr />
+<h2 id="12-http-anfragen-antworten-und-statuscodes">1.2 HTTP – Anfragen, Antworten und Statuscodes<a class="headerlink" href="#12-http-anfragen-antworten-und-statuscodes" title="Permanent link">&para;</a></h2>
+<p><strong>HTTP (Hypertext Transfer Protocol)</strong> ist ein textbasiertes Protokoll. Du musst nicht jedes Detail auswendig kennen – aber diese Bausteine sind im Alltag und in Logs ständig präsent.</p>
+<h3 id="aufbau-einer-url">Aufbau einer URL<a class="headerlink" href="#aufbau-einer-url" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Teil</th>
+<th>Beispiel</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schema</td>
+<td><code>https://</code></td>
+<td>Protokoll (HTTP vs. HTTPS)</td>
+</tr>
+<tr>
+<td>Host</td>
+<td><code>shop.example.de</code></td>
+<td>Servername (Virtual Host!)</td>
+</tr>
+<tr>
+<td>Port</td>
+<td><code>:443</code> (implizit bei HTTPS)</td>
+<td>Netzwerk-Port</td>
+</tr>
+<tr>
+<td>Pfad</td>
+<td><code>/produkte</code></td>
+<td>Ressource auf dem Server</td>
+</tr>
+<tr>
+<td>Query</td>
+<td><code>?id=42&amp;sort=asc</code></td>
+<td>Parameter für dynamische Seiten</td>
+</tr>
+</tbody>
+</table>
+<h3 id="wichtige-http-methoden">Wichtige HTTP-Methoden<a class="headerlink" href="#wichtige-http-methoden" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Methode</th>
+<th>Typische Verwendung</th>
+<th>Idempotent?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Seite abrufen, Daten lesen</td>
+<td>Ja</td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Formular absenden, Datensatz anlegen</td>
+<td>Nein</td>
+</tr>
+<tr>
+<td><strong>PUT/PATCH</strong></td>
+<td>Datensatz aktualisieren (APIs)</td>
+<td>Ja / Nein</td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Datensatz löschen (APIs)</td>
+<td>Ja</td>
+</tr>
+</tbody>
+</table>
+<p>In der <strong>PHP-CRUD-Adminoberfläche</strong> (Kapitel 9) nutzt du vor allem <strong>GET</strong> (Listen anzeigen, Formulare laden) und <strong>POST</strong> (Anlegen, Bearbeiten, Löschen bestätigen).</p>
+<h3 id="haufige-http-statuscodes">Häufige HTTP-Statuscodes<a class="headerlink" href="#haufige-http-statuscodes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Bedeutung</th>
+<th>Typische Ursache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>200</strong></td>
+<td>OK</td>
+<td>Anfrage erfolgreich</td>
+</tr>
+<tr>
+<td><strong>301/302</strong></td>
+<td>Weiterleitung</td>
+<td>HTTP→HTTPS, alte URL</td>
+</tr>
+<tr>
+<td><strong>403</strong></td>
+<td>Forbidden</td>
+<td>Keine Berechtigung (Rollen-Check!)</td>
+</tr>
+<tr>
+<td><strong>404</strong></td>
+<td>Not Found</td>
+<td>Falsche URL, fehlende Datei</td>
+</tr>
+<tr>
+<td><strong>500</strong></td>
+<td>Internal Server Error</td>
+<td>PHP-Fehler, DB down, Config kaputt</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">404 vs. 500 im Unterricht erklären</p>
+<p><strong>404</strong> = „Die Adresse existiert nicht" (Routing, Dateiname, VHost). <strong>500</strong> = „Der Server ist da, aber etwas ist intern kaputt" (PHP-Syntax, DB-Verbindung, fehlende Extension). In Kapitel 10 übst du bewusst beides und liest die passenden Logs.</p>
+</div>
+<h3 id="requestresponse-im-dynamischen-stack">Request/Response im dynamischen Stack<a class="headerlink" href="#requestresponse-im-dynamischen-stack" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>sequenceDiagram
     participant B as Browser
     participant W as Webserver
     participant P as PHP
     participant D as MariaDB
 
-    B-&gt;&gt;W: GET /artikel.php
+    B-&gt;&gt;W: GET /artikel.php?id=5
+    Note over W: Virtual Host prüfen&lt;br/&gt;Datei in DocumentRoot suchen
     W-&gt;&gt;P: Request weiterleiten (mod_php / FPM)
-    P-&gt;&gt;D: SELECT * FROM artikel
-    D--&gt;&gt;P: Ergebniszeilen
+    P-&gt;&gt;D: SELECT * FROM articles WHERE id = ?
+    D--&gt;&gt;P: Ergebniszeile
     P--&gt;&gt;W: HTML generiert
-    W--&gt;&gt;B: HTTP 200 + HTML</code></pre>
-<p><strong>Typische Aufgaben des Webservers:</strong></p>
+    W--&gt;&gt;B: HTTP/1.1 200 OK + HTML-Body</code></pre>
+<hr />
+<h2 id="13-was-macht-ein-webserver-konkret">1.3 Was macht ein Webserver konkret?<a class="headerlink" href="#13-was-macht-ein-webserver-konkret" title="Permanent link">&para;</a></h2>
+<p>Ein <strong>Webserver</strong> (Apache HTTP Server, NGINX) ist ein Dienst (Daemon), der auf einem oder mehreren <strong>Ports</strong> lauscht und HTTP(S)-Anfragen bearbeitet. Er ist <strong>nicht</strong> dasselbe wie der physische „Server" (Rechner/VM) – der Begriff bezeichnet die <strong>Software</strong>.</p>
+<p><strong>Typische Aufgaben:</strong></p>
 <table>
 <thead>
 <tr>
 <th>Aufgabe</th>
+<th>Erklärung</th>
 <th>Beispiel</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Statische Dateien ausliefern</td>
-<td><code>index.html</code>, Bilder, CSS</td>
+<td>Datei vom Dateisystem lesen und senden</td>
+<td><code>style.css</code>, <code>logo.png</code>, <code>index.html</code></td>
 </tr>
 <tr>
-<td>Dynamische Inhalte an Backend weiterleiten</td>
-<td>PHP über mod_php oder PHP-FPM</td>
+<td>Dynamische Inhalte ausführen</td>
+<td>Request an PHP (mod_php oder PHP-FPM)</td>
+<td><code>artikel.php</code>, <code>admin/index.php</code></td>
 </tr>
 <tr>
 <td>Virtual Hosts / Server Blocks</td>
-<td>Mehrere Domains auf einem Server</td>
+<td>Mehrere Domains auf einer IP</td>
+<td><code>shop.example.de</code> und <code>blog.example.de</code></td>
 </tr>
 <tr>
 <td>TLS-Terminierung</td>
-<td>HTTPS mit Zertifikat</td>
+<td>HTTPS entschlüsseln/verschlüsseln</td>
+<td>Zertifikat von Let's Encrypt</td>
+</tr>
+<tr>
+<td>Reverse Proxy</td>
+<td>Anfragen an Backend weiterleiten</td>
+<td>NGINX → Node.js, PHP-FPM</td>
 </tr>
 <tr>
 <td>Zugriffskontrolle</td>
-<td>Verzeichnisschutz, IP-Filter</td>
+<td>IP-Filter, Basic Auth, Dateisperren</td>
+<td><code>.env</code> blockieren</td>
+</tr>
+<tr>
+<td>Logging</td>
+<td>Jede Anfrage protokollieren</td>
+<td>Access-Log, Error-Log</td>
+</tr>
+<tr>
+<td>Kompression &amp; Caching</td>
+<td>Performance (optional)</td>
+<td>gzip, Cache-Header</td>
 </tr>
 </tbody>
 </table>
+<h3 id="apache-vs-nginx-ein-ehrlicher-vergleich">Apache vs. NGINX – ein ehrlicher Vergleich<a class="headerlink" href="#apache-vs-nginx-ein-ehrlicher-vergleich" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>Apache</th>
+<th>NGINX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architektur</td>
+<td>Prozess/Thread-Modell (MPM)</td>
+<td>Event-basiert, wenig Speicher pro Verbindung</td>
+</tr>
+<tr>
+<td>Konfiguration</td>
+<td><code>.conf</code>, Virtual Hosts, <code>.htaccess</code> möglich</td>
+<td>Server Blocks, keine <code>.htaccess</code></td>
+</tr>
+<tr>
+<td>PHP (klassisch)</td>
+<td><strong>mod_php</strong> – PHP im Apache-Prozess</td>
+<td><strong>PHP-FPM</strong> über FastCGI</td>
+</tr>
+<tr>
+<td>Verbreitung</td>
+<td>Sehr verbreitet, Shared Hosting</td>
+<td>Cloud, Container, High Traffic</td>
+</tr>
+<tr>
+<td>Lernkurve</td>
+<td>Viele Tutorials, viel Legacy</td>
+<td>Schlank, „eine Aufgabe pro Block"</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Entscheidung im Kurs</p>
+<p>Teilnehmende wählen <strong>einen</strong> Webserver für das Labor und bleiben dabei. Beide Pfade führen zum gleichen Lernziel. Apache eignet sich gut, wenn XAMPP-Erfahrung mitgenommen werden soll (gleicher Hersteller-Denke). NGINX eignet sich, wenn der Fokus auf moderner PHP-FPM-Architektur liegt.</p>
+</div>
 <hr />
-<h2 id="12-lamp-und-lemp-der-klassische-web-stack">1.2 LAMP und LEMP – der klassische Web-Stack<a class="headerlink" href="#12-lamp-und-lemp-der-klassische-web-stack" title="Permanent link">&para;</a></h2>
-<p>Für dynamische PHP-Webanwendungen mit relationaler Datenbank nutzt man einen <strong>Stack</strong> aus mehreren Komponenten:</p>
+<h2 id="14-lamp-und-lemp-der-klassische-web-stack">1.4 LAMP und LEMP – der klassische Web-Stack<a class="headerlink" href="#14-lamp-und-lemp-der-klassische-web-stack" title="Permanent link">&para;</a></h2>
+<p>Ein <strong>Stack</strong> ist die <strong>Schichtenarchitektur</strong> einer Webanwendung. Die Buchstaben sind Akronyme:</p>
 <table>
 <thead>
 <tr>
 <th>Stack</th>
-<th>Komponenten</th>
-<th>Typischer Einsatz</th>
+<th>Aufschlüsselung</th>
+<th>Kurzbeschreibung</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>LAMP</strong></td>
-<td><strong>L</strong>inux, <strong>A</strong>pache, <strong>M</strong>ariaDB/MySQL, <strong>P</strong>HP</td>
-<td>Klassisch, weit verbreitet, mod_php möglich</td>
+<td><strong>L</strong>inux + <strong>A</strong>pache + <strong>M</strong>ariaDB/MySQL + <strong>P</strong>HP</td>
+<td>Der „Klassiker" – Millionen WordPress-/PHP-Sites</td>
 </tr>
 <tr>
 <td><strong>LEMP</strong></td>
-<td><strong>L</strong>inux, <strong>N</strong>GINX, <strong>M</strong>ariaDB/MySQL, <strong>P</strong>HP</td>
-<td>Performance, PHP-FPM, Reverse Proxy</td>
+<td><strong>L</strong>inux + <strong>E</strong>ngine X (NGINX) + <strong>M</strong>ariaDB + <strong>P</strong>HP</td>
+<td>Performance-orientiert, PHP fast immer über FPM</td>
+</tr>
+<tr>
+<td><strong>WAMP/MAMP</strong></td>
+<td>Windows/macOS statt Linux</td>
+<td>Entwicklung lokal (XAMPP ist verwandt)</td>
 </tr>
 </tbody>
 </table>
 <pre class="mermaid"><code>flowchart TB
-    subgraph LAMP["LAMP-Stack"]
-        LA[Linux] --&gt; AP[Apache + mod_php]
-        AP --&gt; MY[MariaDB/MySQL]
+    subgraph Schichten["Schichtenmodell (produktionsnah)"]
+        direction TB
+        L1[Präsentation – Browser / HTML / CSS / JS]
+        L2[Webserver – Apache oder NGINX]
+        L3[Applikation – PHP, Sessions, CRUD-Logik]
+        L4[Daten – MariaDB / MySQL]
+        L5[Betriebssystem – Linux Ubuntu Server]
     end
-    subgraph LEMP["LEMP-Stack"]
-        LL[Linux] --&gt; NG[NGINX + PHP-FPM]
-        NG --&gt; MM[MariaDB/MySQL]
-    end</code></pre>
-<div class="admonition info">
-<p class="admonition-title">Apache vs. NGINX – Kurzüberblick</p>
-<p><strong>Apache</strong> nutzt oft <strong>mod_php</strong> (PHP im Apache-Prozess) oder kann PHP-FPM per Proxy anbinden. Konfiguration erfolgt über <code>.conf</code>-Dateien und <strong>Virtual Hosts</strong>.</p>
-<p><strong>NGINX</strong> ist ein schlanker, event-basierter Server. PHP wird typischerweise über <strong>PHP-FPM</strong> (FastCGI) angebunden. Konfiguration über <strong>Server Blocks</strong> (NGINX-Syntax).</p>
-<p>In diesem Kurs kannst du <strong>einen</strong> der beiden Webserver wählen – die Architekturprinzipien bleiben gleich.</p>
+    L1 --&gt; L2 --&gt; L3 --&gt; L4
+    L4 --&gt; L5</code></pre>
+<h3 id="rolle-jeder-schicht">Rolle jeder Schicht<a class="headerlink" href="#rolle-jeder-schicht" title="Permanent link">&para;</a></h3>
+<p><strong>Linux (Betriebssystem):</strong> Stellt Prozesse, Dateisystem, Netzwerk, Paketverwaltung (<code>apt</code>) und Dienste (<code>systemd</code>) bereit. In diesem Modul läuft der produktionsnahe Stack auf <strong>Ubuntu Server</strong> in einer <strong>Hyper-V-VM</strong> (Kapitel 3).</p>
+<p><strong>Webserver:</strong> Nimmt HTTP entgegen, mappt URLs auf Dateien, leitet an PHP weiter, schreibt Logs. Konfiguration über Virtual Hosts (Apache) oder Server Blocks (NGINX) – Kapitel 4 und 7.</p>
+<p><strong>PHP:</strong> Serverseitige Programmiersprache. Generiert HTML, spricht mit der DB, verwaltet Sessions (Login). Anbindung über mod_php oder PHP-FPM – Kapitel 5.</p>
+<p><strong>MariaDB/MySQL:</strong> Relationale Datenbank für persistente Daten (Benutzer, Artikel). Eigener Dienst auf Port 3306 (nur localhost!) – Kapitel 6.</p>
+<div class="admonition tip">
+<p class="admonition-title">MariaDB vs. MySQL</p>
+<p>Seit Ubuntu 20.04 ist <strong>MariaDB</strong> der Standard bei <code>apt install mariadb-server</code>. Für PHP-PDO und dieses Modul sind Syntax und Treiber (<code>php-mysql</code>) praktisch identisch. Erwähne kurz: MariaDB ist ein Open-Source-Fork, Oracle MySQL ist kommerziell mitgeliefert.</p>
 </div>
 <hr />
-<h2 id="13-entwicklung-vs-produktion">1.3 Entwicklung vs. Produktion<a class="headerlink" href="#13-entwicklung-vs-produktion" title="Permanent link">&para;</a></h2>
-<p>Saubere Trennung der Umgebungen verhindert, dass Entwicklereinstellungen in der Produktion landen.</p>
+<h2 id="15-entwicklung-vs-produktion-warum-trennung-pflicht-ist">1.5 Entwicklung vs. Produktion – warum Trennung Pflicht ist<a class="headerlink" href="#15-entwicklung-vs-produktion-warum-trennung-pflicht-ist" title="Permanent link">&para;</a></h2>
+<p>In der Praxis arbeitest du <strong>mindestens</strong> in zwei Welten:</p>
 <table>
 <thead>
 <tr>
 <th>Aspekt</th>
 <th>Entwicklung (lokal / XAMPP)</th>
-<th>Produktion (Linux-VM)</th>
+<th>Staging (optional)</th>
+<th>Produktion (Linux-VM / Hosting)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Webserver</td>
-<td>Apache in XAMPP, Port 8080</td>
+<td><strong>Zweck</strong></td>
+<td>Schnell coden, debuggen</td>
+<td>Abnahme, Test</td>
+<td>Echte Nutzer</td>
+</tr>
+<tr>
+<td><strong>Webserver</strong></td>
+<td>XAMPP-Apache, Port 8080</td>
+<td>wie Prod</td>
 <td>Apache/NGINX, Port 80/443</td>
 </tr>
 <tr>
-<td>PHP</td>
-<td>Debug an, Fehler sichtbar</td>
-<td><code>display_errors=Off</code>, Logging</td>
+<td><strong>PHP-Fehler</strong></td>
+<td><code>display_errors = On</code></td>
+<td>gemischt</td>
+<td><strong>Off</strong> – nur ins Log</td>
 </tr>
 <tr>
-<td>Datenbank</td>
-<td>Lokale Test-DB, einfache Passwörter</td>
-<td>Eigener DB-User, starke Passwörter</td>
+<td><strong>Datenbank</strong></td>
+<td><code>webapp_dev</code>, einfache Passwörter</td>
+<td>anonymisierte Kopie</td>
+<td>starker DB-User, echte Daten</td>
 </tr>
 <tr>
-<td>TLS</td>
+<td><strong>TLS</strong></td>
 <td>meist HTTP</td>
-<td>HTTPS mit Let's Encrypt</td>
+<td>optional HTTPS</td>
+<td><strong>HTTPS Pflicht</strong></td>
 </tr>
 <tr>
-<td>Konfiguration</td>
-<td><code>php.ini</code> lokal, htdocs</td>
-<td>Virtual Hosts, getrennte <code>.env</code></td>
+<td><strong>Secrets</strong></td>
+<td>in <code>config.dev.php</code> OK</td>
+<td>getrennt</td>
+<td><code>.env</code> auf Server, <strong>nie in Git</strong></td>
 </tr>
 <tr>
-<td>Rechte</td>
-<td>ohne Adminrechte möglich (User-Port)</td>
-<td>root/sudo für Dienste, least privilege</td>
+<td><strong>Performance</strong></td>
+<td>egal</td>
+<td>Lasttest optional</td>
+<td>relevant</td>
+</tr>
+<tr>
+<td><strong>Rechte</strong></td>
+<td>User-Port ohne Admin</td>
+<td>sudo</td>
+<td>least privilege, eigener Deploy-User</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Typische Katastrophen ohne Trennung:</strong></p>
+<ul>
+<li>Debug-Ausgabe mit SQL-Fehlern und Pfaden landet beim Kunden (<strong>Informationsleck</strong>).</li>
+<li>Entwickler-DB-Passwort <code>123456</code> wird in Produktion übernommen.</li>
+<li><code>phpinfo()</code> vergisst man auf dem Server – Angreifer sehen die komplette Konfiguration.</li>
+<li><code>.env</code> mit Prod-Secrets wird committed und ist auf GitHub öffentlich.</li>
+</ul>
+<p><strong>Best Practice – Konfiguration nach Umgebung:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>meine-webapp/
+├── public/              ← einzige DocumentRoot (Prod + Dev)
+├── src/
+├── config/
+│   ├── config.dev.php   ← kann ins Repo (ohne echte Prod-Secrets)
+│   └── config.prod.php  ← Template ohne Passwörter, oder nur .env
+├── .env.example         ← Vorlage für Team (ins Repo)
+├── .env                 ← echte Secrets (in .gitignore!)
+└── .gitignore
+</code></pre></div></td></tr></table></div>
 <div class="admonition warning">
 <p class="admonition-title">Niemals Prod-Zugangsdaten in Git</p>
-<p>Datenbankpasswörter, API-Keys und TLS-Private Keys gehören in <strong>Umgebungsvariablen</strong> oder <code>.env</code>-Dateien, die <strong>nicht</strong> versioniert werden (<code>.gitignore</code>).</p>
+<p><code>.gitignore</code> muss mindestens enthalten: <code>.env</code>, <code>config.prod.local.php</code>, private Keys. Im Unterricht: Zeige bewusst ein <code>.env.example</code> mit Platzhaltern – das Team kopiert es lokal zu <code>.env</code>.</p>
 </div>
 <hr />
-<h2 id="14-deine-rolle-als-admin-ae">1.4 Deine Rolle als Admin [AE]<a class="headerlink" href="#14-deine-rolle-als-admin-ae" title="Permanent link">&para;</a></h2>
-<p>Als Teilnehmende der Umschulung (Fachrichtung <strong>Anwendungsentwicklung</strong>) übernimmst du in diesem Modul sowohl <strong>Administrations-</strong> als auch <strong>Entwicklungsaufgaben</strong>:</p>
-<ol>
-<li><strong>Infrastruktur:</strong> Linux-VM bereitstellen, Webserver installieren, Dienste starten</li>
-<li><strong>Konfiguration:</strong> Virtual Hosts, PHP, Datenbank anbinden</li>
-<li><strong>Sicherheit:</strong> Firewall, Härtung, TLS</li>
-<li><strong>Anwendung:</strong> PHP-CRUD-Oberfläche entwickeln und dokumentieren</li>
-<li><strong>Betrieb:</strong> Logs prüfen, Deployment, optional Web-Dashboard evaluieren</li>
-</ol>
+<h2 id="16-deine-rolle-in-diesem-modul-ae">1.6 Deine Rolle in diesem Modul [AE]<a class="headerlink" href="#16-deine-rolle-in-diesem-modul-ae" title="Permanent link">&para;</a></h2>
+<p>Als Teilnehmende der Umschulung (Fachrichtung <strong>Anwendungsentwicklung</strong>) durchläufst du in M5.3a den kompletten Weg von der <strong>lokalen Entwicklung</strong> bis zum <strong>betriebsnahen Deployment</strong>. Du bist gleichzeitig <strong>Entwickler</strong> und <strong>Administrator</strong> – genau wie in vielen KMU, wo eine Person „die Webseite" und den Server mitbetreut.</p>
+<table>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Aufgaben in diesem Modul</th>
+<th>Kapitel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entwickler</strong></td>
+<td>PHP-App, CRUD, Login, Rollen</td>
+<td>2, 6, 9</td>
+</tr>
+<tr>
+<td><strong>Sysadmin</strong></td>
+<td>VM, Webserver, PHP, DB, UFW, TLS</td>
+<td>3–5, 7, 8</td>
+</tr>
+<tr>
+<td><strong>DevOps-light</strong></td>
+<td>Deploy, Logs, Konnektivität prüfen</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Architekt</strong></td>
+<td>Stack wählen, Dev/Prod trennen, dokumentieren</td>
+<td>1, 7, 9</td>
+</tr>
+<tr>
+<td><strong>Evaluator</strong></td>
+<td>Plesk/CloudPanel vs. manuell</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
 <pre class="mermaid"><code>flowchart LR
-    A([Hyper-V Lab-VM]) --&gt; B([Webserver])
-    B --&gt; C([PHP])
-    C --&gt; D([MariaDB])
-    B --&gt; E([TLS / UFW])
-    C --&gt; F([CRUD-Admin-UI])</code></pre>
+    subgraph Dev["Entwicklung"]
+        X[XAMPP lokal]
+    end
+    subgraph Prod["Produktion (Lab)"]
+        HV[Hyper-V VM]
+        WS[Webserver]
+        PHP[PHP]
+        DB[MariaDB]
+        SEC[UFW + TLS]
+        UI[CRUD-Admin]
+    end
+    X -.-&gt;|Deploy| HV
+    HV --&gt; WS --&gt; PHP --&gt; DB
+    WS --&gt; SEC
+    PHP --&gt; UI</code></pre>
+<h3 id="roadmap-durch-alle-10-kapitel">Roadmap durch alle 10 Kapitel<a class="headerlink" href="#roadmap-durch-alle-10-kapitel" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kapitel</th>
+<th>Inhalt</th>
+<th>Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Grundlagen (dieses Kapitel)</td>
+<td>Verständnis Stack &amp; Architektur</td>
+</tr>
+<tr>
+<td>2</td>
+<td>XAMPP, lokale Dev</td>
+<td>App lokal lauffähig</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hyper-V, NAT, VM</td>
+<td>Linux-Server erreichbar</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Apache/NGINX installieren</td>
+<td>HTTP-Antwort „It works"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PHP anbinden</td>
+<td><code>test.php</code> zeigt Version</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MariaDB, Schema</td>
+<td>Tabellen users + articles</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Virtual Hosts, .env</td>
+<td><code>webapp.lab.local</code> getrennt von Dev</td>
+</tr>
+<tr>
+<td>8</td>
+<td>UFW, Härtung</td>
+<td>Nur 22, 80, 443 offen</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TLS + CRUD-Admin</td>
+<td>HTTPS + Login + Artikel/Benutzer</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Deploy, Logs, Dashboards</td>
+<td>Prod-Checkliste, Evaluation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="17-begriffe-glossar-referenz">1.7 Begriffe glossar (Referenz)<a class="headerlink" href="#17-begriffe-glossar-referenz" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DocumentRoot</strong></td>
+<td>Verzeichnis, aus dem der Webserver Dateien für eine Site ausliefert</td>
+</tr>
+<tr>
+<td><strong>Virtual Host (Apache)</strong></td>
+<td>Konfigurationsblock für eine Domain auf demselben Server</td>
+</tr>
+<tr>
+<td><strong>Server Block (NGINX)</strong></td>
+<td>Entsprechendes Konzept bei NGINX</td>
+</tr>
+<tr>
+<td><strong>mod_php</strong></td>
+<td>Apache-Modul – PHP läuft im Apache-Prozess</td>
+</tr>
+<tr>
+<td><strong>PHP-FPM</strong></td>
+<td>PHP FastCGI Process Manager – PHP als eigener Dienst</td>
+</tr>
+<tr>
+<td><strong>PDO</strong></td>
+<td>PHP Data Objects – einheitliche DB-Schnittstelle</td>
+</tr>
+<tr>
+<td><strong>CRUD</strong></td>
+<td>Create, Read, Update, Delete</td>
+</tr>
+<tr>
+<td><strong>TLS/HTTPS</strong></td>
+<td>Verschlüsselte HTTP-Verbindung</td>
+</tr>
+<tr>
+<td><strong>UFW</strong></td>
+<td>Uncomplicated Firewall – Firewall-Frontend für Linux</td>
+</tr>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Network Address Translation – VMs teilen IP des Hosts</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
 <details class="question">

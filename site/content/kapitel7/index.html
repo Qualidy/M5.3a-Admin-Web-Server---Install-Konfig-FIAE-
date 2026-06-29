@@ -656,38 +656,257 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#71-apache-virtual-host" class="md-nav__link">
+  <a href="#71-warum-virtual-hosts" class="md-nav__link">
     <span class="md-ellipsis">
-      7.1 Apache Virtual Host
+      7.1 Warum Virtual Hosts?
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#72-nginx-server-block" class="md-nav__link">
+  <a href="#72-apache-virtual-host-im-detail" class="md-nav__link">
     <span class="md-ellipsis">
-      7.2 NGINX Server Block
+      7.2 Apache Virtual Host – im Detail
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2 Apache Virtual Host – im Detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#projekt-auf-der-vm-vorbereiten" class="md-nav__link">
+    <span class="md-ellipsis">
+      Projekt auf der VM vorbereiten
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#virtual-host-datei-anlegen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Virtual-Host-Datei anlegen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wichtige-direktiven-erklart" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wichtige Direktiven erklärt
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#site-aktivieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      Site aktivieren
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-nginx-server-block-im-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 NGINX Server Block – im Detail
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3 NGINX Server Block – im Detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-block-anlegen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Server Block anlegen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aktivieren-und-testen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Aktivieren und testen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-server-und-fallback" class="md-nav__link">
+    <span class="md-ellipsis">
+      Default-Server und Fallback
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-lokale-hostnamen-die-hosts-datei" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Lokale Hostnamen – die hosts-Datei
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.4 Lokale Hostnamen – die hosts-Datei">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#windows-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      Windows-Host
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linuxmacos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Linux/macOS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vm-ip-ermitteln" class="md-nav__link">
+    <span class="md-ellipsis">
+      VM-IP ermitteln
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#test-im-browser-und-per-kommandozeile" class="md-nav__link">
+    <span class="md-ellipsis">
+      Test im Browser und per Kommandozeile
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#75-die-12-factor-app-konfiguration-in-der-umgebung" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Die 12-Factor-App – Konfiguration in der Umgebung
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#73-lokale-hostnamen-testen" class="md-nav__link">
+  <a href="#76-dev-vs-prod-konfigurationstrennung" class="md-nav__link">
     <span class="md-ellipsis">
-      7.3 Lokale Hostnamen testen
+      7.6 Dev vs. Prod – Konfigurationstrennung
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.6 Dev vs. Prod – Konfigurationstrennung">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vergleichstabelle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vergleichstabelle
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#env-auf-der-vm-nicht-in-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      .env auf der VM (nicht in Git)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#env-in-php-laden" class="md-nav__link">
+    <span class="md-ellipsis">
+      .env in PHP laden
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#umgebungsabhangige-config-wahlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Umgebungsabhängige Config wählen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dateirechte-fur-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dateirechte für .env
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#77-deploy-workflow-von-dev-zur-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.7 Deploy-Workflow – von Dev zur VM
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#74-dev-vs-prod-konfigurationstrennung" class="md-nav__link">
+  <a href="#78-haufige-probleme-und-losungen" class="md-nav__link">
     <span class="md-ellipsis">
-      7.4 Dev vs. Prod – Konfigurationstrennung
+      7.8 Häufige Probleme und Lösungen
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="7.8 Häufige Probleme und Lösungen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnose-befehle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Diagnose-Befehle
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -830,8 +1049,72 @@
 <li>Teste beide Hosts im Browser.</li>
 <li>Bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
 </ol>
+<div class="admonition info">
+<p class="admonition-title">Hinweis für Dozierende</p>
+<p>Dieses Kapitel verbindet <strong>Kapitel 2 (XAMPP)</strong> mit <strong>Kapitel 6 (MariaDB auf VM)</strong>. Planen Sie <strong>2–3 UE</strong>: (1) VHost-Konzept &amp; Apache/NGINX-Konfiguration, (2) hosts-Datei &amp; Browser-Test, (3) <code>.env</code>, 12-Factor und Dev/Prod-Matrix. Viele Fehler entstehen durch falsche DocumentRoot-Pfade – lassen Sie <code>apache2ctl -S</code> bzw. <code>nginx -T</code> live zeigen.</p>
+</div>
 <hr />
-<h2 id="71-apache-virtual-host">7.1 Apache Virtual Host<a class="headerlink" href="#71-apache-virtual-host" title="Permanent link">&para;</a></h2>
+<h2 id="71-warum-virtual-hosts">7.1 Warum Virtual Hosts?<a class="headerlink" href="#71-warum-virtual-hosts" title="Permanent link">&para;</a></h2>
+<p>Ein physischer Server (bzw. eine VM) kann <strong>mehrere Websites</strong> parallel bedienen. Der Webserver entscheidet anhand des <strong>Hostnamens</strong> in der HTTP-Anfrage (<code>Host: webapp.lab.local</code>), welche Konfiguration und welches DocumentRoot gilt.</p>
+<pre class="mermaid"><code>flowchart TB
+    B([Browser\nHost: webapp.lab.local]) --&gt; W{Webserver}
+    W --&gt;|webapp.lab.local| V1[/var/www/webapp/public]
+    W --&gt;|admin.webapp.lab.local| V2[/var/www/webapp-admin/public]
+    W --&gt;|default / unbekannt| V0[/var/www/html]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Begriff Apache</th>
+<th>Begriff NGINX</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtual Host</td>
+<td>Server Block</td>
+<td>Konfiguration für eine Site</td>
+</tr>
+<tr>
+<td><code>sites-available/</code></td>
+<td><code>sites-available/</code></td>
+<td>Alle definierten Sites</td>
+</tr>
+<tr>
+<td><code>sites-enabled/</code></td>
+<td><code>sites-enabled/</code></td>
+<td>Aktive Sites (Symlinks)</td>
+</tr>
+<tr>
+<td><code>ServerName</code></td>
+<td><code>server_name</code></td>
+<td>Primärer Hostname</td>
+</tr>
+<tr>
+<td><code>DocumentRoot</code></td>
+<td><code>root</code></td>
+<td>Verzeichnis für statische/PHP-Dateien</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Hinweis für Dozierende</p>
+<p>Betonen Sie: <strong>Ein Server, viele Sites</strong> ist Standard in Shared Hosting und Cloud – nicht nur ein Labor-Trick. Der Host-Header ist der Schlüssel; ohne korrekten Hostnamen landet die Anfrage im <strong>Default-VHost</strong> (oft <code>/var/www/html</code>).</p>
+</div>
+<hr />
+<h2 id="72-apache-virtual-host-im-detail">7.2 Apache Virtual Host – im Detail<a class="headerlink" href="#72-apache-virtual-host-im-detail" title="Permanent link">&para;</a></h2>
+<h3 id="projekt-auf-der-vm-vorbereiten">Projekt auf der VM vorbereiten<a class="headerlink" href="#projekt-auf-der-vm-vorbereiten" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/webapp/public
+sudo<span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>~/webapp/*<span class="w"> </span>/var/www/webapp/<span class="w">   </span><span class="c1"># oder git clone / rsync</span>
+sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
+sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="virtual-host-datei-anlegen">Virtual-Host-Datei anlegen<a class="headerlink" href="#virtual-host-datei-anlegen" title="Permanent link">&para;</a></h3>
 <p>Datei <code>/etc/apache2/sites-available/webapp.conf</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -844,28 +1127,100 @@
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>webapp.lab.local
+<span class="w">    </span><span class="nb">ServerAdmin</span><span class="w"> </span>admin@lab.local
 <span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/webapp/public</span>
 
 <span class="w">    </span><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">/var/www/webapp/public</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nb">Options</span><span class="w"> </span>-Indexes<span class="w"> </span>+FollowSymLinks
 <span class="w">        </span><span class="nb">AllowOverride</span><span class="w"> </span><span class="k">All</span>
 <span class="w">        </span><span class="nb">Require</span><span class="w"> </span><span class="k">all</span><span class="w"> </span>granted
 <span class="w">    </span><span class="nt">&lt;/Directory&gt;</span>
 
+<span class="w">    </span><span class="c"># Sensible Dateien blockieren</span>
+<span class="w">    </span><span class="nt">&lt;FilesMatch</span><span class="w"> </span><span class="s">&quot;^\.&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nb">Require</span><span class="w"> </span><span class="k">all</span><span class="w"> </span>denied
+<span class="w">    </span><span class="nt">&lt;/FilesMatch&gt;</span>
+
 <span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/webapp-error.log
 <span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/webapp-access.log<span class="w"> </span>combined
+
+<span class="w">    </span><span class="c"># PHP-FPM (falls mod_php nicht genutzt wird):</span>
+<span class="w">    </span><span class="c"># &lt;FilesMatch \.php$&gt;</span>
+<span class="w">    </span><span class="c">#     SetHandler &quot;proxy:unix:/run/php/php8.3-fpm.sock|fcgi://localhost&quot;</span>
+<span class="w">    </span><span class="c"># &lt;/FilesMatch&gt;</span>
 <span class="nt">&lt;/VirtualHost&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>Aktivieren:</p>
+<h3 id="wichtige-direktiven-erklart">Wichtige Direktiven erklärt<a class="headerlink" href="#wichtige-direktiven-erklart" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Direktive</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;VirtualHost *:80&gt;</code></td>
+<td>Lauscht auf Port 80, alle Interfaces</td>
+</tr>
+<tr>
+<td><code>ServerName</code></td>
+<td>Hostname für Matching</td>
+</tr>
+<tr>
+<td><code>DocumentRoot</code></td>
+<td>Nur <code>public/</code> – nicht Projekt-Root!</td>
+</tr>
+<tr>
+<td><code>Options -Indexes</code></td>
+<td>Kein Directory Listing</td>
+</tr>
+<tr>
+<td><code>AllowOverride All</code></td>
+<td><code>.htaccess</code> erlaubt (Rewrites)</td>
+</tr>
+<tr>
+<td><code>Require all granted</code></td>
+<td>Zugriff für alle Clients erlaubt</td>
+</tr>
+<tr>
+<td><code>&lt;FilesMatch "^\."&gt;</code></td>
+<td>Dotfiles (<code>.env</code>) blockieren</td>
+</tr>
+</tbody>
+</table>
+<h3 id="site-aktivieren">Site aktivieren<a class="headerlink" href="#site-aktivieren" title="Permanent link">&para;</a></h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>a2ensite<span class="w"> </span>webapp.conf
-sudo<span class="w"> </span>a2dissite<span class="w"> </span><span class="m">000</span>-default.conf<span class="w">   </span><span class="c1"># optional: Default deaktivieren</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>a2ensite<span class="w"> </span>webapp.conf
+sudo<span class="w"> </span>a2dissite<span class="w"> </span><span class="m">000</span>-default.conf<span class="w">    </span><span class="c1"># optional: Default deaktivieren</span>
+sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
 sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+sudo<span class="w"> </span>apache2ctl<span class="w"> </span>-S<span class="w">                 </span><span class="c1"># Übersicht aller VHosts</span>
+</code></pre></div></td></tr></table></div>
+<p>Erwartung bei <code>apache2ctl -S</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>*:80                   webapp.lab.local (/etc/apache2/sites-enabled/webapp.conf:1)
 </code></pre></div></td></tr></table></div>
 <hr />
-<h2 id="72-nginx-server-block">7.2 NGINX Server Block<a class="headerlink" href="#72-nginx-server-block" title="Permanent link">&para;</a></h2>
+<h2 id="73-nginx-server-block-im-detail">7.3 NGINX Server Block – im Detail<a class="headerlink" href="#73-nginx-server-block-im-detail" title="Permanent link">&para;</a></h2>
+<p>NGINX nutzt <strong>Server Blocks</strong> statt Virtual Hosts – funktional identisch, andere Syntax.</p>
+<h3 id="server-block-anlegen">Server Block anlegen<a class="headerlink" href="#server-block-anlegen" title="Permanent link">&para;</a></h3>
 <p>Datei <code>/etc/nginx/sites-available/webapp</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -884,11 +1239,26 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="
 <span class="normal">15</span>
 <span class="normal">16</span>
 <span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="s">[::]:80</span><span class="p">;</span>
 <span class="w">    </span><span class="kn">server_name</span><span class="w"> </span><span class="s">webapp.lab.local</span><span class="p">;</span>
 <span class="w">    </span><span class="kn">root</span><span class="w"> </span><span class="s">/var/www/webapp/public</span><span class="p">;</span>
 <span class="w">    </span><span class="kn">index</span><span class="w"> </span><span class="s">index.php</span><span class="w"> </span><span class="s">index.html</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1"># Dotfiles und versteckte Verzeichnisse blockieren</span>
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">/\.</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">deny</span><span class="w"> </span><span class="s">all</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">return</span><span class="w"> </span><span class="mi">404</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kn">try_files</span><span class="w"> </span><span class="nv">$uri</span><span class="w"> </span><span class="nv">$uri/</span><span class="w"> </span><span class="s">/index.php?</span><span class="nv">$query_string</span><span class="p">;</span>
@@ -897,30 +1267,183 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="
 <span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="p">~</span><span class="w"> </span><span class="sr">\.php$</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kn">include</span><span class="w"> </span><span class="s">snippets/fastcgi-php.conf</span><span class="p">;</span>
 <span class="w">        </span><span class="kn">fastcgi_pass</span><span class="w"> </span><span class="s">unix:/run/php/php8.3-fpm.sock</span><span class="p">;</span>
+<span class="w">        </span><span class="kn">fastcgi_param</span><span class="w"> </span><span class="s">SCRIPT_FILENAME</span><span class="w"> </span><span class="nv">$document_root$fastcgi_script_name</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
 <span class="w">    </span><span class="kn">access_log</span><span class="w"> </span><span class="s">/var/log/nginx/webapp-access.log</span><span class="p">;</span>
-<span class="w">    </span><span class="kn">error_log</span><span class="w">  </span><span class="s">/var/log/nginx/webapp-error.log</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">error_log</span><span class="w">  </span><span class="s">/var/log/nginx/webapp-error.log</span><span class="w"> </span><span class="s">warn</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
+<h3 id="aktivieren-und-testen">Aktivieren und testen<a class="headerlink" href="#aktivieren-und-testen" title="Permanent link">&para;</a></h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>/etc/nginx/sites-available/webapp<span class="w"> </span>/etc/nginx/sites-enabled/
-sudo<span class="w"> </span>nginx<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>ln<span class="w"> </span>-sf<span class="w"> </span>/etc/nginx/sites-available/webapp<span class="w"> </span>/etc/nginx/sites-enabled/
+sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/etc/nginx/sites-enabled/default<span class="w">   </span><span class="c1"># optional</span>
+sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
 </code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Apache</th>
+<th>NGINX</th>
+<th>Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DocumentRoot</code></td>
+<td><code>root</code></td>
+<td>Pfad zur DocumentRoot</td>
+</tr>
+<tr>
+<td><code>AllowOverride</code></td>
+<td>nicht nötig</td>
+<td>Rewrites direkt in Config</td>
+</tr>
+<tr>
+<td><code>mod_rewrite</code></td>
+<td><code>try_files</code></td>
+<td>Front-Controller-Pattern</td>
+</tr>
+<tr>
+<td><code>a2ensite</code></td>
+<td><code>ln -s sites-available/</code></td>
+<td>Aktivierung per Symlink</td>
+</tr>
+<tr>
+<td><code>apache2ctl -S</code></td>
+<td><code>nginx -T</code></td>
+<td>Gesamtkonfiguration anzeigen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="default-server-und-fallback">Default-Server und Fallback<a class="headerlink" href="#default-server-und-fallback" title="Permanent link">&para;</a></h3>
+<p>Wenn der <code>Host</code>-Header keiner <code>server_name</code>-Direktive entspricht, bedient NGINX den <strong>default_server</strong> (erster Block mit <code>listen 80 default_server</code>). Apache nutzt den ersten VHost in der alphabetischen Reihenfolge der aktivierten Sites.</p>
+<div class="admonition warning">
+<p class="admonition-title">Nur einen Webserver auf Port 80</p>
+<p>Apache <strong>und</strong> NGINX können nicht gleichzeitig Port 80 binden. Im Modul wählt ihr <strong>einen</strong> Stack (Apache+mod_php oder NGINX+PHP-FPM) – dokumentiert das in eurer Labor-Doku.</p>
+</div>
 <hr />
-<h2 id="73-lokale-hostnamen-testen">7.3 Lokale Hostnamen testen<a class="headerlink" href="#73-lokale-hostnamen-testen" title="Permanent link">&para;</a></h2>
-<p><strong>Auf dem Windows-Host</strong> (<code>C:\Windows\System32\drivers\etc\hosts</code>):</p>
+<h2 id="74-lokale-hostnamen-die-hosts-datei">7.4 Lokale Hostnamen – die hosts-Datei<a class="headerlink" href="#74-lokale-hostnamen-die-hosts-datei" title="Permanent link">&para;</a></h2>
+<p>Im NAT-Labor hat die VM oft eine <strong>private IP</strong> (z. B. <code>10.0.0.10</code>). Es gibt keinen öffentlichen DNS-Eintrag für <code>webapp.lab.local</code>. Die <strong>hosts-Datei</strong> mappt Hostnamen manuell auf IPs – nur auf dem Client, der testet.</p>
+<h3 id="windows-host">Windows-Host<a class="headerlink" href="#windows-host" title="Permanent link">&para;</a></h3>
+<p>Datei <code>C:\Windows\System32\drivers\etc\hosts</code> (Editor <strong>als Administrator</strong>):</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>10.0.0.10   webapp.lab.local
 10.0.0.10   admin.webapp.lab.local
 </code></pre></div></td></tr></table></div>
-<p>Im Browser: <code>http://webapp.lab.local</code></p>
+<h3 id="linuxmacos">Linux/macOS<a class="headerlink" href="#linuxmacos" title="Permanent link">&para;</a></h3>
+<p>Datei <code>/etc/hosts</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>10.0.0.10   webapp.lab.local admin.webapp.lab.local
+</code></pre></div></td></tr></table></div>
+<h3 id="vm-ip-ermitteln">VM-IP ermitteln<a class="headerlink" href="#vm-ip-ermitteln" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>ip<span class="w"> </span>-4<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>inet
+<span class="c1"># oder</span>
+hostname<span class="w"> </span>-I
+</code></pre></div></td></tr></table></div>
+<h3 id="test-im-browser-und-per-kommandozeile">Test im Browser und per Kommandozeile<a class="headerlink" href="#test-im-browser-und-per-kommandozeile" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Windows PowerShell:</span>
+ping<span class="w"> </span>webapp.lab.local
+curl<span class="w"> </span>http://webapp.lab.local/db-test.php
+
+<span class="c1"># Prüfen, welcher Host-Header ankommt:</span>
+curl<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Host: webapp.lab.local&quot;</span><span class="w"> </span>http://10.0.0.10/
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>„Server not found"</td>
+<td>hosts-Eintrag fehlt/falsch</td>
+<td>IP und Schreibweise prüfen</td>
+</tr>
+<tr>
+<td>Falsche Seite (Default)</td>
+<td>VHost nicht aktiv</td>
+<td><code>a2ensite</code> / NGINX-Symlink</td>
+</tr>
+<tr>
+<td>Alte Seite im Cache</td>
+<td>Browser-Cache</td>
+<td>Hard Refresh (Ctrl+F5)</td>
+</tr>
+<tr>
+<td>Ping OK, HTTP nicht</td>
+<td>Firewall / Webserver down</td>
+<td>UFW (Kap. 8), <code>systemctl status</code></td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">Mehrere VHosts</p>
-<p>Du kannst <code>admin.webapp.lab.local</code> auf ein separates DocumentRoot (<code>/var/www/webapp-admin/public</code>) zeigen – z. B. für die CRUD-Oberfläche aus Kapitel 9.</p>
+<p>Du kannst <code>admin.webapp.lab.local</code> auf ein separates DocumentRoot (<code>/var/www/webapp-admin/public</code>) zeigen – z. B. für die CRUD-Oberfläche aus Kapitel 9. Beide Hostnamen zeigen auf dieselbe IP; der Webserver unterscheidet per <code>Host</code>-Header.</p>
 </div>
 <hr />
-<h2 id="74-dev-vs-prod-konfigurationstrennung">7.4 Dev vs. Prod – Konfigurationstrennung<a class="headerlink" href="#74-dev-vs-prod-konfigurationstrennung" title="Permanent link">&para;</a></h2>
+<h2 id="75-die-12-factor-app-konfiguration-in-der-umgebung">7.5 Die 12-Factor-App – Konfiguration in der Umgebung<a class="headerlink" href="#75-die-12-factor-app-konfiguration-in-der-umgebung" title="Permanent link">&para;</a></h2>
+<p>Die <a href="https://12factor.net/de/config">12-Factor-App</a> ist ein Leitfaden für moderne, cloud-fähige Anwendungen. Für dieses Modul ist vor allem <strong>Factor III: Config</strong> relevant:</p>
+<blockquote>
+<p>Speichere Konfiguration in der <strong>Umgebung</strong> – nicht im Code-Repository.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Factor (Auswahl)</th>
+<th>Bedeutung für euer Modul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>III – Config</strong></td>
+<td>DB-Passwörter, API-Keys in <code>.env</code>, nicht in Git</td>
+</tr>
+<tr>
+<td><strong>V – Build/Release/Run</strong></td>
+<td>Code bauen → Release mit Config → Run auf VM</td>
+</tr>
+<tr>
+<td><strong>X – Dev/prod parity</strong></td>
+<td>Gleiche Projektstruktur lokal und auf der VM</td>
+</tr>
+<tr>
+<td><strong>XI – Logs</strong></td>
+<td>Logs als Event-Stream (Dateien unter <code>/var/log/</code>)</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    subgraph Git["Git Repository"]
+        C[Code]
+        E[.env.example]
+        G[.gitignore]
+    end
+    subgraph VM["Produktions-VM"]
+        ENV[".env (manuell)"]
+        APP[Webapp]
+    end
+    C --&gt; APP
+    E -.-&gt;|Vorlage| ENV
+    ENV --&gt; APP</code></pre>
+<p><strong>Was gehört in Git?</strong> Code, <code>config.dev.php</code> (ohne Prod-Secrets), <code>.env.example</code>, Schema-SQL.</p>
+<p><strong>Was gehört NICHT in Git?</strong> <code>.env</code>, echte Passwörter, private Keys, <code>db-test.php</code> mit Debug-Ausgabe.</p>
+<hr />
+<h2 id="76-dev-vs-prod-konfigurationstrennung">7.6 Dev vs. Prod – Konfigurationstrennung<a class="headerlink" href="#76-dev-vs-prod-konfigurationstrennung" title="Permanent link">&para;</a></h2>
+<p>Die gleiche Webapp läuft lokal in <strong>XAMPP (Dev)</strong> und auf der <strong>Ubuntu-VM (Prod)</strong> – mit unterschiedlichen Parametern.</p>
+<h3 id="vergleichstabelle">Vergleichstabelle<a class="headerlink" href="#vergleichstabelle" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -937,43 +1460,296 @@ sudo<span class="w"> </span>nginx<span class="w"> </span>-t<span class="w"> </sp
 </tr>
 <tr>
 <td>DocumentRoot</td>
-<td><code>htdocs/webapp/public</code></td>
+<td><code>C:\xampp\htdocs\webapp\public</code></td>
 <td><code>/var/www/webapp/public</code></td>
 </tr>
 <tr>
-<td>Config-Datei</td>
-<td><code>config.dev.php</code></td>
-<td><code>config.prod.php</code> + <code>.env</code></td>
+<td>Datenbank</td>
+<td><code>webapp_dev</code></td>
+<td><code>webapp</code></td>
 </tr>
 <tr>
 <td>DB-User</td>
-<td><code>webapp@localhost</code> (schwaches PW)</td>
-<td><code>webapp_user@localhost</code> (starkes PW)</td>
+<td><code>webapp@localhost</code></td>
+<td><code>webapp_user@localhost</code></td>
 </tr>
 <tr>
-<td>Fehleranzeige</td>
-<td>sichtbar</td>
-<td>nur im Log</td>
+<td>DB-Passwort</td>
+<td>einfach, dokumentiert</td>
+<td>stark, nur in <code>.env</code></td>
+</tr>
+<tr>
+<td>Config-Quelle</td>
+<td><code>config/config.dev.php</code></td>
+<td><code>.env</code> + <code>config.prod.php</code></td>
+</tr>
+<tr>
+<td><code>display_errors</code></td>
+<td>On</td>
+<td><strong>Off</strong></td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>meist HTTP</td>
+<td>HTTP (Kap. 9: HTTPS)</td>
+</tr>
+<tr>
+<td>phpMyAdmin</td>
+<td>erlaubt (lokal)</td>
+<td><strong>nicht installieren</strong></td>
+</tr>
+<tr>
+<td>Secrets in Git</td>
+<td><code>.env.example</code> only</td>
+<td><code>.env</code> auf Server manuell</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Beispiel <code>.env</code> auf der VM</strong> (nicht in Git):</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>APP_ENV=prod
-DB_PASS=StarkesPasswort!
-</code></pre></div></td></tr></table></div>
-<p>Laden in PHP (z. B. mit <code>vlucas/phpdotenv</code> oder manuell):</p>
+<h3 id="env-auf-der-vm-nicht-in-git">.env auf der VM (nicht in Git)<a class="headerlink" href="#env-auf-der-vm-nicht-in-git" title="Permanent link">&para;</a></h3>
+<p>Datei <code>/var/www/webapp/.env</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
 <span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
-<span class="k">foreach</span> <span class="p">(</span><span class="nb">file</span><span class="p">(</span><span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/../.env&#39;</span><span class="p">,</span> <span class="nx">FILE_IGNORE_NEW_LINES</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$line</span><span class="p">)</span> <span class="p">{</span>
-    <span class="k">if</span> <span class="p">(</span><span class="nb">str_contains</span><span class="p">(</span><span class="nv">$line</span><span class="p">,</span> <span class="s1">&#39;=&#39;</span><span class="p">))</span> <span class="p">{</span>
-        <span class="nb">putenv</span><span class="p">(</span><span class="nb">trim</span><span class="p">(</span><span class="nv">$line</span><span class="p">));</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>APP_ENV=prod
+APP_DEBUG=false
+DB_HOST=localhost
+DB_NAME=webapp
+DB_USER=webapp_user
+DB_PASS=StarkesPasswort!
+</code></pre></div></td></tr></table></div>
+<p>Datei <code>.env.example</code> (im Git – <strong>ohne echte Secrets</strong>):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>APP_ENV=dev
+APP_DEBUG=true
+DB_HOST=localhost
+DB_NAME=webapp_dev
+DB_USER=webapp
+DB_PASS=changeme
+</code></pre></div></td></tr></table></div>
+<p><code>.gitignore</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>.env
+/vendor/
+/public/db-test.php
+</code></pre></div></td></tr></table></div>
+<h3 id="env-in-php-laden">.env in PHP laden<a class="headerlink" href="#env-in-php-laden" title="Permanent link">&para;</a></h3>
+<p><strong>Variante A – manuell (ohne Composer):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="nv">$envFile</span> <span class="o">=</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/../.env&#39;</span><span class="p">;</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">is_readable</span><span class="p">(</span><span class="nv">$envFile</span><span class="p">))</span> <span class="p">{</span>
+    <span class="k">foreach</span> <span class="p">(</span><span class="nb">file</span><span class="p">(</span><span class="nv">$envFile</span><span class="p">,</span> <span class="nx">FILE_IGNORE_NEW_LINES</span> <span class="o">|</span> <span class="nx">FILE_SKIP_EMPTY_LINES</span><span class="p">)</span> <span class="k">as</span> <span class="nv">$line</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$line</span> <span class="o">=</span> <span class="nb">trim</span><span class="p">(</span><span class="nv">$line</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$line</span> <span class="o">===</span> <span class="s1">&#39;&#39;</span> <span class="o">||</span> <span class="nb">str_starts_with</span><span class="p">(</span><span class="nv">$line</span><span class="p">,</span> <span class="s1">&#39;#&#39;</span><span class="p">))</span> <span class="p">{</span>
+            <span class="k">continue</span><span class="p">;</span>
+        <span class="p">}</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nb">str_contains</span><span class="p">(</span><span class="nv">$line</span><span class="p">,</span> <span class="s1">&#39;=&#39;</span><span class="p">))</span> <span class="p">{</span>
+            <span class="nb">putenv</span><span class="p">(</span><span class="nv">$line</span><span class="p">);</span>
+        <span class="p">}</span>
     <span class="p">}</span>
 <span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="umgebungsabhangige-config-wahlen">Umgebungsabhängige Config wählen<a class="headerlink" href="#umgebungsabhangige-config-wahlen" title="Permanent link">&para;</a></h3>
+<p>Datei <code>config/bootstrap.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="k">require</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/load-env.php&#39;</span><span class="p">;</span>
+
+<span class="nv">$env</span> <span class="o">=</span> <span class="nb">getenv</span><span class="p">(</span><span class="s1">&#39;APP_ENV&#39;</span><span class="p">)</span> <span class="o">?:</span> <span class="s1">&#39;dev&#39;</span><span class="p">;</span>
+
+<span class="k">return</span> <span class="k">match</span> <span class="p">(</span><span class="nv">$env</span><span class="p">)</span> <span class="p">{</span>
+    <span class="s1">&#39;prod&#39;</span> <span class="o">=&gt;</span> <span class="k">require</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/config.prod.php&#39;</span><span class="p">,</span>
+    <span class="k">default</span> <span class="o">=&gt;</span> <span class="k">require</span> <span class="no">__DIR__</span> <span class="o">.</span> <span class="s1">&#39;/config.dev.php&#39;</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div></td></tr></table></div>
+<p>Datei <code>config/config.prod.php</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;?php</span>
+<span class="k">return</span> <span class="p">[</span>
+    <span class="s1">&#39;db&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">&#39;host&#39;</span> <span class="o">=&gt;</span> <span class="nb">getenv</span><span class="p">(</span><span class="s1">&#39;DB_HOST&#39;</span><span class="p">)</span> <span class="o">?:</span> <span class="s1">&#39;localhost&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="nb">getenv</span><span class="p">(</span><span class="s1">&#39;DB_NAME&#39;</span><span class="p">)</span> <span class="o">?:</span> <span class="s1">&#39;webapp&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;user&#39;</span> <span class="o">=&gt;</span> <span class="nb">getenv</span><span class="p">(</span><span class="s1">&#39;DB_USER&#39;</span><span class="p">)</span> <span class="o">?:</span> <span class="s1">&#39;webapp_user&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;pass&#39;</span> <span class="o">=&gt;</span> <span class="nb">getenv</span><span class="p">(</span><span class="s1">&#39;DB_PASS&#39;</span><span class="p">)</span> <span class="o">?:</span> <span class="s1">&#39;&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;charset&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;utf8mb4&#39;</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="s1">&#39;app&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">&#39;env&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;prod&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;debug&#39;</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">,</span>
+        <span class="s1">&#39;base_url&#39;</span> <span class="o">=&gt;</span> <span class="s1">&#39;http://webapp.lab.local&#39;</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">];</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="dateirechte-fur-env">Dateirechte für .env<a class="headerlink" href="#dateirechte-fur-env" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>chown<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp/.env
+sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/var/www/webapp/.env
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">Secrets niemals committen</p>
+<p>Ein einmal gepushter API-Key oder DB-Passwort gilt als <strong>kompromittiert</strong> – rotieren, nicht nur aus dem nächsten Commit entfernen. Nutzt <code>git log -p</code> zur Kontrolle und <code>.env.example</code> als Dokumentation der benötigten Variablen.</p>
+</div>
+<hr />
+<h2 id="77-deploy-workflow-von-dev-zur-vm">7.7 Deploy-Workflow – von Dev zur VM<a class="headerlink" href="#77-deploy-workflow-von-dev-zur-vm" title="Permanent link">&para;</a></h2>
+<p>Typische Schritte auf der VM (Kapitel 10 vertieft das):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/var/www/webapp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>main
+<span class="c1"># .env prüfen / anlegen</span>
+sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
+sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2<span class="w">   </span><span class="c1"># oder nginx</span>
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Dev</th>
+<th>Prod</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code aktualisieren</td>
+<td>Datei speichern</td>
+<td><code>git pull</code> / CI-Deploy</td>
+</tr>
+<tr>
+<td>Config anpassen</td>
+<td><code>config.dev.php</code></td>
+<td><code>.env</code> auf Server</td>
+</tr>
+<tr>
+<td>DB-Migration</td>
+<td>phpMyAdmin / SQL</td>
+<td><code>mysql &lt; migration.sql</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="78-haufige-probleme-und-losungen">7.8 Häufige Probleme und Lösungen<a class="headerlink" href="#78-haufige-probleme-und-losungen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Mögliche Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apache Default-Seite statt Webapp</td>
+<td>VHost nicht aktiv / falscher ServerName</td>
+<td><code>a2ensite webapp.conf</code>; hosts-Datei</td>
+</tr>
+<tr>
+<td>403 Forbidden</td>
+<td>DocumentRoot-Rechte</td>
+<td><code>www-data</code> Owner; <code>Require all granted</code></td>
+</tr>
+<tr>
+<td>404 bei PHP</td>
+<td>DocumentRoot zeigt auf Projekt-Root</td>
+<td>Pfad auf <code>public/</code> korrigieren</td>
+</tr>
+<tr>
+<td>NGINX: „File not found"</td>
+<td><code>SCRIPT_FILENAME</code> falsch</td>
+<td><code>fastcgi_param</code> prüfen</td>
+</tr>
+<tr>
+<td><code>.env</code> im Browser sichtbar</td>
+<td>Kein Block für Dotfiles</td>
+<td><code>&lt;FilesMatch&gt;</code> / <code>location ~ /\.</code></td>
+</tr>
+<tr>
+<td>DB-Verbindung schlägt fehl</td>
+<td><code>.env</code> nicht geladen</td>
+<td><code>putenv</code>/Dotenv vor PDO-Aufruf</td>
+</tr>
+<tr>
+<td><code>getenv('DB_PASS')</code> leer</td>
+<td>PHP-FPM ohne Env-Vars</td>
+<td><code>.env</code> manuell laden, nicht nur Apache SetEnv</td>
+</tr>
+<tr>
+<td>Zwei Sites, eine antwortet</td>
+<td>Default-VHost fängt ab</td>
+<td><code>ServerName</code> exakt wie in hosts</td>
+</tr>
+<tr>
+<td>Nach git pull weiße Seite</td>
+<td>Prod-Config fehlt</td>
+<td><code>.env</code> auf VM prüfen, Logs lesen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diagnose-befehle">Diagnose-Befehle<a class="headerlink" href="#diagnose-befehle" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Apache</span>
+sudo<span class="w"> </span>apache2ctl<span class="w"> </span>-S
+sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/apache2/webapp-error.log
+
+<span class="c1"># NGINX</span>
+sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/nginx/webapp-error.log
+
+<span class="c1"># Welche IP hat die VM?</span>
+ip<span class="w"> </span>-4<span class="w"> </span>addr<span class="w"> </span>show<span class="w"> </span>eth0
 </code></pre></div></td></tr></table></div>
 <hr />
 <h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>

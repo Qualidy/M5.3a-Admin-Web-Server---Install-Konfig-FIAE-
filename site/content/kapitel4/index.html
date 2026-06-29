@@ -590,36 +590,303 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#41-apache-installieren" class="md-nav__link">
+  <a href="#41-webserver-rolle-im-stack-kurzrekapitulation" class="md-nav__link">
     <span class="md-ellipsis">
-      4.1 Apache installieren
+      4.1 Webserver-Rolle im Stack – Kurzrekapitulation
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#42-nginx-installieren" class="md-nav__link">
+  <a href="#42-apache-installieren" class="md-nav__link">
     <span class="md-ellipsis">
-      4.2 NGINX installieren
+      4.2 Apache installieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 Apache installieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation-und-erster-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Installation und erster Start
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifizierung-vom-windows-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verifizierung vom Windows-Host
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#apache-konfigurationsstruktur" class="md-nav__link">
+    <span class="md-ellipsis">
+      Apache-Konfigurationsstruktur
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standard-virtual-host-auszug" class="md-nav__link">
+    <span class="md-ellipsis">
+      Standard Virtual Host (Auszug)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-nginx-installieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 NGINX installieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 NGINX installieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installation-und-erster-start_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Installation und erster Start
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifizierung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verifizierung
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nginx-konfigurationsstruktur" class="md-nav__link">
+    <span class="md-ellipsis">
+      NGINX-Konfigurationsstruktur
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standard-server-block-auszug" class="md-nav__link">
+    <span class="md-ellipsis">
+      Standard Server Block (Auszug)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-systemd-dienstverwaltung-im-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 systemd – Dienstverwaltung im Detail
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 systemd – Dienstverwaltung im Detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wichtige-befehle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wichtige Befehle
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reload-vs-restart" class="md-nav__link">
+    <span class="md-ellipsis">
+      reload vs. restart
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-konfiguration-testen-vor-dem-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Konfiguration testen vor dem Reload
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5 Konfiguration testen vor dem Reload">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sicherer-workflow-nach-config-anderung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sicherer Workflow nach Config-Änderung
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-logs-lesen-und-verstehen" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Logs lesen und verstehen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6 Logs lesen und verstehen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#access-log-eine-zeile-pro-anfrage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Access-Log – eine Zeile pro Anfrage
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      Error-Log
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#live-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      Live-Monitoring
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-eigene-testseite-anlegen-und-verifizieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Eigene Testseite anlegen und verifizieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 Eigene Testseite anlegen und verifizieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-html-erstellen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Test-HTML erstellen
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#verifikation-checkliste" class="md-nav__link">
+    <span class="md-ellipsis">
+      Verifikation – Checkliste
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#indexhtml-vs-lab-testhtml" class="md-nav__link">
+    <span class="md-ellipsis">
+      index.html vs. lab-test.html
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48-apache-vs-nginx-entscheidung-fur-das-labor" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.8 Apache vs. NGINX – Entscheidung für das Labor
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#43-systemd-dienstverwaltung" class="md-nav__link">
+  <a href="#49-haufige-probleme-und-losungen" class="md-nav__link">
     <span class="md-ellipsis">
-      4.3 systemd – Dienstverwaltung
+      4.9 Häufige Probleme und Lösungen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9 Häufige Probleme und Lösungen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#port-und-lauschen-prufen-in-der-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Port und Lauschen prüfen (in der VM)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410-dokumentationsvorlage-fur-kapitel-410" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.10 Dokumentationsvorlage für Kapitel 4–10
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#44-eigene-testseite-anlegen" class="md-nav__link">
+  <a href="#411-begriffe-glossar-referenz" class="md-nav__link">
     <span class="md-ellipsis">
-      4.4 Eigene Testseite anlegen
+      4.11 Begriffe-Glossar (Referenz)
     </span>
   </a>
   
@@ -816,22 +1083,80 @@
 <div class="lernziele">
 <h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Wie du <strong>Apache</strong> oder <strong>NGINX</strong> auf einer Ubuntu-Linux-VM installierst</li>
-<li>Wie du Dienste mit <strong>systemd</strong> startest, aktivierst und den Status prüfst</li>
-<li>Wo sich Konfigurationsdateien und Logs befinden</li>
-<li>Wie du die Installation mit einer Testseite verifizierst</li>
+<li>Wie du <strong>Apache</strong> und <strong>NGINX</strong> auf einer Ubuntu-Linux-VM installierst und welche Pakete dafür nötig sind</li>
+<li>Wie du Webserver-Dienste mit <strong>systemd</strong> startest, aktivierst, neu lädst und den Status prüfst</li>
+<li>Wo sich <strong>Konfigurationsdateien</strong>, <strong>Virtual Hosts</strong> und <strong>Server Blocks</strong> befinden und wie die Struktur aufgebaut ist</li>
+<li>Wie <strong>Access-</strong> und <strong>Error-Logs</strong> funktionieren und was du darin liest</li>
+<li>Wie du die Installation mit <strong>curl</strong>, Browser und Testseiten <strong>verifizierst</strong> und typische Fehler behebst</li>
 </ul>
 </div>
 <hr />
 <h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Wähle <strong>einen</strong> Webserver (Apache <strong>oder</strong> NGINX) für dein Labor.</li>
-<li>Installiere, starte und teste den Dienst.</li>
-<li>Dokumentiere Pfade zu Config und Logs.</li>
-<li>Bearbeite <strong>Kurzübungen</strong> und <strong>Workshop</strong>.</li>
+<li>Stelle sicher, dass deine Lab-VM (Kapitel 3) per SSH erreichbar ist und <code>apt update</code> funktioniert.</li>
+<li>Wähle <strong>einen</strong> Webserver für dein Labor: <strong>Apache</strong> oder <strong>NGINX</strong> – dokumentiere die Entscheidung.</li>
+<li>Installiere den Dienst, aktiviere Autostart und prüfe den Status mit <code>systemctl</code>.</li>
+<li>Lege eine <strong>Testseite</strong> an, rufe sie vom Windows-Host auf und lies das <strong>Access-Log</strong>.</li>
+<li>Dokumentiere alle <strong>Pfade</strong> (Config, DocumentRoot, Logs) für Kapitel 5–10.</li>
+<li>Bearbeite die <strong>Kurzübungen</strong> und den <strong>Workshop</strong>.</li>
 </ol>
+<div class="admonition info">
+<p class="admonition-title">Hinweis für Dozierende</p>
+<p>Dieses Kapitel deckt <strong>beide</strong> Webserver ab – Teilnehmende installieren aber nur <strong>einen</strong>. Empfehlung: 2 UE Theorie (Apache vs. NGINX, systemd, Logs), 1–2 UE Praxis (Installation + Verifikation). Live-Demo: <code>curl -I</code> vom Host zeigt Header ohne Browser. Zeigen Sie bewusst einen <strong>Configtest-Fehler</strong> (<code>apache2ctl configtest</code> / <code>nginx -t</code>) und die Wirkung von <code>systemctl reload</code> vs. <code>restart</code>. Kapitel 5 schließt direkt an – Webserver-Wahl nicht wechseln ohne Neuinstallation.</p>
+</div>
 <hr />
-<h2 id="41-apache-installieren">4.1 Apache installieren<a class="headerlink" href="#41-apache-installieren" title="Permanent link">&para;</a></h2>
+<h2 id="41-webserver-rolle-im-stack-kurzrekapitulation">4.1 Webserver-Rolle im Stack – Kurzrekapitulation<a class="headerlink" href="#41-webserver-rolle-im-stack-kurzrekapitulation" title="Permanent link">&para;</a></h2>
+<p>Der <strong>Webserver</strong> ist die Schicht, die HTTP-Anfragen auf <strong>Port 80</strong> (HTTP) oder <strong>443</strong> (HTTPS) annimmt. Er mappt URLs auf Dateien im <strong>DocumentRoot</strong>, leitet dynamische Anfragen an PHP weiter (Kapitel 5) und schreibt <strong>Logs</strong>.</p>
+<pre class="mermaid"><code>flowchart LR
+    B([Browser / curl\nauf Host]) --&gt;|HTTP Port 80| W([Webserver\nApache oder NGINX])
+    W --&gt; S([Statische Dateien\nHTML, CSS, Bilder])
+    W --&gt; P([PHP – Kapitel 5])
+    W --&gt; L([Access- / Error-Log])</code></pre>
+<p>In diesem Kapitel: nur <strong>statische</strong> Antworten – PHP folgt in Kapitel 5.</p>
+<table>
+<thead>
+<tr>
+<th>Kriterium</th>
+<th>Apache</th>
+<th>NGINX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paket (Ubuntu)</td>
+<td><code>apache2</code></td>
+<td><code>nginx</code></td>
+</tr>
+<tr>
+<td>systemd-Dienst</td>
+<td><code>apache2</code></td>
+<td><code>nginx</code></td>
+</tr>
+<tr>
+<td>Config-Hauptpfad</td>
+<td><code>/etc/apache2/</code></td>
+<td><code>/etc/nginx/</code></td>
+</tr>
+<tr>
+<td>Site-Config</td>
+<td>Virtual Hosts</td>
+<td>Server Blocks</td>
+</tr>
+<tr>
+<td>Standard-DocumentRoot</td>
+<td><code>/var/www/html/</code></td>
+<td><code>/var/www/html/</code></td>
+</tr>
+<tr>
+<td>PHP (typisch)</td>
+<td>mod_php (K5)</td>
+<td>PHP-FPM (K5)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="42-apache-installieren">4.2 Apache installieren<a class="headerlink" href="#42-apache-installieren" title="Permanent link">&para;</a></h2>
+<h3 id="installation-und-erster-start">Installation und erster Start<a class="headerlink" href="#installation-und-erster-start" title="Permanent link">&para;</a></h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
@@ -840,6 +1165,19 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>apache2
 sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>apache2
 </code></pre></div></td></tr></table></div>
+<p><strong>Erwartung bei <code>status</code>:</strong> <code>Active: active (running)</code> in grün, <code>enabled</code> für Autostart.</p>
+<h3 id="verifizierung-vom-windows-host">Verifizierung vom Windows-Host<a class="headerlink" href="#verifizierung-vom-windows-host" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">curl </span><span class="n">-I</span> <span class="n">http</span><span class="p">://</span><span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span>
+</code></pre></div></td></tr></table></div>
+<p>Typische Antwort:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>HTTP/1.1 200 OK
+Server: Apache/2.4.xx (Ubuntu)
+...
+</code></pre></div></td></tr></table></div>
+<p>Alternativ im Browser: <code>http://10.0.0.10/</code> → Ubuntu/Apache-Standardseite „It works".</p>
+<h3 id="apache-konfigurationsstruktur">Apache-Konfigurationsstruktur<a class="headerlink" href="#apache-konfigurationsstruktur" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -849,29 +1187,84 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="
 </thead>
 <tbody>
 <tr>
-<td><code>/etc/apache2/</code></td>
-<td>Konfiguration</td>
+<td><code>/etc/apache2/apache2.conf</code></td>
+<td>Hauptkonfiguration, globale Einstellungen</td>
 </tr>
 <tr>
 <td><code>/etc/apache2/sites-available/</code></td>
-<td>Virtual Hosts</td>
+<td>Virtual-Host-Definitionen (alle Sites)</td>
+</tr>
+<tr>
+<td><code>/etc/apache2/sites-enabled/</code></td>
+<td>Aktive Sites (Symlinks nach <code>sites-available</code>)</td>
+</tr>
+<tr>
+<td><code>/etc/apache2/mods-available/</code></td>
+<td>Module (z. B. <code>php</code>, <code>ssl</code>, <code>rewrite</code>)</td>
+</tr>
+<tr>
+<td><code>/etc/apache2/mods-enabled/</code></td>
+<td>Aktive Module</td>
+</tr>
+<tr>
+<td><code>/etc/apache2/conf-available/</code></td>
+<td>Zusatz-Snippets</td>
+</tr>
+<tr>
+<td><code>/etc/apache2/conf-enabled/</code></td>
+<td>Aktive Snippets</td>
 </tr>
 <tr>
 <td><code>/var/www/html/</code></td>
-<td>Standard-DocumentRoot</td>
+<td>Standard-<strong>DocumentRoot</strong></td>
 </tr>
 <tr>
-<td><code>/var/log/apache2/</code></td>
-<td>Access- und Error-Log</td>
+<td><code>/var/log/apache2/access.log</code></td>
+<td>Jede HTTP-Anfrage (Zeit, IP, URL, Status)</td>
+</tr>
+<tr>
+<td><code>/var/log/apache2/error.log</code></td>
+<td>Fehler, Warnungen, PHP-Fehler (später)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Test vom Host:</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://10.0.0.10
+<pre class="mermaid"><code>flowchart TB
+    AC[apache2.conf] --&gt; SA[sites-available/]
+    SA --&gt; SE[sites-enabled/\nSymlinks]
+    AC --&gt; MA[mods-available/]
+    MA --&gt; ME[mods-enabled/]
+    SE --&gt; VHOST[000-default.conf\nVirtual Host]
+    VHOST --&gt; WWW[/var/www/html/]</code></pre>
+<h3 id="standard-virtual-host-auszug">Standard Virtual Host (Auszug)<a class="headerlink" href="#standard-virtual-host-auszug" title="Permanent link">&para;</a></h3>
+<p>Datei <code>/etc/apache2/sites-available/000-default.conf</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nb">ServerAdmin</span><span class="w"> </span>webmaster@localhost
+<span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/html</span>
+
+<span class="w">    </span><span class="nb">ErrorLog</span><span class="w"> </span>${APACHE_LOG_DIR}/error.log
+<span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/access.log<span class="w"> </span>combined
+<span class="nt">&lt;/VirtualHost&gt;</span>
 </code></pre></div></td></tr></table></div>
-<p>Erwartete Antwort: <code>HTTP/1.1 200 OK</code> und Server-Header <code>Apache</code>.</p>
+<p>Sites aktivieren/deaktivieren:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>a2ensite<span class="w"> </span><span class="m">000</span>-default.conf<span class="w">   </span><span class="c1"># Symlink nach sites-enabled</span>
+sudo<span class="w"> </span>a2dissite<span class="w"> </span><span class="m">000</span>-default.conf<span class="w">  </span><span class="c1"># entfernen</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
+<div class="admonition tip">
+<p class="admonition-title">Apache-Hilfsbefehle</p>
+<p><code>apache2ctl -S</code> zeigt alle Virtual Hosts und ihre DocumentRoots. <code>apache2ctl -M</code> listet geladene Module.</p>
+</div>
 <hr />
-<h2 id="42-nginx-installieren">4.2 NGINX installieren<a class="headerlink" href="#42-nginx-installieren" title="Permanent link">&para;</a></h2>
+<h2 id="43-nginx-installieren">4.3 NGINX installieren<a class="headerlink" href="#43-nginx-installieren" title="Permanent link">&para;</a></h2>
+<h3 id="installation-und-erster-start_1">Installation und erster Start<a class="headerlink" href="#installation-und-erster-start_1" title="Permanent link">&para;</a></h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
@@ -880,6 +1273,18 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>nginx
 sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
 </code></pre></div></td></tr></table></div>
+<h3 id="verifizierung">Verifizierung<a class="headerlink" href="#verifizierung" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">curl </span><span class="n">-I</span> <span class="n">http</span><span class="p">://</span><span class="n">10</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">10</span>
+</code></pre></div></td></tr></table></div>
+<p>Typische Antwort:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>HTTP/1.1 200 OK
+Server: nginx/1.24.x (Ubuntu)
+...
+</code></pre></div></td></tr></table></div>
+<p>Browser: <code>http://10.0.0.10/</code> → „Welcome to nginx!".</p>
+<h3 id="nginx-konfigurationsstruktur">NGINX-Konfigurationsstruktur<a class="headerlink" href="#nginx-konfigurationsstruktur" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -889,98 +1294,570 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="
 </thead>
 <tbody>
 <tr>
-<td><code>/etc/nginx/</code></td>
-<td>Konfiguration</td>
+<td><code>/etc/nginx/nginx.conf</code></td>
+<td>Hauptkonfiguration, <code>include</code> für weitere Dateien</td>
 </tr>
 <tr>
 <td><code>/etc/nginx/sites-available/</code></td>
-<td>Server Blocks</td>
+<td>Server-Block-Definitionen</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/sites-enabled/</code></td>
+<td>Aktive Server Blocks (Symlinks)</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/snippets/</code></td>
+<td>Wiederverwendbare Snippets (z. B. <code>fastcgi-php.conf</code>)</td>
+</tr>
+<tr>
+<td><code>/etc/nginx/mime.types</code></td>
+<td>MIME-Zuordnung (.css → text/css)</td>
 </tr>
 <tr>
 <td><code>/var/www/html/</code></td>
-<td>Standard-DocumentRoot</td>
+<td>Standard-<strong>DocumentRoot</strong></td>
 </tr>
 <tr>
-<td><code>/var/log/nginx/</code></td>
-<td>Access- und Error-Log</td>
+<td><code>/var/log/nginx/access.log</code></td>
+<td>Access-Log</td>
+</tr>
+<tr>
+<td><code>/var/log/nginx/error.log</code></td>
+<td>Error-Log</td>
 </tr>
 </tbody>
 </table>
+<pre class="mermaid"><code>flowchart TB
+    NC[nginx.conf] --&gt; INC[include sites-enabled/*]
+    INC --&gt; SA[sites-available/default]
+    SA --&gt; SE[sites-enabled/default\nSymlink]
+    SE --&gt; SB[server Block\nlisten 80]
+    SB --&gt; ROOT[root /var/www/html]</code></pre>
+<h3 id="standard-server-block-auszug">Standard Server Block (Auszug)<a class="headerlink" href="#standard-server-block-auszug" title="Permanent link">&para;</a></h3>
+<p>Datei <code>/etc/nginx/sites-available/default</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="mi">80</span><span class="w"> </span><span class="s">default_server</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="s">[::]:80</span><span class="w"> </span><span class="s">default_server</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">root</span><span class="w"> </span><span class="s">/var/www/html</span><span class="p">;</span>
+<span class="w">    </span><span class="kn">index</span><span class="w"> </span><span class="s">index.html</span><span class="w"> </span><span class="s">index.htm</span><span class="w"> </span><span class="s">index.nginx-debian.html</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">server_name</span><span class="w"> </span><span class="s">_</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kn">location</span><span class="w"> </span><span class="s">/</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kn">try_files</span><span class="w"> </span><span class="nv">$uri</span><span class="w"> </span><span class="nv">$uri/</span><span class="w"> </span><span class="p">=</span><span class="mi">404</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Sites aktivieren (wie bei Apache):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>ln<span class="w"> </span>-s<span class="w"> </span>/etc/nginx/sites-available/default<span class="w"> </span>/etc/nginx/sites-enabled/
+<span class="c1"># oder: bereits vorhanden bei Standard-Installation</span>
+sudo<span class="w"> </span>nginx<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
+</code></pre></div></td></tr></table></div>
 <div class="admonition warning">
 <p class="admonition-title">Nur einen Webserver gleichzeitig</p>
-<p>Apache und NGINX binden standardmäßig beide Port <strong>80</strong>. Für das Labor reicht <strong>eine</strong> Installation. Willst du wechseln: Dienst stoppen und deaktivieren (<code>sudo systemctl stop apache2 &amp;&amp; sudo systemctl disable apache2</code>).</p>
+<p>Apache und NGINX binden standardmäßig beide <strong>Port 80</strong>. Zwei parallele Installationen führen zu „Address already in use". Für das Labor: <strong>eine</strong> Installation. Wechsel:</p>
+<p>```bash
+sudo systemctl stop apache2 &amp;&amp; sudo systemctl disable apache2</p>
 </div>
+<p># oder nginx entsprechend
+    ```</p>
 <hr />
-<h2 id="43-systemd-dienstverwaltung">4.3 systemd – Dienstverwaltung<a class="headerlink" href="#43-systemd-dienstverwaltung" title="Permanent link">&para;</a></h2>
+<h2 id="44-systemd-dienstverwaltung-im-detail">4.4 systemd – Dienstverwaltung im Detail<a class="headerlink" href="#44-systemd-dienstverwaltung-im-detail" title="Permanent link">&para;</a></h2>
+<p><strong>systemd</strong> ist der Init-System und Dienst-Manager auf Ubuntu Server. Webserver laufen als <strong>Units</strong> – typisch <code>apache2.service</code> oder <code>nginx.service</code>.</p>
+<h3 id="wichtige-befehle">Wichtige Befehle<a class="headerlink" href="#wichtige-befehle" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Befehl</th>
 <th>Wirkung</th>
+<th>Wann nutzen?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>systemctl start apache2</code></td>
 <td>Dienst starten</td>
+<td>Nach Installation, nach Stop</td>
 </tr>
 <tr>
 <td><code>systemctl stop apache2</code></td>
 <td>Dienst stoppen</td>
+<td>Wartung, Port freigeben</td>
 </tr>
 <tr>
 <td><code>systemctl restart apache2</code></td>
-<td>Neustart (Config neu laden)</td>
+<td>Prozess neu starten</td>
+<td>Nach Modul-Änderungen (mod_php)</td>
 </tr>
 <tr>
 <td><code>systemctl reload apache2</code></td>
-<td>Graceful Reload</td>
+<td>Config neu laden, Verbindungen bleiben</td>
+<td>Nach VHost-Änderung</td>
 </tr>
 <tr>
 <td><code>systemctl enable apache2</code></td>
 <td>Autostart beim Boot</td>
+<td>Einmal nach Installation</td>
 </tr>
 <tr>
-<td><code>journalctl -u apache2 -f</code></td>
-<td>Live-Log des Dienstes</td>
+<td><code>systemctl disable apache2</code></td>
+<td>Kein Autostart</td>
+<td>Vor Deinstallation/Wechsel</td>
+</tr>
+<tr>
+<td><code>systemctl status apache2</code></td>
+<td>Status, letzte Logzeilen</td>
+<td>Erste Diagnose</td>
+</tr>
+<tr>
+<td><code>systemctl is-active apache2</code></td>
+<td>Nur <code>active</code> oder nicht</td>
+<td>Skripte/Checks</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Konfiguration testen:</strong></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Apache</label><label for="__tabbed_1_2">NGINX</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>apache2
+sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>apache2<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span>--no-pager
+sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>apache2<span class="w"> </span>-f<span class="w">    </span><span class="c1"># Live-Log</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>nginx
+sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>-n<span class="w"> </span><span class="m">30</span><span class="w"> </span>--no-pager
+sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>nginx<span class="w"> </span>-f
+</code></pre></div></td></tr></table></div>
+</div>
+</div>
+</div>
+<h3 id="reload-vs-restart">reload vs. restart<a class="headerlink" href="#reload-vs-restart" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Apache</th>
+<th>NGINX</th>
+<th>Verbindungen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>reload</strong></td>
+<td><code>systemctl reload apache2</code></td>
+<td><code>systemctl reload nginx</code></td>
+<td>Bestehende Clients oft ungestört</td>
+</tr>
+<tr>
+<td><strong>restart</strong></td>
+<td><code>systemctl restart apache2</code></td>
+<td><code>systemctl restart nginx</code></td>
+<td>Alle Verbindungen werden getrennt</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Hinweis für Dozierende</p>
+<p>Demonstrieren Sie <code>journalctl -u apache2 -f</code> während ein Teilnehmer <code>curl</code> ausführt – sichtbarer Zusammenhang zwischen Anfrage und systemd-Log. Unterscheiden Sie klar: <strong>journalctl</strong> = Dienst stdout/stderr; <strong>access.log</strong> = jede HTTP-Request-Zeile.</p>
+</div>
+<hr />
+<h2 id="45-konfiguration-testen-vor-dem-reload">4.5 Konfiguration testen vor dem Reload<a class="headerlink" href="#45-konfiguration-testen-vor-dem-reload" title="Permanent link">&para;</a></h2>
+<p>Fehlerhafte Config kann den Dienst beim Reload/Restart <strong>abbrechen</strong> – deshalb immer zuerst testen.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Apache</label><label for="__tabbed_2_2">NGINX</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
 <span class="c1"># Erwartung: Syntax OK</span>
 </code></pre></div></td></tr></table></div>
+<p>Bei Fehler: genannte Datei und Zeilennummer öffnen, korrigieren, erneut testen.</p>
 </div>
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
 <span class="c1"># Erwartung: syntax is ok / test is successful</span>
 </code></pre></div></td></tr></table></div>
+<p>NGINX zeigt bei Fehlern oft: <code>nginx: [emerg] ... in /etc/nginx/sites-enabled/default:12</code>.</p>
 </div>
 </div>
 </div>
+<h3 id="sicherer-workflow-nach-config-anderung">Sicherer Workflow nach Config-Änderung<a class="headerlink" href="#sicherer-workflow-nach-config-anderung" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart LR
+    A([Config bearbeiten]) --&gt; B([configtest / nginx -t])
+    B --&gt;|OK| C([systemctl reload])
+    B --&gt;|Fehler| D([Datei korrigieren])
+    D --&gt; B
+    C --&gt; E([curl / Browser testen])</code></pre>
 <hr />
-<h2 id="44-eigene-testseite-anlegen">4.4 Eigene Testseite anlegen<a class="headerlink" href="#44-eigene-testseite-anlegen" title="Permanent link">&para;</a></h2>
-<p>Erstelle <code>/var/www/html/lab-test.html</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
-<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;de&quot;</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;utf-8&quot;</span><span class="p">&gt;&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Lab-Test<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Webserver läuft<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;&lt;</span><span class="nt">p</span><span class="p">&gt;</span>VM: web-lab-01<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+<h2 id="46-logs-lesen-und-verstehen">4.6 Logs lesen und verstehen<a class="headerlink" href="#46-logs-lesen-und-verstehen" title="Permanent link">&para;</a></h2>
+<h3 id="access-log-eine-zeile-pro-anfrage">Access-Log – eine Zeile pro Anfrage<a class="headerlink" href="#access-log-eine-zeile-pro-anfrage" title="Permanent link">&para;</a></h3>
+<p><strong>Apache (combined Logformat):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>10.0.0.1 - - [29/Jun/2026:10:15:22 +0200] &quot;GET /lab-test.html HTTP/1.1&quot; 200 312 &quot;-&quot; &quot;curl/8.0&quot;
 </code></pre></div></td></tr></table></div>
-<p>Rufe <code>http://10.0.0.10/lab-test.html</code> auf. Prüfe anschließend das Access-Log:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10.0.0.1</code></td>
+<td>Client-IP (hier Windows-Host im NAT)</td>
+</tr>
+<tr>
+<td><code>GET /lab-test.html</code></td>
+<td>Methode und Pfad</td>
+</tr>
+<tr>
+<td><code>200</code></td>
+<td>HTTP-Statuscode</td>
+</tr>
+<tr>
+<td><code>312</code></td>
+<td>Antwortgröße in Bytes</td>
+</tr>
+<tr>
+<td><code>curl/8.0</code></td>
+<td>User-Agent</td>
+</tr>
+</tbody>
+</table>
+<p><strong>NGINX (ähnlich):</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>10.0.0.1 - - [29/Jun/2026:10:15:22 +0200] &quot;GET /lab-test.html HTTP/1.1&quot; 200 312 &quot;-&quot; &quot;curl/8.0&quot;
+</code></pre></div></td></tr></table></div>
+<h3 id="error-log">Error-Log<a class="headerlink" href="#error-log" title="Permanent link">&para;</a></h3>
+<p>Enthält Startfehler, fehlende Dateien, Permission-Denied, später PHP-Fehler:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>[Mon Jun 29 10:12:01.123456 2026] [core:notice] AH00094: Command line: &#39;/usr/sbin/apache2&#39;
+</code></pre></div></td></tr></table></div>
+<h3 id="live-monitoring">Live-Monitoring<a class="headerlink" href="#live-monitoring" title="Permanent link">&para;</a></h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/apache2/access.log
 <span class="c1"># bzw. /var/log/nginx/access.log</span>
 </code></pre></div></td></tr></table></div>
+<p>Vom Host eine Anfrage senden – neue Zeile erscheint sofort.</p>
+<div class="admonition tip">
+<p class="admonition-title">Log-Rotation</p>
+<p>Logs wachsen – <code>logrotate</code> rotiert sie täglich (<code>/etc/logrotate.d/apache2</code> bzw. <code>nginx</code>). Im Labor relevant für Kapitel 10 (Fehlersuche).</p>
+</div>
+<hr />
+<h2 id="47-eigene-testseite-anlegen-und-verifizieren">4.7 Eigene Testseite anlegen und verifizieren<a class="headerlink" href="#47-eigene-testseite-anlegen-und-verifizieren" title="Permanent link">&para;</a></h2>
+<h3 id="test-html-erstellen">Test-HTML erstellen<a class="headerlink" href="#test-html-erstellen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>tee<span class="w"> </span>/var/www/html/lab-test.html<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<span class="s">&lt;!DOCTYPE html&gt;</span>
+<span class="s">&lt;html lang=&quot;de&quot;&gt;</span>
+<span class="s">&lt;head&gt;</span>
+<span class="s">  &lt;meta charset=&quot;utf-8&quot;&gt;</span>
+<span class="s">  &lt;title&gt;Lab-Test&lt;/title&gt;</span>
+<span class="s">&lt;/head&gt;</span>
+<span class="s">&lt;body&gt;</span>
+<span class="s">  &lt;h1&gt;Webserver läuft&lt;/h1&gt;</span>
+<span class="s">  &lt;p&gt;VM: web-lab-01&lt;/p&gt;</span>
+<span class="s">  &lt;p&gt;Kapitel 4 – Verifikation OK&lt;/p&gt;</span>
+<span class="s">&lt;/body&gt;</span>
+<span class="s">&lt;/html&gt;</span>
+<span class="s">EOF</span>
+</code></pre></div></td></tr></table></div>
+<p>Rechte prüfen: Dateien unter <code>/var/www/html/</code> müssen für den Webserver lesbar sein (Standard: <code>www-data</code>).</p>
+<h3 id="verifikation-checkliste">Verifikation – Checkliste<a class="headerlink" href="#verifikation-checkliste" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Schritt</th>
+<th>Befehl / Aktion</th>
+<th>Erwartung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>curl -I http://10.0.0.10/lab-test.html</code></td>
+<td><code>HTTP/1.1 200 OK</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Browser: gleiche URL</td>
+<td>HTML mit „Webserver läuft"</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>systemctl is-enabled apache2</code></td>
+<td><code>enabled</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sudo tail -5 /var/log/apache2/access.log</code></td>
+<td>GET mit Status 200</td>
+</tr>
+<tr>
+<td>5</td>
+<td>VM neu starten, erneut curl</td>
+<td>Dienst startet automatisch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="indexhtml-vs-lab-testhtml">index.html vs. lab-test.html<a class="headerlink" href="#indexhtml-vs-lab-testhtml" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>URL</th>
+<th>Verhalten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code></td>
+<td><code>http://10.0.0.10/</code></td>
+<td>Standard-Startseite</td>
+</tr>
+<tr>
+<td><code>lab-test.html</code></td>
+<td><code>http://10.0.0.10/lab-test.html</code></td>
+<td>Explizite Testseite</td>
+</tr>
+</tbody>
+</table>
+<p>NGINX/Apache: <code>index</code> Direktive definiert, welche Datei bei <code>/</code> geladen wird.</p>
+<hr />
+<h2 id="48-apache-vs-nginx-entscheidung-fur-das-labor">4.8 Apache vs. NGINX – Entscheidung für das Labor<a class="headerlink" href="#48-apache-vs-nginx-entscheidung-fur-das-labor" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Wenn du …</th>
+<th>Dann eher …</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XAMPP-Erfahrung mit Apache hast</td>
+<td><strong>Apache</strong> + mod_php (K5)</td>
+</tr>
+<tr>
+<td>moderne PHP-FPM-Architektur lernen willst</td>
+<td><strong>NGINX</strong> + PHP-FPM (K5)</td>
+</tr>
+<tr>
+<td><code>.htaccess</code> später nutzen willst</td>
+<td>Apache</td>
+</tr>
+<tr>
+<td>minimale Config, Reverse Proxy</td>
+<td>NGINX</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Beide Pfade</strong> führen zum gleichen Modulziel (CRUD-Admin in K9). Dokumentiere deine Wahl in der Kurzdoku.</p>
+<pre class="mermaid"><code>flowchart TB
+    subgraph ApachePath["Pfad Apache"]
+        A1[apache2] --&gt; A2[mod_php in K5]
+    end
+    subgraph NginxPath["Pfad NGINX"]
+        N1[nginx] --&gt; N2[php-fpm in K5]
+    end
+    A2 --&gt; APP[PHP-Webapp K9]
+    N2 --&gt; APP</code></pre>
+<hr />
+<h2 id="49-haufige-probleme-und-losungen">4.9 Häufige Probleme und Lösungen<a class="headerlink" href="#49-haufige-probleme-und-losungen" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Mögliche Ursache</th>
+<th>Lösung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curl</code> timeout vom Host</td>
+<td>VM down, falsche IP, kein NAT</td>
+<td>Kapitel 3: ping, SSH</td>
+</tr>
+<tr>
+<td><code>Connection refused</code> Port 80</td>
+<td>Webserver nicht gestartet</td>
+<td><code>systemctl start apache2</code></td>
+</tr>
+<tr>
+<td><code>Address already in use</code></td>
+<td>Zweiter Webserver auf Port 80</td>
+<td>Einen Dienst stoppen/disable</td>
+</tr>
+<tr>
+<td>403 Forbidden</td>
+<td>Rechte, DocumentRoot, Index</td>
+<td><code>ls -la /var/www/html</code>, Config</td>
+</tr>
+<tr>
+<td>404 Not Found</td>
+<td>Dateiname/Pfad falsch</td>
+<td>URL und Dateipfad vergleichen</td>
+</tr>
+<tr>
+<td>Configtest schlägt fehl</td>
+<td>Syntax, fehlende <code>}</code></td>
+<td>Zeilennummer in Meldung</td>
+</tr>
+<tr>
+<td>Nach Reload „failed"</td>
+<td>Config-Fehler</td>
+<td><code>journalctl -u apache2 -n 50</code></td>
+</tr>
+<tr>
+<td>Alte Seite im Browser</td>
+<td>Cache</td>
+<td>Hard Refresh, <code>curl -I</code></td>
+</tr>
+<tr>
+<td>Apache startet nicht nach Boot</td>
+<td>nicht enabled</td>
+<td><code>systemctl enable apache2</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="port-und-lauschen-prufen-in-der-vm">Port und Lauschen prüfen (in der VM)<a class="headerlink" href="#port-und-lauschen-prufen-in-der-vm" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">&#39;:80&#39;</span>
+</code></pre></div></td></tr></table></div>
+<p>Erwartung: <code>apache2</code> oder <code>nginx</code> auf <code>0.0.0.0:80</code>.</p>
+<hr />
+<h2 id="410-dokumentationsvorlage-fur-kapitel-410">4.10 Dokumentationsvorlage für Kapitel 4–10<a class="headerlink" href="#410-dokumentationsvorlage-fur-kapitel-410" title="Permanent link">&para;</a></h2>
+<p>Lege eine Datei <code>lab-webserver-doku.md</code> (oder Notion/Word) an:</p>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Dein Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VM-IP</td>
+<td>10.0.0.10</td>
+</tr>
+<tr>
+<td>Webserver</td>
+<td>Apache <strong>oder</strong> NGINX</td>
+</tr>
+<tr>
+<td>Paketname</td>
+<td>apache2 / nginx</td>
+</tr>
+<tr>
+<td>systemd-Unit</td>
+<td>apache2 / nginx</td>
+</tr>
+<tr>
+<td>Config-Hauptpfad</td>
+<td>/etc/apache2/ / /etc/nginx/</td>
+</tr>
+<tr>
+<td>DocumentRoot</td>
+<td>/var/www/html/</td>
+</tr>
+<tr>
+<td>Access-Log</td>
+<td>vollständiger Pfad</td>
+</tr>
+<tr>
+<td>Error-Log</td>
+<td>vollständiger Pfad</td>
+</tr>
+<tr>
+<td>Test-URL</td>
+<td>http://10.0.0.10/lab-test.html</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="411-begriffe-glossar-referenz">4.11 Begriffe-Glossar (Referenz)<a class="headerlink" href="#411-begriffe-glossar-referenz" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Erklärung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Daemon</strong></td>
+<td>Hintergrunddienst (apache2, nginx)</td>
+</tr>
+<tr>
+<td><strong>DocumentRoot</strong></td>
+<td>Wurzelverzeichnis für URL-Pfade einer Site</td>
+</tr>
+<tr>
+<td><strong>Virtual Host</strong></td>
+<td>Apache-Configblock für eine Domain/Site</td>
+</tr>
+<tr>
+<td><strong>Server Block</strong></td>
+<td>NGINX-Äquivalent zum Virtual Host</td>
+</tr>
+<tr>
+<td><strong>systemd</strong></td>
+<td>Init-System und Dienst-Manager auf Linux</td>
+</tr>
+<tr>
+<td><strong>Unit</strong></td>
+<td>systemd-Dienstdefinition (<code>.service</code>)</td>
+</tr>
+<tr>
+<td><strong>reload</strong></td>
+<td>Config neu laden ohne vollen Neustart</td>
+</tr>
+<tr>
+<td><strong>Access-Log</strong></td>
+<td>Protokoll aller HTTP-Anfragen</td>
+</tr>
+<tr>
+<td><strong>Error-Log</strong></td>
+<td>Server- und Applikationsfehler</td>
+</tr>
+<tr>
+<td><strong>MIME-Type</strong></td>
+<td>Content-Type für Dateitypen (.html, .css)</td>
+</tr>
+<tr>
+<td><strong>Port 80</strong></td>
+<td>Standard-HTTP-Port</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
 <details class="question">

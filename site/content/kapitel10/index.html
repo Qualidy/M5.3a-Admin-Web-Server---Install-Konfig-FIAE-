@@ -720,47 +720,458 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#101-deployment-auf-die-labor-vm" class="md-nav__link">
+  <a href="#101-deployment-strategien-und-methoden" class="md-nav__link">
     <span class="md-ellipsis">
-      10.1 Deployment auf die Labor-VM
+      10.1 Deployment – Strategien und Methoden
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.1 Deployment – Strategien und Methoden">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#grundprinzipien-vor-jedem-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grundprinzipien vor jedem Deploy
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#102-logs-analysieren" class="md-nav__link">
-    <span class="md-ellipsis">
-      10.2 Logs analysieren
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#103-konnektivitat-verifizieren" class="md-nav__link">
+  <a href="#102-scp-einfache-einmal-ubertragung" class="md-nav__link">
     <span class="md-ellipsis">
-      10.3 Konnektivität verifizieren
+      10.2 SCP – Einfache Einmal-Übertragung
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.2 SCP – Einfache Einmal-Übertragung">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vom-windows-host-powershell-git-bash" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vom Windows-Host (PowerShell / Git Bash)
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#104-web-dashboards-plesk-vs-cloudpanel" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#einzelne-datei-aktualisieren" class="md-nav__link">
     <span class="md-ellipsis">
-      10.4 Web-Dashboards: Plesk vs. CloudPanel
+      Einzelne Datei aktualisieren
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#105-modulabschluss-gesamtarchitektur" class="md-nav__link">
+  <a href="#103-rsync-empfohlen-fur-wiederholtes-deployen" class="md-nav__link">
     <span class="md-ellipsis">
-      10.5 Modulabschluss – Gesamtarchitektur
+      10.3 rsync – Empfohlen für wiederholtes Deployen
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="10.3 rsync – Empfohlen für wiederholtes Deployen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#deploy-vom-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deploy vom Host
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nach-rsync-auf-der-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nach rsync auf der VM
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deploy-skript-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deploy-Skript (optional)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#104-git-basiertes-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.4 Git-basiertes Deployment
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.4 Git-basiertes Deployment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#einmalige-einrichtung-auf-der-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Einmalige Einrichtung auf der VM
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#updates-deployen" class="md-nav__link">
+    <span class="md-ellipsis">
+      Updates deployen
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#105-deployment-checkliste-vollstandig" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.5 Deployment-Checkliste (vollständig)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.5 Deployment-Checkliste (vollständig)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-vorbereitung-lokal" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 1 – Vorbereitung (lokal)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-ubertragung" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 2 – Übertragung
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-konfiguration-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 3 – Konfiguration (VM)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-netzwerk-sicherheit" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 4 – Netzwerk &amp; Sicherheit
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-funktionstest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 5 – Funktionstest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-dokumentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      Phase 6 – Dokumentation
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#106-logs-analysieren-systematisch-vorgehen" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.6 Logs analysieren – systematisch vorgehen
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.6 Logs analysieren – systematisch vorgehen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#log-ubersicht" class="md-nav__link">
+    <span class="md-ellipsis">
+      Log-Übersicht
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fehlersuche-entscheidungsbaum" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fehlersuche – Entscheidungsbaum
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nutzliche-befehle" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nützliche Befehle
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#107-log-beispiele-und-interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.7 Log-Beispiele und Interpretation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.7 Log-Beispiele und Interpretation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-1-falsches-db-passwort" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beispiel 1 – Falsches DB-Passwort
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-2-documentroot-zeigt-auf-falsches-verzeichnis" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beispiel 2 – DocumentRoot zeigt auf falsches Verzeichnis
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-3-php-fpm-socket-nicht-erreichbar-nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beispiel 3 – PHP-FPM Socket nicht erreichbar (NGINX)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-4-permission-denied" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beispiel 4 – Permission denied
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beispiel-5-csrf-oder-session-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beispiel 5 – CSRF oder Session-Problem
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#108-konnektivitat-verifizieren" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.8 Konnektivität verifizieren
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.8 Konnektivität verifizieren">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schicht-1-host-vm-netzwerk" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schicht 1 – Host → VM (Netzwerk)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schicht-2-dns-hostname" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schicht 2 – DNS / Hostname
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schicht-3-vm-intern-dienste" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schicht 3 – VM intern (Dienste)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schicht-4-vm-internet-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schicht 4 – VM → Internet (optional)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schicht-5-browser-endtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schicht 5 – Browser-Endtest
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diagnose-tools-auf-der-vm" class="md-nav__link">
+    <span class="md-ellipsis">
+      Diagnose-Tools auf der VM
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#109-web-dashboards-plesk-vs-cloudpanel-vs-manuell" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.9 Web-Dashboards – Plesk vs. CloudPanel vs. Manuell
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.9 Web-Dashboards – Plesk vs. CloudPanel vs. Manuell">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detaillierte-vergleichsmatrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      Detaillierte Vergleichsmatrix
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wann-welche-variante" class="md-nav__link">
+    <span class="md-ellipsis">
+      Wann welche Variante?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemplarische-dashboard-aufgaben" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exemplarische Dashboard-Aufgaben
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1010-modulabschluss-gesamtarchitektur" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.10 Modulabschluss – Gesamtarchitektur
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10.10 Modulabschluss – Gesamtarchitektur">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kapiteluberblick-was-du-kannst" class="md-nav__link">
+    <span class="md-ellipsis">
+      Kapitelüberblick – Was du kannst
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#devprod-trennung-das-wichtigste-auf-einen-blick" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dev/Prod-Trennung – das Wichtigste auf einen Blick
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reflexionsfragen-fur-den-workshop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reflexionsfragen für den Workshop
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -823,23 +1234,185 @@
 <div class="lernziele">
 <h3 id="was-du-in-diesem-kapitel-lernst">Was du in diesem Kapitel lernst<a class="headerlink" href="#was-du-in-diesem-kapitel-lernst" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Wie du die <strong>Beispiel-Webapp</strong> auf der Labor-VM deployst und testest</li>
-<li>Welche <strong>Logs</strong> du prüfst und wie du Fehler systematisch eingrenzt</li>
-<li>Wie du <strong>Konnektivität</strong> vom Host, Browser und zwischen Diensten verifizierst</li>
-<li>Wie <strong>Plesk</strong> und <strong>CloudPanel</strong> im Vergleich zu manueller Konfiguration einzuschätzen sind</li>
+<li>Wie du die <strong>Beispiel-Webapp</strong> mit <strong>SCP, rsync oder Git</strong> auf der Labor-VM deployst</li>
+<li>Wie du eine <strong>Deployment-Checkliste</strong> systematisch abarbeitest und dokumentierst</li>
+<li>Wie du <strong>Logs</strong> liest, Fehler eingrenzt und typische Meldungen interpretierst</li>
+<li>Wie du <strong>Konnektivität</strong> auf allen Ebenen (Host, VM, DB, Browser) verifizierst</li>
+<li>Wie <strong>Plesk</strong>, <strong>CloudPanel</strong> und <strong>manuelle Konfiguration</strong> im Detail verglichen werden</li>
+<li>Wie du das <strong>Modul M5.3a</strong> reflektierst und dein Gesamtsystem dokumentierst</li>
 </ul>
 </div>
 <hr />
 <h2 id="so-gehst-du-vor">So gehst du vor<a class="headerlink" href="#so-gehst-du-vor" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Deploye die Webapp auf die VM (Git, rsync oder SCP).</li>
-<li>Führe einen <strong>Deployment-Checklist</strong>-Durchlauf aus.</li>
-<li>Evaluiere Plesk/CloudPanel anhand der Kriterien unten.</li>
+<li>Wähle eine <strong>Deploy-Methode</strong> (rsync empfohlen für wiederholtes Deployen).</li>
+<li>Führe die <strong>Deployment-Checkliste</strong> vollständig durch und halte Screenshots/Logs fest.</li>
+<li>Simuliere mindestens <strong>einen Fehler</strong> und löse ihn anhand der Logs.</li>
+<li>Erstelle die <strong>Vergleichsmatrix</strong> Plesk / CloudPanel / Manuell.</li>
 <li>Bearbeite <strong>Kurzübungen</strong> und den abschließenden <strong>Workshop</strong>.</li>
 </ol>
+<div class="admonition info">
+<p class="admonition-title">Hinweis für Dozierende</p>
+<p>Planen Sie <strong>2–3 Unterrichtseinheiten</strong>: (1) Live-Deploy mit rsync + Checkliste, (2) Log-Analyse-Workshop (absichtlich falsche <code>.env</code> oder DB-Rechte), (3) Dashboard-Vergleich als Gruppenarbeit. Das Modul endet hier – nutzen Sie den Workshop für eine kurze Reflexion über DevOps-Grundlagen und Berufsfeld Systemintegration.</p>
+</div>
 <hr />
-<h2 id="101-deployment-auf-die-labor-vm">10.1 Deployment auf die Labor-VM<a class="headerlink" href="#101-deployment-auf-die-labor-vm" title="Permanent link">&para;</a></h2>
-<p><strong>Typischer Ablauf:</strong></p>
+<h2 id="101-deployment-strategien-und-methoden">10.1 Deployment – Strategien und Methoden<a class="headerlink" href="#101-deployment-strategien-und-methoden" title="Permanent link">&para;</a></h2>
+<p><strong>Deployment</strong> bedeutet: Anwendungscode und Konfiguration von der Entwicklungsumgebung (XAMPP) auf die <strong>Produktions-VM</strong> bringen und dort betriebsbereit machen.</p>
+<pre class="mermaid"><code>flowchart LR
+    DEV([XAMPP lokal\nKapitel 2]) --&gt; GIT([Git Repository\nohne Secrets])
+    GIT --&gt; DEP{Deploy-Methode}
+    DEP --&gt; SCP[SCP\nEinmalig]
+    DEP --&gt; RSYNC[rsync\nWiederholt]
+    DEP --&gt; GITPULL[git pull\nauf VM]
+    RSYNC --&gt; VM([Linux Lab-VM])
+    SCP --&gt; VM
+    GITPULL --&gt; VM
+    VM --&gt; CHK([Checkliste\nKapitel 10.2])</code></pre>
+<h3 id="grundprinzipien-vor-jedem-deploy">Grundprinzipien vor jedem Deploy<a class="headerlink" href="#grundprinzipien-vor-jedem-deploy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Regel</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keine Secrets in Git</strong></td>
+<td><code>.env</code>, Passwörter, Private Keys gehören nur auf den Server</td>
+</tr>
+<tr>
+<td><strong>Gleiche Projektstruktur</strong></td>
+<td><code>public/</code> als DocumentRoot – lokal und auf der VM identisch</td>
+</tr>
+<tr>
+<td><strong>Prod-Config separat</strong></td>
+<td><code>APP_ENV=prod</code>, <code>display_errors=Off</code></td>
+</tr>
+<tr>
+<td><strong>Rechte korrekt setzen</strong></td>
+<td>Owner <code>www-data</code>, keine world-writable Dateien</td>
+</tr>
+<tr>
+<td><strong>Rollback planen</strong></td>
+<td>Vor Deploy: Backup oder Git-Tag setzen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="102-scp-einfache-einmal-ubertragung">10.2 SCP – Einfache Einmal-Übertragung<a class="headerlink" href="#102-scp-einfache-einmal-ubertragung" title="Permanent link">&para;</a></h2>
+<p><strong>SCP</strong> (Secure Copy) kopiert Dateien über SSH – ideal für den <strong>ersten Deploy</strong> oder kleine Projekte.</p>
+<h3 id="vom-windows-host-powershell-git-bash">Vom Windows-Host (PowerShell / Git Bash)<a class="headerlink" href="#vom-windows-host-powershell-git-bash" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Gesamtes Projekt rekursiv kopieren</span>
+scp<span class="w"> </span>-r<span class="w"> </span>./webapp/<span class="w"> </span>benutzer@10.0.0.10:/tmp/webapp-deploy/
+
+<span class="c1"># Auf der VM: an Zielort verschieben</span>
+ssh<span class="w"> </span>benutzer@10.0.0.10
+sudo<span class="w"> </span>rsync<span class="w"> </span>-a<span class="w"> </span>/tmp/webapp-deploy/<span class="w"> </span>/var/www/webapp/
+sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
+</code></pre></div></td></tr></table></div>
+<h3 id="einzelne-datei-aktualisieren">Einzelne Datei aktualisieren<a class="headerlink" href="#einzelne-datei-aktualisieren" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>scp<span class="w"> </span>./webapp/public/index.php<span class="w"> </span>benutzer@10.0.0.10:/var/www/webapp/public/
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Vorteil</th>
+<th>Nachteil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Einfach, kein Extra-Tool</td>
+<td>Überträgt <strong>immer alles</strong> – langsam bei großen Projekten</td>
+</tr>
+<tr>
+<td>Funktioniert überall mit SSH</td>
+<td>Kein automatischer Ausschluss von <code>.git/</code>, <code>node_modules/</code></td>
+</tr>
+<tr>
+<td>Gut für Einsteiger</td>
+<td>Kein Delta – nur Vollkopie</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">SCP und versteckte Dateien</p>
+<p>Unter Windows achte darauf, dass <code>.env.example</code> und <code>.gitignore</code> mitkopiert werden – aber <strong>niemals</strong> eine lokale <code>.env</code> mit echten Prod-Passwörtern hochladen, wenn sie von der VM abweicht.</p>
+</div>
+<hr />
+<h2 id="103-rsync-empfohlen-fur-wiederholtes-deployen">10.3 rsync – Empfohlen für wiederholtes Deployen<a class="headerlink" href="#103-rsync-empfohlen-fur-wiederholtes-deployen" title="Permanent link">&para;</a></h2>
+<p><strong>rsync</strong> überträgt nur <strong>geänderte</strong> Dateien (Delta-Sync) und kann Verzeichnisse ausschließen.</p>
+<h3 id="deploy-vom-host">Deploy vom Host<a class="headerlink" href="#deploy-vom-host" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>rsync<span class="w"> </span>-avz<span class="w"> </span>--delete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exclude<span class="w"> </span><span class="s1">&#39;.git&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exclude<span class="w"> </span><span class="s1">&#39;.env&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exclude<span class="w"> </span><span class="s1">&#39;node_modules&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exclude<span class="w"> </span><span class="s1">&#39;.idea&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./webapp/<span class="w"> </span>benutzer@10.0.0.10:/var/www/webapp/
+</code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-a</code></td>
+<td>Archiv-Modus (Rechte, Zeiten, rekursiv)</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>Verbose – zeigt übertragene Dateien</td>
+</tr>
+<tr>
+<td><code>-z</code></td>
+<td>Kompression während Übertragung</td>
+</tr>
+<tr>
+<td><code>--delete</code></td>
+<td>Dateien auf Ziel löschen, die lokal nicht mehr existieren</td>
+</tr>
+<tr>
+<td><code>--exclude</code></td>
+<td>Muster ausschließen</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nach-rsync-auf-der-vm">Nach rsync auf der VM<a class="headerlink" href="#nach-rsync-auf-der-vm" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>ssh<span class="w"> </span>benutzer@10.0.0.10
+
+<span class="c1"># Rechte setzen</span>
+sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
+sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+
+<span class="c1"># .env manuell prüfen (wird nicht per rsync überschrieben)</span>
+ls<span class="w"> </span>-la<span class="w"> </span>/var/www/webapp/.env
+</code></pre></div></td></tr></table></div>
+<h3 id="deploy-skript-optional">Deploy-Skript (optional)<a class="headerlink" href="#deploy-skript-optional" title="Permanent link">&para;</a></h3>
+<p>Datei <code>deploy.sh</code> im Projektroot:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -849,114 +1422,501 @@
 <span class="normal"> 7</span>
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Auf dem Host: Dateien übertragen</span>
-scp<span class="w"> </span>-r<span class="w"> </span>./webapp/<span class="w"> </span>benutzer@10.0.0.10:/var/www/webapp/
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="nb">set</span><span class="w"> </span>-e
+<span class="nv">VM</span><span class="o">=</span><span class="s2">&quot;benutzer@10.0.0.10&quot;</span>
+<span class="nv">TARGET</span><span class="o">=</span><span class="s2">&quot;/var/www/webapp/&quot;</span>
 
-<span class="c1"># Auf der VM: Rechte setzen</span>
-sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
-sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
-sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+rsync<span class="w"> </span>-avz<span class="w"> </span>--delete<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exclude<span class="w"> </span><span class="s1">&#39;.git&#39;</span><span class="w"> </span>--exclude<span class="w"> </span><span class="s1">&#39;.env&#39;</span><span class="w"> </span>--exclude<span class="w"> </span><span class="s1">&#39;node_modules&#39;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>./<span class="w"> </span>benutzer@10.0.0.10:<span class="si">${</span><span class="nv">TARGET</span><span class="si">}</span>
 
-<span class="c1"># .env auf der VM anlegen (nicht aus Git!)</span>
-nano<span class="w"> </span>/var/www/webapp/.env
+ssh<span class="w"> </span><span class="si">${</span><span class="nv">VM</span><span class="si">}</span><span class="w"> </span><span class="s2">&quot;sudo chown -R www-data:www-data </span><span class="si">${</span><span class="nv">TARGET</span><span class="si">}</span><span class="s2"> &amp;&amp; sudo systemctl reload apache2&quot;</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Deploy abgeschlossen.&quot;</span>
 </code></pre></div></td></tr></table></div>
-<p><strong>Deployment-Checklist:</strong></p>
+<hr />
+<h2 id="104-git-basiertes-deployment">10.4 Git-basiertes Deployment<a class="headerlink" href="#104-git-basiertes-deployment" title="Permanent link">&para;</a></h2>
+<p>Alternativ liegt das Projekt in einem <strong>Git-Repository</strong>; die VM holt Updates per <code>git pull</code>.</p>
+<h3 id="einmalige-einrichtung-auf-der-vm">Einmalige Einrichtung auf der VM<a class="headerlink" href="#einmalige-einrichtung-auf-der-vm" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www
+sudo<span class="w"> </span>chown<span class="w"> </span>benutzer:benutzer<span class="w"> </span>/var/www
+<span class="nb">cd</span><span class="w"> </span>/var/www
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/dein-user/webapp.git<span class="w"> </span>webapp
+<span class="nb">cd</span><span class="w"> </span>webapp
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+nano<span class="w"> </span>.env<span class="w">   </span><span class="c1"># Prod-Werte eintragen</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="updates-deployen">Updates deployen<a class="headerlink" href="#updates-deployen" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>ssh<span class="w"> </span>benutzer@10.0.0.10
+<span class="nb">cd</span><span class="w"> </span>/var/www/webapp
+git<span class="w"> </span>pull<span class="w"> </span>origin<span class="w"> </span>main
+sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
+sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
 <table>
 <thead>
 <tr>
-<th>Schritt</th>
-<th>Prüfung</th>
+<th>Vorteil</th>
+<th>Nachteil</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Versionierung auf dem Server nachvollziehbar</td>
+<td><code>.env</code> muss separat gepflegt werden</td>
+</tr>
+<tr>
+<td>Rollback via <code>git checkout</code></td>
+<td>Git auf Prod-VM = Angriffsfläche wenn kompromittiert</td>
+</tr>
+<tr>
+<td>Team-Workflow natürlich</td>
+<td>Branch-Management nötig</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Production vs. Development Branch</p>
+<p>Im Berufsfeld oft: <code>main</code> → Prod, Feature-Branches → Staging. Im FIAE-Lab reicht meist ein Branch – dokumentiere trotzdem, welcher Stand deployed ist (<code>git log -1</code>).</p>
+</div>
+<hr />
+<h2 id="105-deployment-checkliste-vollstandig">10.5 Deployment-Checkliste (vollständig)<a class="headerlink" href="#105-deployment-checkliste-vollstandig" title="Permanent link">&para;</a></h2>
+<p>Arbeite diese Checkliste <strong>in Reihenfolge</strong> ab und dokumentiere jeden Schritt (Screenshot oder Terminal-Ausgabe).</p>
+<h3 id="phase-1-vorbereitung-lokal">Phase 1 – Vorbereitung (lokal)<a class="headerlink" href="#phase-1-vorbereitung-lokal" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Schritt</th>
+<th>Prüfung</th>
+<th>Erledigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td>Code lokal getestet</td>
+<td>Login, CRUD, alle Rollen</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Keine Debug-Ausgaben</td>
+<td>Kein <code>var_dump</code>, kein <code>phpinfo()</code></td>
+<td>☐</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><code>.gitignore</code> korrekt</td>
+<td><code>.env</code> ausgeschlossen</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>SQL-Schema aktuell</td>
+<td><code>schema.sql</code> entspricht DB</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>Git-Stand committed</td>
+<td><code>git status</code> clean</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-2-ubertragung">Phase 2 – Übertragung<a class="headerlink" href="#phase-2-ubertragung" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Schritt</th>
+<th>Prüfung</th>
+<th>Erledigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
 <td>Dateien übertragen</td>
+<td>rsync/scp/git ohne Fehler</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>2.2</td>
 <td>Projektstruktur vollständig</td>
+<td><code>public/</code>, <code>src/</code>, <code>templates/</code>, <code>config/</code></td>
+<td>☐</td>
 </tr>
 <tr>
-<td><code>.env</code> / Prod-Config</td>
-<td>DB-Passwort, <code>APP_ENV=prod</code></td>
+<td>2.3</td>
+<td>Keine Windows-Pfade</td>
+<td>Kein <code>\</code> in Config-Dateien</td>
+<td>☐</td>
 </tr>
 <tr>
+<td>2.4</td>
+<td>Rechte gesetzt</td>
+<td>Owner <code>www-data:www-data</code></td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-3-konfiguration-vm">Phase 3 – Konfiguration (VM)<a class="headerlink" href="#phase-3-konfiguration-vm" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Schritt</th>
+<th>Prüfung</th>
+<th>Erledigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td><code>.env</code> vorhanden</td>
+<td><code>APP_ENV=prod</code>, <code>DB_PASS</code> gesetzt</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>3.2</td>
 <td>Virtual Host aktiv</td>
-<td><code>webapp.lab.local</code> erreichbar</td>
+<td><code>webapp.lab.local</code> → DocumentRoot <code>public/</code></td>
+<td>☐</td>
 </tr>
 <tr>
-<td>PHP-Fehler</td>
-<td><code>display_errors=Off</code>, Log prüfen</td>
+<td>3.3</td>
+<td>PHP-Einstellungen Prod</td>
+<td><code>display_errors=Off</code>, <code>log_errors=On</code></td>
+<td>☐</td>
 </tr>
 <tr>
-<td>DB-Migration</td>
-<td>Tabellen vorhanden, Test-Query OK</td>
+<td>3.4</td>
+<td>DB erreichbar</td>
+<td><code>mysql -u webapp_user -p webapp -e "SELECT 1"</code></td>
+<td>☐</td>
 </tr>
 <tr>
-<td>UFW</td>
-<td>80/443 erlaubt</td>
+<td>3.5</td>
+<td>Tabellen vorhanden</td>
+<td><code>SHOW TABLES;</code> → users, articles</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-4-netzwerk-sicherheit">Phase 4 – Netzwerk &amp; Sicherheit<a class="headerlink" href="#phase-4-netzwerk-sicherheit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Schritt</th>
+<th>Prüfung</th>
+<th>Erledigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td>UFW aktiv</td>
+<td>Port 22, 80, 443 erlaubt</td>
+<td>☐</td>
 </tr>
 <tr>
-<td>TLS</td>
-<td>Zertifikat gültig (falls eingerichtet)</td>
+<td>4.2</td>
+<td>TLS aktiv</td>
+<td>HTTPS ohne Fehler (oder Lab-Warnung dokumentiert)</td>
+<td>☐</td>
 </tr>
 <tr>
+<td>4.3</td>
+<td>HTTP-Redirect</td>
+<td><code>curl -I http://...</code> → 301 HTTPS</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td><code>.env</code> nicht öffentlich</td>
+<td><code>curl https://.../.env</code> → 403/404</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-5-funktionstest">Phase 5 – Funktionstest<a class="headerlink" href="#phase-5-funktionstest" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Schritt</th>
+<th>Prüfung</th>
+<th>Erledigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>Startseite</td>
+<td>HTTP 200</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5.2</td>
 <td>Admin-Login</td>
-<td>CRUD funktioniert mit Test-Rollen</td>
+<td>Erfolgreich mit Test-User</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>CRUD Artikel</td>
+<td>Create, Read, Update, Delete</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>RBAC</td>
+<td>viewer/editor/admin korrekt eingeschränkt</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>CSRF</td>
+<td>Formular ohne Token → 403</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>5.6</td>
+<td>Logs sauber</td>
+<td>Keine PHP-Warnings im Error-Log</td>
+<td>☐</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-6-dokumentation">Phase 6 – Dokumentation<a class="headerlink" href="#phase-6-dokumentation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Schritt</th>
+<th>Erledigt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1</td>
+<td>Deploy-Datum und Methode notiert</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Git-Commit-Hash auf Prod notiert</td>
+<td>☐</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>Bekannte Einschränkungen dokumentiert</td>
+<td>☐</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="102-logs-analysieren">10.2 Logs analysieren<a class="headerlink" href="#102-logs-analysieren" title="Permanent link">&para;</a></h2>
+<h2 id="106-logs-analysieren-systematisch-vorgehen">10.6 Logs analysieren – systematisch vorgehen<a class="headerlink" href="#106-logs-analysieren-systematisch-vorgehen" title="Permanent link">&para;</a></h2>
+<p>Logs sind das <strong>Flugzeug-Schwarze-Box</strong> deines Servers. Wenn etwas nicht funktioniert, liest du Logs – nicht blind Configs ändern.</p>
+<h3 id="log-ubersicht">Log-Übersicht<a class="headerlink" href="#log-ubersicht" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Log</th>
-<th>Pfad</th>
+<th>Pfad (Apache)</th>
+<th>Pfad (NGINX)</th>
 <th>Inhalt</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Apache Access</td>
+<td>Access</td>
 <td><code>/var/log/apache2/*-access.log</code></td>
+<td><code>/var/log/nginx/*-access.log</code></td>
 <td>Jede HTTP-Anfrage</td>
 </tr>
 <tr>
-<td>Apache Error</td>
+<td>Error</td>
 <td><code>/var/log/apache2/*-error.log</code></td>
-<td>Server-/PHP-Fehler</td>
-</tr>
-<tr>
-<td>NGINX Access/Error</td>
-<td><code>/var/log/nginx/</code></td>
-<td>analog</td>
+<td><code>/var/log/nginx/*-error.log</code></td>
+<td>Server-, PHP-, Proxy-Fehler</td>
 </tr>
 <tr>
 <td>PHP-FPM</td>
 <td><code>/var/log/php8.3-fpm.log</code></td>
-<td>Pool-Fehler</td>
+<td>(gleich)</td>
+<td>Pool-Start, Worker-Crashes</td>
+</tr>
+<tr>
+<td>PHP App</td>
+<td><code>error_log</code> in php.ini oder App</td>
+<td>–</td>
+<td><code>error_log()</code> aus PHP</td>
 </tr>
 <tr>
 <td>MariaDB</td>
 <td><code>/var/log/mysql/error.log</code></td>
-<td>DB-Fehler</td>
+<td>–</td>
+<td>DB-Start, Query-Fehler</td>
 </tr>
 <tr>
 <td>systemd</td>
-<td><code>journalctl -u apache2 -f</code></td>
-<td>Dienst-Events</td>
+<td><code>journalctl -u apache2</code></td>
+<td><code>journalctl -u nginx</code></td>
+<td>Dienst Start/Stop/Crash</td>
+</tr>
+<tr>
+<td>Let's Encrypt</td>
+<td><code>/var/log/letsencrypt/letsencrypt.log</code></td>
+<td>–</td>
+<td>Zertifikats-Anfragen</td>
+</tr>
+<tr>
+<td>UFW</td>
+<td><code>/var/log/ufw.log</code></td>
+<td>–</td>
+<td>Blockierte Pakete</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Beispiel: Fehlerhafte Anfragen finden</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot; 500 &quot;</span><span class="w"> </span>/var/log/apache2/webapp-access.log
-sudo<span class="w"> </span>tail<span class="w"> </span>-50<span class="w"> </span>/var/log/apache2/webapp-error.log
+<h3 id="fehlersuche-entscheidungsbaum">Fehlersuche – Entscheidungsbaum<a class="headerlink" href="#fehlersuche-entscheidungsbaum" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>flowchart TB
+    B([Problem im Browser\n500 / leere Seite / Timeout]) --&gt; A{Erreichbar?}
+    A --&gt;|Nein| N[Netzwerk: UFW, DNS, hosts]
+    A --&gt;|Ja| C{HTTP-Status?}
+    C --&gt;|502/504| FPM[PHP-FPM Log\njournalctl]
+    C --&gt;|403| PERM[Dateirechte, RBAC, .htaccess]
+    C --&gt;|500| ERR[Webserver Error-Log]
+    ERR --&gt; PHP[PHP-Fehler im Error-Log]
+    PHP --&gt; DB[MariaDB error.log]
+    C --&gt;|200 aber falsch| APP[App-Logik, Session, .env]</code></pre>
+<h3 id="nutzliche-befehle">Nützliche Befehle<a class="headerlink" href="#nutzliche-befehle" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Letzte 50 Zeilen Error-Log live verfolgen</span>
+sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/apache2/webapp-error.log
+
+<span class="c1"># HTTP 500 im Access-Log finden</span>
+sudo<span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot; 500 &quot;</span><span class="w"> </span>/var/log/apache2/webapp-access.log
+
+<span class="c1"># Fehler der letzten Stunde (systemd)</span>
+sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>apache2<span class="w"> </span>--since<span class="w"> </span><span class="s2">&quot;1 hour ago&quot;</span><span class="w"> </span>--no-pager
+
+<span class="c1"># Häufigste 404-URLs</span>
+sudo<span class="w"> </span>awk<span class="w"> </span><span class="s1">&#39;{print $7}&#39;</span><span class="w"> </span>/var/log/apache2/webapp-access.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span>-rn<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
 </code></pre></div></td></tr></table></div>
-<pre class="mermaid"><code>flowchart LR
-    B([Browser 500]) --&gt; W([Webserver Error-Log])
-    W --&gt; P([PHP Error-Log])
-    P --&gt; D([MariaDB Error-Log])</code></pre>
 <hr />
-<h2 id="103-konnektivitat-verifizieren">10.3 Konnektivität verifizieren<a class="headerlink" href="#103-konnektivitat-verifizieren" title="Permanent link">&para;</a></h2>
+<h2 id="107-log-beispiele-und-interpretation">10.7 Log-Beispiele und Interpretation<a class="headerlink" href="#107-log-beispiele-und-interpretation" title="Permanent link">&para;</a></h2>
+<h3 id="beispiel-1-falsches-db-passwort">Beispiel 1 – Falsches DB-Passwort<a class="headerlink" href="#beispiel-1-falsches-db-passwort" title="Permanent link">&para;</a></h3>
+<p><strong>Browser:</strong> „Datenbankfehler" oder HTTP 500.</p>
+<p><strong>Apache Error-Log:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>[php:error] PHP Fatal error: Uncaught PDOException: SQLSTATE[HY000] [1045]
+Access denied for user &#39;webapp_user&#39;@&#39;localhost&#39; (using password: YES)
+in /var/www/webapp/public/index.php:12
+</code></pre></div></td></tr></table></div>
+<p><strong>Diagnose:</strong> <code>.env</code> auf der VM hat falsches <code>DB_PASS</code> oder User existiert nicht.</p>
+<p><strong>Lösung:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>nano<span class="w"> </span>/var/www/webapp/.env<span class="w">          </span><span class="c1"># Passwort prüfen</span>
+mysql<span class="w"> </span>-u<span class="w"> </span>webapp_user<span class="w"> </span>-p<span class="w"> </span>webapp<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;SELECT 1&quot;</span><span class="w">   </span><span class="c1"># Verbindung testen</span>
+</code></pre></div></td></tr></table></div>
+<hr />
+<h3 id="beispiel-2-documentroot-zeigt-auf-falsches-verzeichnis">Beispiel 2 – DocumentRoot zeigt auf falsches Verzeichnis<a class="headerlink" href="#beispiel-2-documentroot-zeigt-auf-falsches-verzeichnis" title="Permanent link">&para;</a></h3>
+<p><strong>Browser:</strong> 403 Forbidden oder Verzeichnislisting ohne CSS.</p>
+<p><strong>Apache Error-Log:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>[authz_core:error] AH01630: client denied by server configuration: /var/www/webapp/templates/
+</code></pre></div></td></tr></table></div>
+<p><strong>Diagnose:</strong> Aufruf trifft <code>templates/</code> statt <code>public/</code> – Virtual Host DocumentRoot falsch.</p>
+<p><strong>Lösung:</strong> In <code>/etc/apache2/sites-available/webapp.conf</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/webapp/public</span>
+</code></pre></div></td></tr></table></div>
+<p>Dann <code>sudo systemctl reload apache2</code>.</p>
+<hr />
+<h3 id="beispiel-3-php-fpm-socket-nicht-erreichbar-nginx">Beispiel 3 – PHP-FPM Socket nicht erreichbar (NGINX)<a class="headerlink" href="#beispiel-3-php-fpm-socket-nicht-erreichbar-nginx" title="Permanent link">&para;</a></h3>
+<p><strong>Browser:</strong> 502 Bad Gateway.</p>
+<p><strong>NGINX Error-Log:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>connect() to unix:/run/php/php8.3-fpm.sock failed (2: No such file or directory)
+</code></pre></div></td></tr></table></div>
+<p><strong>Diagnose:</strong> PHP-FPM nicht gestartet oder falscher Socket-Pfad.</p>
+<p><strong>Lösung:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>php8.3-fpm
+ls<span class="w"> </span>/run/php/
+<span class="c1"># Pfad in nginx site config anpassen</span>
+sudo<span class="w"> </span>nginx<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>nginx
+</code></pre></div></td></tr></table></div>
+<hr />
+<h3 id="beispiel-4-permission-denied">Beispiel 4 – Permission denied<a class="headerlink" href="#beispiel-4-permission-denied" title="Permanent link">&para;</a></h3>
+<p><strong>Apache Error-Log:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>(13)Permission denied: access to /var/www/webapp/public/index.php denied
+</code></pre></div></td></tr></table></div>
+<p><strong>Lösung:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/webapp
+sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+sudo<span class="w"> </span>find<span class="w"> </span>/var/www/webapp<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</code></pre></div></td></tr></table></div>
+<hr />
+<h3 id="beispiel-5-csrf-oder-session-problem">Beispiel 5 – CSRF oder Session-Problem<a class="headerlink" href="#beispiel-5-csrf-oder-session-problem" title="Permanent link">&para;</a></h3>
+<p><strong>Browser:</strong> „CSRF-Token ungültig" oder Redirect-Schleife zum Login.</p>
+<p><strong>Kein Eintrag im Error-Log</strong> – App-Logik.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Ursache</th>
+<th>Prüfung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSRF 403</td>
+<td>Session abgelaufen, Token fehlt im Formular</td>
+<td>Session-Cookie gesetzt? <code>Csrf::field()</code> im Template?</td>
+</tr>
+<tr>
+<td>Login-Loop</td>
+<td><code>session.save_path</code> nicht beschreibbar</td>
+<td><code>ls -la /var/lib/php/sessions</code></td>
+</tr>
+<tr>
+<td>HTTPS-Mixed</td>
+<td>Cookie <code>secure</code> aber HTTP aufgerufen</td>
+<td>Nur HTTPS für Admin nutzen</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="108-konnektivitat-verifizieren">10.8 Konnektivität verifizieren<a class="headerlink" href="#108-konnektivitat-verifizieren" title="Permanent link">&para;</a></h2>
+<p>Teste <strong>jede Schicht</strong> einzeln – so findest du schnell, wo die Kette bricht.</p>
+<h3 id="schicht-1-host-vm-netzwerk">Schicht 1 – Host → VM (Netzwerk)<a class="headerlink" href="#schicht-1-host-vm-netzwerk" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -967,119 +1927,436 @@ sudo<span class="w"> </span>tail<span class="w"> </span>-50<span class="w"> </sp
 </thead>
 <tbody>
 <tr>
-<td>Host → VM SSH</td>
+<td>Ping</td>
+<td><code>ping -c 3 10.0.0.10</code></td>
+<td>Antworten, 0% Loss</td>
+</tr>
+<tr>
+<td>SSH</td>
 <td><code>ssh benutzer@10.0.0.10</code></td>
-<td>Login OK</td>
+<td>Login-Shell</td>
 </tr>
 <tr>
-<td>Host → VM HTTP</td>
+<td>Port 80 offen</td>
 <td><code>curl -I http://10.0.0.10</code></td>
-<td>HTTP 200/301</td>
+<td>HTTP-Header (200/301/403)</td>
 </tr>
 <tr>
-<td>Host → VM HTTPS</td>
-<td><code>curl -I https://webapp.lab.local</code></td>
-<td>HTTP 200, gültiges TLS</td>
-</tr>
-<tr>
-<td>VM → DB</td>
-<td><code>mysql -u webapp_user -p webapp -e "SELECT 1"</code></td>
-<td>Ergebnis <code>1</code></td>
-</tr>
-<tr>
-<td>VM → Internet</td>
-<td><code>ping -c 3 8.8.8.8</code></td>
-<td>Antworten</td>
-</tr>
-<tr>
-<td>Browser → Admin</td>
-<td>Login + CRUD-Test</td>
-<td>Alle Rollen korrekt</td>
+<td>Port 443 offen</td>
+<td><code>curl -Ik https://10.0.0.10</code></td>
+<td>TLS-Handshake (ggf. <code>-k</code> im Lab)</td>
 </tr>
 </tbody>
 </table>
+<h3 id="schicht-2-dns-hostname">Schicht 2 – DNS / Hostname<a class="headerlink" href="#schicht-2-dns-hostname" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Befehl</th>
+<th>Erwartung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hosts-Eintrag</td>
+<td><code>ping webapp.lab.local</code></td>
+<td>Antwort von 10.0.0.10</td>
+</tr>
+<tr>
+<td>HTTP mit Hostname</td>
+<td><code>curl -I http://webapp.lab.local</code></td>
+<td>Richtiger Virtual Host (nicht Default)</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td><code>curl -I https://webapp.lab.local</code></td>
+<td>200, gültiges oder Lab-Zertifikat</td>
+</tr>
+</tbody>
+</table>
+<h3 id="schicht-3-vm-intern-dienste">Schicht 3 – VM intern (Dienste)<a class="headerlink" href="#schicht-3-vm-intern-dienste" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Webserver läuft</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>apache2
+<span class="c1"># oder: nginx</span>
+
+<span class="c1"># PHP-FPM (bei NGINX)</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>php8.3-fpm
+
+<span class="c1"># MariaDB</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>mariadb
+mysql<span class="w"> </span>-u<span class="w"> </span>webapp_user<span class="w"> </span>-p<span class="w"> </span>webapp<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;SELECT COUNT(*) FROM users;&quot;</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="schicht-4-vm-internet-optional">Schicht 4 – VM → Internet (optional)<a class="headerlink" href="#schicht-4-vm-internet-optional" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">8</span>.8.8.8
+curl<span class="w"> </span>-I<span class="w"> </span>https://google.com
+</code></pre></div></td></tr></table></div>
+<p>Relevant für: <code>apt update</code>, Let's Encrypt Renewal, externe APIs.</p>
+<h3 id="schicht-5-browser-endtest">Schicht 5 – Browser-Endtest<a class="headerlink" href="#schicht-5-browser-endtest" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Aktion</th>
+<th>Erwartung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Startseite</td>
+<td><code>https://webapp.lab.local</code></td>
+<td>Seite lädt, kein Mixed Content</td>
+</tr>
+<tr>
+<td>Login</td>
+<td>Admin-User</td>
+<td>Dashboard sichtbar</td>
+</tr>
+<tr>
+<td>CRUD</td>
+<td>Artikel anlegen</td>
+<td>In DB und Liste sichtbar</td>
+</tr>
+<tr>
+<td>RBAC</td>
+<td>Als viewer einloggen</td>
+<td>Kein „Benutzer"-Menü, kein Löschen</td>
+</tr>
+<tr>
+<td>Logout</td>
+<td>Session beendet</td>
+<td>Redirect zu Login</td>
+</tr>
+</tbody>
+</table>
+<h3 id="diagnose-tools-auf-der-vm">Diagnose-Tools auf der VM<a class="headerlink" href="#diagnose-tools-auf-der-vm" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Offene Ports</span>
+sudo<span class="w"> </span>ss<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">&#39;:80|:443|:3306&#39;</span>
+
+<span class="c1"># UFW-Status</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+
+<span class="c1"># Apache VHost testen</span>
+apache2ctl<span class="w"> </span>-S
+
+<span class="c1"># NGINX Config testen</span>
+sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+</code></pre></div></td></tr></table></div>
 <hr />
-<h2 id="104-web-dashboards-plesk-vs-cloudpanel">10.4 Web-Dashboards: Plesk vs. CloudPanel<a class="headerlink" href="#104-web-dashboards-plesk-vs-cloudpanel" title="Permanent link">&para;</a></h2>
-<p><strong>Manuelle Konfiguration (dieses Modul)</strong> vs. <strong>Web-Dashboards</strong>:</p>
+<h2 id="109-web-dashboards-plesk-vs-cloudpanel-vs-manuell">10.9 Web-Dashboards – Plesk vs. CloudPanel vs. Manuell<a class="headerlink" href="#109-web-dashboards-plesk-vs-cloudpanel-vs-manuell" title="Permanent link">&para;</a></h2>
+<p>In diesem Modul hast du <strong>manuell</strong> konfiguriert: Apache/NGINX, PHP, MariaDB, UFW, TLS, Virtual Hosts. In der Praxis setzen viele Hosting-Anbieter auf <strong>Web-Dashboards</strong> – grafische Oberflächen zur Server-Verwaltung.</p>
+<h3 id="detaillierte-vergleichsmatrix">Detaillierte Vergleichsmatrix<a class="headerlink" href="#detaillierte-vergleichsmatrix" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Kriterium</th>
-<th>Manuell (Apache/NGINX)</th>
+<th>Manuell (CLI/Config)</th>
 <th>Plesk</th>
 <th>CloudPanel</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Lizenz</td>
-<td>kostenlos</td>
-<td>kommerziell (Lite optional)</td>
-<td>Open Source</td>
+<td><strong>Lizenz</strong></td>
+<td>Kostenlos (Open Source Stack)</td>
+<td>Kommerziell (Plesk Obsidian); Web Admin Edition limitiert</td>
+<td>Open Source (AGPL)</td>
 </tr>
 <tr>
-<td>Zielgruppe</td>
-<td>Admins, Lernende</td>
-<td>Hosting-Provider, Agenturen</td>
-<td>Single-VM, Self-Hosting</td>
+<td><strong>Kosten (typisch)</strong></td>
+<td>Nur VM/Infrastruktur</td>
+<td>Ab ~€10–50+/Monat je Edition</td>
+<td>Kostenlos + VM</td>
 </tr>
 <tr>
-<td>Domain/SSL</td>
-<td>Certbot CLI</td>
-<td>GUI-Wizard</td>
-<td>GUI + Let's Encrypt</td>
+<td><strong>Zielgruppe</strong></td>
+<td>Admins, DevOps, Lernende</td>
+<td>Hosting-Provider, Agenturen, Enterprise</td>
+<td>Self-Hosting, KMU, Einzel-VM</td>
 </tr>
 <tr>
-<td>DB-User</td>
-<td>SQL/CLI</td>
-<td>GUI</td>
-<td>GUI</td>
+<td><strong>Installationsaufwand</strong></td>
+<td>Hoch (jedes Paket einzeln)</td>
+<td>Mittel (Installer)</td>
+<td>Niedrig (Script)</td>
 </tr>
 <tr>
-<td>Lernwert</td>
-<td>hoch (Verständnis)</td>
-<td>mittel</td>
-<td>mittel</td>
+<td><strong>Domain anlegen</strong></td>
+<td>Virtual Host / Server Block editieren</td>
+<td>GUI: Domain → DocumentRoot</td>
+<td>GUI: Site → Domain</td>
 </tr>
 <tr>
-<td>Single-VM-Lab</td>
-<td>ideal</td>
+<td><strong>SSL/TLS</strong></td>
+<td>Certbot CLI oder manuell</td>
+<td>Let's Encrypt Wizard, Auto-Renewal GUI</td>
+<td>Let's Encrypt integriert</td>
+</tr>
+<tr>
+<td><strong>PHP-Version wählen</strong></td>
+<td><code>apt install php8.x</code>, FPM-Pool</td>
+<td>GUI pro Domain</td>
+<td>GUI pro Site</td>
+</tr>
+<tr>
+<td><strong>Datenbank</strong></td>
+<td><code>mysql</code> CLI, SQL-Dateien</td>
+<td>phpMyAdmin / Adminer in GUI</td>
+<td>MySQL-User per GUI</td>
+</tr>
+<tr>
+<td><strong>Firewall</strong></td>
+<td>UFW / iptables CLI</td>
+<td>Plesk Firewall Extension</td>
+<td>UFW über Panel</td>
+</tr>
+<tr>
+<td><strong>Backups</strong></td>
+<td>Manuell (rsync, mysqldump)</td>
+<td>Plesk Backup Manager</td>
+<td>Eingeschränkt / manuell</td>
+</tr>
+<tr>
+<td><strong>Multi-Tenant</strong></td>
+<td>Eigene Konfiguration nötig</td>
+<td>Kernfunktion (Reseller)</td>
+<td>Mehrere Sites, weniger Reseller</td>
+</tr>
+<tr>
+<td><strong>Lernwert</strong></td>
+<td><strong>Sehr hoch</strong> – volles Verständnis</td>
+<td>Mittel – Abhängigkeit von GUI</td>
+<td>Mittel</td>
+</tr>
+<tr>
+<td><strong>Fehlersuche</strong></td>
+<td>Logs + Config (volle Kontrolle)</td>
+<td>Panel-Logs + Server-Logs</td>
+<td>Panel + CLI</td>
+</tr>
+<tr>
+<td><strong>Vendor Lock-in</strong></td>
+<td>Keiner</td>
+<td>Mittel–hoch</td>
+<td>Gering</td>
+</tr>
+<tr>
+<td><strong>Ressourcenverbrauch</strong></td>
+<td>Minimal</td>
+<td>Hoch (Panel-Dienste)</td>
+<td>Moderat</td>
+</tr>
+<tr>
+<td><strong>Single-VM-Lab</strong></td>
+<td><strong>Ideal</strong> für FIAE</td>
 <td>Overkill</td>
-<td>gut geeignet</td>
+<td>Gut geeignet</td>
 </tr>
 <tr>
-<td>Produktions-Hosting</td>
-<td>Standard</td>
-<td>Enterprise-typisch</td>
-<td>KMU/Self-Hosted</td>
+<td><strong>Produktions-Hosting</strong></td>
+<td>Standard bei Cloud/DevOps</td>
+<td>Typisch Shared/Managed Hosting</td>
+<td>Typisch VPS Self-Hosted</td>
+</tr>
+<tr>
+<td><strong>Automatisierung (CI/CD)</strong></td>
+<td>Sehr gut (Ansible, Scripts)</td>
+<td>API vorhanden, weniger verbreitet</td>
+<td>API begrenzt</td>
+</tr>
+<tr>
+<td><strong>Sicherheitsupdates</strong></td>
+<td>Eigene Verantwortung</td>
+<td>Panel + OS</td>
+<td>Panel + OS</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Exemplarische Dashboard-Aufgaben (falls installiert):</strong></p>
+<h3 id="wann-welche-variante">Wann welche Variante?<a class="headerlink" href="#wann-welche-variante" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Empfehlung</th>
+<th>Begründung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ausbildung / Verständnis</td>
+<td><strong>Manuell</strong></td>
+<td>Jede Schicht sichtbar, Prüfungsrelevant</td>
+</tr>
+<tr>
+<td>50+ Kunden-Domains auf einem Server</td>
+<td><strong>Plesk</strong></td>
+<td>Multi-Tenant, Billing, Support-Tools</td>
+</tr>
+<tr>
+<td>Eine VPS für eigene Projekte</td>
+<td><strong>CloudPanel</strong> oder manuell</td>
+<td>Schneller Einstieg, geringe Kosten</td>
+</tr>
+<tr>
+<td>Container/Kubernetes-Umgebung</td>
+<td><strong>Manuell / IaC</strong></td>
+<td>Panels passen selten in K8s-Workflow</td>
+</tr>
+<tr>
+<td>Schnelles Demo-Lab mit GUI</td>
+<td><strong>CloudPanel</strong></td>
+<td>In Minuten einsatzbereit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exemplarische-dashboard-aufgaben">Exemplarische Dashboard-Aufgaben<a class="headerlink" href="#exemplarische-dashboard-aufgaben" title="Permanent link">&para;</a></h3>
+<p>Falls du Plesk oder CloudPanel in einer <strong>optionalen Übung</strong> installierst:</p>
 <ol>
-<li><strong>Domain anlegen</strong> – DocumentRoot zuweisen</li>
-<li><strong>SSL aktivieren</strong> – Let's Encrypt per Klick</li>
-<li><strong>DB-User erstellen</strong> – Datenbank + Benutzer mit Rechten</li>
+<li><strong>Domain anlegen</strong> – DocumentRoot auf <code>/var/www/webapp/public</code> setzen</li>
+<li><strong>SSL aktivieren</strong> – Let's Encrypt per Klick, Redirect HTTP→HTTPS</li>
+<li><strong>DB-User erstellen</strong> – Datenbank <code>webapp</code>, User mit minimalen Rechten</li>
+<li><strong>PHP-Version</strong> – 8.3 wählen, <code>display_errors</code> für Prod deaktivieren</li>
+<li><strong>Vergleich dokumentieren</strong> – gleiche Aufgabe manuell vs. GUI: Schritte, Dauer, Fehleranfälligkeit</li>
 </ol>
 <div class="admonition tip">
 <p class="admonition-title">Evaluation dokumentieren</p>
-<p>Erstelle eine <strong>Kurzmatrix</strong> (max. 1 Seite): Wann würdest du manuell konfigurieren, wann Plesk, wann CloudPanel? Begründe mit Systemanforderungen und Einsatzzweck.</p>
+<p>Erstelle eine <strong>Kurzmatrix</strong> (max. 1 Seite): Wann würdest du manuell konfigurieren, wann Plesk, wann CloudPanel? Begründe mit <strong>Systemanforderungen</strong>, <strong>Team-Kenntnissen</strong>, <strong>Budget</strong> und <strong>Einsatzzweck</strong>. Diese Reflexion ist prüfungsrelevant.</p>
 </div>
 <hr />
-<h2 id="105-modulabschluss-gesamtarchitektur">10.5 Modulabschluss – Gesamtarchitektur<a class="headerlink" href="#105-modulabschluss-gesamtarchitektur" title="Permanent link">&para;</a></h2>
+<h2 id="1010-modulabschluss-gesamtarchitektur">10.10 Modulabschluss – Gesamtarchitektur<a class="headerlink" href="#1010-modulabschluss-gesamtarchitektur" title="Permanent link">&para;</a></h2>
+<p>Du hast in zehn Kapiteln den vollständigen Weg eines Web-Server-Administrators nachgebaut:</p>
 <pre class="mermaid"><code>flowchart TB
     subgraph Host["Windows + Hyper-V"]
         NAT[NAT-Switch 10.0.0.0/24]
+        XAMPP[XAMPP Dev\nKapitel 2]
     end
     subgraph VM["Linux Lab-VM"]
-        UFW[UFW]
-        WS[Apache/NGINX + TLS]
-        PHP[PHP + Admin-CRUD]
-        DB[MariaDB]
+        UFW[UFW\nKapitel 8]
+        WS[Apache/NGINX\nKapitel 4/5/7]
+        TLS[TLS / HTTPS\nKapitel 9]
+        PHP[PHP + Admin-CRUD\nKapitel 6/9]
+        DB[MariaDB\nKapitel 6]
     end
-    NAT --&gt; UFW --&gt; WS --&gt; PHP --&gt; DB
-    DEV[XAMPP lokal] -.-&gt;|Dev/Prod-Trennung| VM</code></pre>
-<p>Du hast damit den vollständigen Weg abgedeckt: <strong>lokal entwickeln</strong>, <strong>VM bereitstellen</strong>, <strong>Stack konfigurieren</strong>, <strong>absichern</strong>, <strong>Anwendung deployen</strong> und <strong>Betrieb prüfen</strong>.</p>
+    NAT --&gt; UFW
+    UFW --&gt; WS --&gt; TLS --&gt; PHP --&gt; DB
+    XAMPP -.-&gt;|Entwicklung| WS
+    XAMPP -.-&gt;|Deploy\nKapitel 10| PHP</code></pre>
+<h3 id="kapiteluberblick-was-du-kannst">Kapitelüberblick – Was du kannst<a class="headerlink" href="#kapiteluberblick-was-du-kannst" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kapitel</th>
+<th>Kernkompetenz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hyper-V, VM, NAT-Netzwerk</td>
+</tr>
+<tr>
+<td>2</td>
+<td>XAMPP, lokale Entwicklung, Projektstruktur</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Linux-Grundlagen, SSH, Paketverwaltung</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Apache installieren und konfigurieren</td>
+</tr>
+<tr>
+<td>5</td>
+<td>NGINX als Alternative</td>
+</tr>
+<tr>
+<td>6</td>
+<td>MariaDB, PDO, Beispiel-Webapp Schema</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Virtual Hosts, Dev/Prod-Trennung</td>
+</tr>
+<tr>
+<td>8</td>
+<td>UFW, Basis-Härtung</td>
+</tr>
+<tr>
+<td>9</td>
+<td>TLS, Admin-CRUD, Auth, RBAC, CSRF</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Deployment, Logs, Betrieb, Dashboard-Vergleich</td>
+</tr>
+</tbody>
+</table>
+<h3 id="devprod-trennung-das-wichtigste-auf-einen-blick">Dev/Prod-Trennung – das Wichtigste auf einen Blick<a class="headerlink" href="#devprod-trennung-das-wichtigste-auf-einen-blick" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Aspekt</th>
+<th>Entwicklung (XAMPP)</th>
+<th>Produktion (VM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL</td>
+<td><code>http://localhost:8080</code></td>
+<td><code>https://webapp.lab.local</code></td>
+</tr>
+<tr>
+<td>Fehler</td>
+<td>Sichtbar im Browser</td>
+<td>Nur in Logs</td>
+</tr>
+<tr>
+<td>Passwörter</td>
+<td>Einfach (lokal)</td>
+<td>Stark, in <code>.env</code></td>
+</tr>
+<tr>
+<td>TLS</td>
+<td>Optional</td>
+<td>Pflicht (Admin!)</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Direkt speichern</td>
+<td>rsync/git + Checkliste</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reflexionsfragen-fur-den-workshop">Reflexionsfragen für den Workshop<a class="headerlink" href="#reflexionsfragen-fur-den-workshop" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Welcher Deploy-Schritt ist am fehleranfälligsten – und wie verhinderst du ihn?</li>
+<li>Nenne <strong>drei</strong> Log-Dateien, die du bei HTTP 500 zuerst prüfst.</li>
+<li>Warum ist manuelle Konfiguration in der Ausbildung wertvoll, auch wenn Panels schneller sind?</li>
+<li>Was würdest du <strong>vor</strong> einem echten Produktions-Go-Live zusätzlich tun? (Backups, Monitoring, Staging, …)</li>
+</ol>
+<p>Du hast damit den vollständigen Weg abgedeckt: <strong>lokal entwickeln</strong>, <strong>VM bereitstellen</strong>, <strong>Stack konfigurieren</strong>, <strong>absichern</strong>, <strong>Anwendung deployen</strong> und <strong>Betrieb prüfen</strong>. Glückwunsch zum Abschluss des Moduls M5.3a!</p>
 <hr />
 <h2 id="kurzubungen">Kurzübungen<a class="headerlink" href="#kurzubungen" title="Permanent link">&para;</a></h2>
 <details class="question">
